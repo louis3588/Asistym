@@ -4,9 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="source level jenkins coverage">
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="webhook delivery">
+      <change afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_29_11_2026_13_42_[Changes]/shelved.patch" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_29_11_2026_13_42_[Changes]1/shelved.patch" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/catalysticfrontend/public/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/asistym-webhook-receiver.service" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/asistym-webhook-relay.service" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/jenkins_webhook_receiver.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/setup_asistym_webhook.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/test_jenkins_webhook_receiver.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Jenkinsfile" beforeDir="false" afterPath="$PROJECT_DIR$/Jenkinsfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,52 +49,52 @@
     &quot;assignee&quot;: &quot;louis3588&quot;
   }
 }</component>
-  <component name="GitHubPullRequestState"><![CDATA[{
-  "prStates": [
+  <component name="GitHubPullRequestState">{
+  &quot;prStates&quot;: [
     {
-      "id": {
-        "id": "PR_kwDOVy_Mrs8AAAABRzN5TQ",
-        "number": 19
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOVy_Mrs8AAAABRzN5TQ&quot;,
+        &quot;number&quot;: 19
       },
-      "lastSeen": 1795602855919
+      &quot;lastSeen&quot;: 1795602855919
     }
   ]
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/louis3588/Catalystic.git",
-    "accountId": "acdb90f8-ee1f-4281-a67d-e0b9882e8304"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/louis3588/Catalystic.git&quot;,
+    &quot;accountId&quot;: &quot;acdb90f8-ee1f-4281-a67d-e0b9882e8304&quot;
   },
-  "recentNewPullRequestHead": {
-    "server": {
-      "useHttp": false,
-      "host": "github.com",
-      "port": null,
-      "suffix": null
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
     },
-    "owner": "louis3588",
-    "repository": "Catalystic"
+    &quot;owner&quot;: &quot;louis3588&quot;,
+    &quot;repository&quot;: &quot;Catalystic&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0033101840333423" />
-      <entry key="MS500" value="1.5781944975447033" />
-      <entry key="S2" value="3.2883882265339235" />
-      <entry key="S5" value="4.174425213221928" />
-      <entry key="S10" value="4.558533097020563" />
-      <entry key="S30" value="4.845904845960575" />
-      <entry key="S60" value="4.926600450193392" />
-      <entry key="M2" value="5.082570514340521" />
-      <entry key="M5" value="8.021274378581264" />
-      <entry key="M10" value="24.05027161991104" />
-      <entry key="M15" value="50.974619406354094" />
-      <entry key="M30" value="149.0588828436155" />
-      <entry key="H1" value="302.6993226862587" />
-      <entry key="H2" value="514.1298425712339" />
-      <entry key="H4" value="768.5173327253224" />
-      <entry key="D1" value="1201.6423940697427" />
-      <entry key="W1" value="1312.1792037456732" />
+      <entry key="MS100" value="1.0066825951070564" />
+      <entry key="MS500" value="1.6195242502096834" />
+      <entry key="S2" value="3.23376284041535" />
+      <entry key="S5" value="4.125132278321789" />
+      <entry key="S10" value="4.526894631502145" />
+      <entry key="S30" value="4.881511310643848" />
+      <entry key="S60" value="5.90872587441409" />
+      <entry key="M2" value="9.583673726625737" />
+      <entry key="M5" value="20.283276290741004" />
+      <entry key="M10" value="44.00281706068383" />
+      <entry key="M15" value="71.18769488960918" />
+      <entry key="M30" value="160.7594236919627" />
+      <entry key="H1" value="323.387961277271" />
+      <entry key="H2" value="561.1407157513507" />
+      <entry key="H4" value="849.8222309197968" />
+      <entry key="D1" value="1355.9185276792155" />
+      <entry key="W1" value="1488.162077816967" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -109,23 +116,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9105237979115652" />
-      <entry key="MS500" value="1.5480701673647714" />
-      <entry key="S2" value="3.272246663545809" />
-      <entry key="S5" value="4.166092442074191" />
-      <entry key="S10" value="4.553953017643783" />
-      <entry key="S30" value="4.844274186242315" />
-      <entry key="S60" value="4.9257696251492655" />
-      <entry key="M2" value="5.082124407083269" />
-      <entry key="M5" value="8.020873674033053" />
-      <entry key="M10" value="24.049569909536697" />
-      <entry key="M15" value="50.97355482477872" />
-      <entry key="M30" value="149.05716214505026" />
-      <entry key="H1" value="302.6975183395937" />
-      <entry key="H2" value="514.1283703383758" />
-      <entry key="H4" value="768.5162964737946" />
-      <entry key="D1" value="1201.642142618359" />
-      <entry key="W1" value="1312.179165039813" />
+      <entry key="MS100" value="0.9523399764740771" />
+      <entry key="MS500" value="1.5999762157064918" />
+      <entry key="S2" value="3.221287395198738" />
+      <entry key="S5" value="4.118330464118587" />
+      <entry key="S10" value="4.523082311478782" />
+      <entry key="S30" value="4.880121131469333" />
+      <entry key="S60" value="5.907872405369317" />
+      <entry key="M2" value="9.582962752843954" />
+      <entry key="M5" value="20.282591697200626" />
+      <entry key="M10" value="44.0018816905907" />
+      <entry key="M15" value="71.18655485577392" />
+      <entry key="M30" value="160.75788036070364" />
+      <entry key="H1" value="323.38623549736076" />
+      <entry key="H2" value="561.139198673986" />
+      <entry key="H4" value="849.8211170765503" />
+      <entry key="D1" value="1355.9182465324573" />
+      <entry key="W1" value="1488.1620342141005" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -137,29 +144,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "devops",
-    "ignore.virus.scanning.warn.message": "true",
-    "javascript.preferred.runtime.type.id": "node",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "node",
-    "nodejs_package_manager_path": "npm",
-    "npm.start.executor": "Run",
-    "settings.editor.selected.configurable": "com.intellij.air.settings.ai.providers",
-    "ts.external.directory.path": "D:\\Code\\JavaScript\\Catalystic\\catalysticfrontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;devops&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.start.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.air.settings.ai.providers&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;D:\\Code\\JavaScript\\Catalystic\\catalysticfrontend\\node_modules\\typescript\\lib&quot;
   }
-}]]></component>
+}</component>
   <component name="ReactDesignerToolWindowState">
     <option name="myId2Visible">
       <map>
@@ -171,6 +178,7 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Code\JavaScript\Catalystic\catalysticfrontend\public\Brand" />
       <recent name="D:\Code\JavaScript\Catalystic\CatalysticBackend\docs" />
     </key>
   </component>
@@ -192,7 +200,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
       </set>
     </attachedChunks>
   </component>
@@ -236,6 +244,7 @@
       <workItem from="1795529224712" duration="1423000" />
       <workItem from="1795600142596" duration="153000" />
       <workItem from="1795600324348" duration="4711000" />
+      <workItem from="1795980891122" duration="1934000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -300,6 +309,7 @@
     <MESSAGE value="client to admin messaging" />
     <MESSAGE value="jenkins config and test coverage reports" />
     <MESSAGE value="source level jenkins coverage" />
-    <option name="LAST_COMMIT_MESSAGE" value="source level jenkins coverage" />
+    <MESSAGE value="webhook delivery" />
+    <option name="LAST_COMMIT_MESSAGE" value="webhook delivery" />
   </component>
 </project>

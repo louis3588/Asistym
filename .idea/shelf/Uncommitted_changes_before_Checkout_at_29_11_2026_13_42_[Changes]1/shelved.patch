@@ -1,0 +1,211 @@
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>/CatalyticBackend/.env\r\n/CatalyticBackend/bin/\r\n/CatalyticBackend/obj\r\n/CatalysticBackend/.env\r\n/CatalysticBackend/bin/\r\n/CatalysticBackend/obj/\r\n/docs/*.md\r\n/docs/*.txt\r\n/CatalysticBackend.Tests/bin/\r\n/CatalysticBackend.Tests/obj/\r\n/CatalysticBackend/docs/\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+--- a/.gitignore	(revision ed28f93586b415ea32bd1e16e50369321154f616)
++++ b/.gitignore	(date 1795837067866)
+@@ -9,3 +9,4 @@
+ /CatalysticBackend.Tests/bin/
+ /CatalysticBackend.Tests/obj/
+ /CatalysticBackend/docs/
++catalysticfrontend/public/
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"e3112146-aa0f-4b49-b205-694b2e1769c5\" name=\"Changes\" comment=\"redesign and restructure\">\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend.Tests/AssessmentServiceTests.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend.Tests/AssessmentServiceTests.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend.Tests/BlogServiceTests.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend.Tests/BlogServiceTests.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend/Data/CatalysticDbContext.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend/Data/CatalysticDbContext.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend/Migrations/CatalysticDbContextModelSnapshot.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend/Migrations/CatalysticDbContextModelSnapshot.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend/Models/ClientTask.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend/Models/ClientTask.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend/Program.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend/Program.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/CatalysticBackend/Security/ClientWorkEndpoints.cs\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/CatalysticBackend/Security/ClientWorkEndpoints.cs\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/App.css\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/App.css\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminClients.tsx\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminClients.tsx\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/pages/client/ClientPortal.tsx\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/pages/client/ClientPortal.tsx\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/tests/ClientPortal.test.tsx\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/tests/ClientPortal.test.tsx\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/tests/TaskCalendar.test.tsx\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/tests/TaskCalendar.test.tsx\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/catalysticfrontend/src/tests/WeeklyReview.test.tsx\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/catalysticfrontend/src/tests/WeeklyReview.test.tsx\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"DBNavigator.Project.Workspace.Settings\">\r\n    <assistant-settings>\r\n      <credential-settings>\r\n        <credentials />\r\n      </credential-settings>\r\n      <profile-settings>\r\n        <profiles />\r\n      </profile-settings>\r\n      <mcp-server-settings>\r\n        <workspace-integration value=\"false\" />\r\n        <mcp-servers />\r\n        <mcp-tool-approvals />\r\n      </mcp-server-settings>\r\n    </assistant-settings>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"master\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitHubPullRequestSearchHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPEN&quot;,\r\n    &quot;assignee&quot;: &quot;louis3588&quot;\r\n  }\r\n}</component>\r\n  <component name=\"GithubPullRequestsUISettings\">{\r\n  &quot;selectedUrlAndAccountId&quot;: {\r\n    &quot;url&quot;: &quot;https://github.com/louis3588/Catalystic.git&quot;,\r\n    &quot;accountId&quot;: &quot;acdb90f8-ee1f-4281-a67d-e0b9882e8304&quot;\r\n  }\r\n}</component>\r\n  <component name=\"NextEditCompletionFeaturesState\">\r\n    <decayedCancelled>\r\n      <entry key=\"MS100\" value=\"1.0040748480385666\" />\r\n      <entry key=\"MS500\" value=\"1.4138784673300167\" />\r\n      <entry key=\"S2\" value=\"3.0163953994502424\" />\r\n      <entry key=\"S5\" value=\"4.947472390650329\" />\r\n      <entry key=\"S10\" value=\"6.191229662640883\" />\r\n      <entry key=\"S30\" value=\"7.318886989788786\" />\r\n      <entry key=\"S60\" value=\"7.648512454094841\" />\r\n      <entry key=\"M2\" value=\"7.847374708484316\" />\r\n      <entry key=\"M5\" value=\"11.458654335350726\" />\r\n      <entry key=\"M10\" value=\"28.043497859980597\" />\r\n      <entry key=\"M15\" value=\"45.49350702501236\" />\r\n      <entry key=\"M30\" value=\"87.1555800543824\" />\r\n      <entry key=\"H1\" value=\"157.50920830766347\" />\r\n      <entry key=\"H2\" value=\"320.6738602703486\" />\r\n      <entry key=\"H4\" value=\"638.0562757437384\" />\r\n      <entry key=\"D1\" value=\"1523.2790923678524\" />\r\n      <entry key=\"W1\" value=\"1824.5971142793967\" />\r\n    </decayedCancelled>\r\n    <decayedSelected>\r\n      <entry key=\"MS100\" value=\"0.0\" />\r\n      <entry key=\"MS500\" value=\"0.0\" />\r\n      <entry key=\"S2\" value=\"0.0\" />\r\n      <entry key=\"S5\" value=\"0.0\" />\r\n      <entry key=\"S10\" value=\"0.0\" />\r\n      <entry key=\"S30\" value=\"3.946953266310592E-247\" />\r\n      <entry key=\"S60\" value=\"6.28247822623413E-124\" />\r\n      <entry key=\"M2\" value=\"2.5064872284203193E-62\" />\r\n      <entry key=\"M5\" value=\"2.288896728505409E-25\" />\r\n      <entry key=\"M10\" value=\"4.784241557974926E-13\" />\r\n      <entry key=\"M15\" value=\"6.117050503660049E-9\" />\r\n      <entry key=\"M30\" value=\"7.821157525366716E-5\" />\r\n      <entry key=\"H1\" value=\"0.008843730844709565\" />\r\n      <entry key=\"H2\" value=\"0.0940411125237767\" />\r\n      <entry key=\"H4\" value=\"0.30666123413919644\" />\r\n      <entry key=\"D1\" value=\"0.8211890439643852\" />\r\n      <entry key=\"W1\" value=\"0.9722491952832834\" />\r\n    </decayedSelected>\r\n    <decayedShown>\r\n      <entry key=\"MS100\" value=\"0.9303900120403897\" />\r\n      <entry key=\"MS500\" value=\"1.3929260798413017\" />\r\n      <entry key=\"S2\" value=\"3.0036657250526284\" />\r\n      <entry key=\"S5\" value=\"4.93740579705007\" />\r\n      <entry key=\"S10\" value=\"6.184393073677772\" />\r\n      <entry key=\"S30\" value=\"7.316033463050318\" />\r\n      <entry key=\"S60\" value=\"7.646999520100637\" />\r\n      <entry key=\"M2\" value=\"7.846593654253957\" />\r\n      <entry key=\"M5\" value=\"11.458235387606178\" />\r\n      <entry key=\"M10\" value=\"28.04303868298847\" />\r\n      <entry key=\"M15\" value=\"45.49301888719167\" />\r\n      <entry key=\"M30\" value=\"87.15518313977796\" />\r\n      <entry key=\"H1\" value=\"157.5175578455444\" />\r\n      <entry key=\"H2\" value=\"320.7672777382858\" />\r\n      <entry key=\"H4\" value=\"638.3622508179027\" />\r\n      <entry key=\"D1\" value=\"1524.1000003081904\" />\r\n      <entry key=\"W1\" value=\"1825.5693154249755\" />\r\n    </decayedShown>\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 7,\r\n  &quot;fromUser&quot;: false\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"3MHmhssY0Ldkm7CvxrIRENEqplW\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,\r\n    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,\r\n    &quot;git-widget-placeholder&quot;: &quot;development&quot;,\r\n    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,\r\n    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,\r\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,\r\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,\r\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\r\n    &quot;npm.start.executor&quot;: &quot;Run&quot;,\r\n    &quot;npm.start:all.executor&quot;: &quot;Run&quot;,\r\n    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.mcpserver.settings&quot;,\r\n    &quot;ts.external.directory.path&quot;: &quot;D:\\\\Code\\\\JavaScript\\\\Catalystic\\\\catalysticfrontend\\\\node_modules\\\\typescript\\\\lib&quot;\r\n  }\r\n}</component>\r\n  <component name=\"ReactDesignerToolWindowState\">\r\n    <option name=\"myId2Visible\">\r\n      <map>\r\n        <entry key=\"com.intellij.reactbuddy.reactComponents\" value=\"false\" />\r\n        <entry key=\"com.intellij.reactbuddy.reactInspector\" value=\"false\" />\r\n        <entry key=\"com.intellij.reactbuddy.storybook\" value=\"false\" />\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"RecentsManager\">\r\n    <key name=\"MoveFile.RECENT_KEYS\">\r\n      <recent name=\"D:\\Code\\JavaScript\\Catalystic\\CatalysticBackend\\docs\" />\r\n    </key>\r\n  </component>\r\n  <component name=\"RunManager\" selected=\"npm.start:all\">\r\n    <configuration name=\"Debug Application\" type=\"JavascriptDebugType\" uri=\"http://localhost:3000\">\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"start\" type=\"js.build_tools.npm\" nameIsGenerated=\"true\">\r\n      <package-json value=\"$PROJECT_DIR$/catalysticfrontend/package.json\" />\r\n      <command value=\"run\" />\r\n      <scripts>\r\n        <script value=\"start\" />\r\n      </scripts>\r\n      <node-interpreter value=\"project\" />\r\n      <envs />\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"start:all\" type=\"js.build_tools.npm\" nameIsGenerated=\"true\">\r\n      <package-json value=\"$PROJECT_DIR$/catalysticfrontend/package.json\" />\r\n      <command value=\"run\" />\r\n      <scripts>\r\n        <script value=\"start:all\" />\r\n      </scripts>\r\n      <node-interpreter value=\"project\" />\r\n      <envs />\r\n      <method v=\"2\" />\r\n    </configuration>\r\n  </component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"e3112146-aa0f-4b49-b205-694b2e1769c5\" name=\"Changes\" comment=\"\" />\r\n      <created>1795015990485</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1795015990485</updated>\r\n      <workItem from=\"1795015991513\" duration=\"37000\" />\r\n      <workItem from=\"1795048007869\" duration=\"1565000\" />\r\n      <workItem from=\"1795050107654\" duration=\"1765000\" />\r\n      <workItem from=\"1795183528641\" duration=\"3966000\" />\r\n      <workItem from=\"1795187998095\" duration=\"240000\" />\r\n      <workItem from=\"1795188338903\" duration=\"35000\" />\r\n      <workItem from=\"1795188399389\" duration=\"9663000\" />\r\n      <workItem from=\"1795269835383\" duration=\"9226000\" />\r\n      <workItem from=\"1795281045795\" duration=\"1785000\" />\r\n      <workItem from=\"1795354682447\" duration=\"1037000\" />\r\n      <workItem from=\"1795358343560\" duration=\"10110000\" />\r\n      <workItem from=\"1795429937434\" duration=\"22000\" />\r\n      <workItem from=\"1795431203221\" duration=\"300000\" />\r\n      <workItem from=\"1795431601856\" duration=\"48000\" />\r\n      <workItem from=\"1795432071131\" duration=\"203000\" />\r\n      <workItem from=\"1795433112395\" duration=\"1371000\" />\r\n      <workItem from=\"1795442296677\" duration=\"1804000\" />\r\n      <workItem from=\"1795444125799\" duration=\"267000\" />\r\n      <workItem from=\"1795444534075\" duration=\"322000\" />\r\n      <workItem from=\"1795444897717\" duration=\"856000\" />\r\n      <workItem from=\"1795445843074\" duration=\"402000\" />\r\n      <workItem from=\"1795446449555\" duration=\"9000\" />\r\n      <workItem from=\"1795446691560\" duration=\"1777000\" />\r\n      <workItem from=\"1795448528679\" duration=\"223000\" />\r\n      <workItem from=\"1795448781150\" duration=\"8101000\" />\r\n      <workItem from=\"1795463902448\" duration=\"403000\" />\r\n      <workItem from=\"1795608791192\" duration=\"125000\" />\r\n      <workItem from=\"1795609087738\" duration=\"55000\" />\r\n      <workItem from=\"1795615575708\" duration=\"1000\" />\r\n      <workItem from=\"1795615619685\" duration=\"29000\" />\r\n      <workItem from=\"1795619432154\" duration=\"12451000\" />\r\n      <workItem from=\"1795681423249\" duration=\"4902000\" />\r\n      <workItem from=\"1795699763967\" duration=\"12851000\" />\r\n      <workItem from=\"1795728328414\" duration=\"12000\" />\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"user profile provision init\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795050797802</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795050797802</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00002\" summary=\"static pages initialised\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795354818165</created>\r\n      <option name=\"number\" value=\"00002\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795354818165</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00003\" summary=\"admin blog posts scheduling\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795621618258</created>\r\n      <option name=\"number\" value=\"00003\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795621618259</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00004\" summary=\"wellness assessments and blog labels modelled\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795700428599</created>\r\n      <option name=\"number\" value=\"00004\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795700428599</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00005\" summary=\"redesign and restructure\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795709004522</created>\r\n      <option name=\"number\" value=\"00005\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00005\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795709004523</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"6\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State />\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"user profile provision init\" />\r\n    <MESSAGE value=\"static pages initialised\" />\r\n    <MESSAGE value=\"admin blog posts scheduling\" />\r\n    <MESSAGE value=\"wellness assessments and blog labels modelled\" />\r\n    <MESSAGE value=\"redesign and restructure\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"redesign and restructure\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision ed28f93586b415ea32bd1e16e50369321154f616)
++++ b/.idea/workspace.xml	(date 1795959638094)
+@@ -4,23 +4,10 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="redesign and restructure">
++    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="ckientassessment detials">
++      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/AssessmentServiceTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend.Tests/AssessmentServiceTests.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/BlogServiceTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend.Tests/BlogServiceTests.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Data/CatalysticDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend/Data/CatalysticDbContext.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/CatalysticDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend/Migrations/CatalysticDbContextModelSnapshot.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/ClientTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend/Models/ClientTask.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend/Program.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/ClientWorkEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend/Security/ClientWorkEndpoints.cs" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/App.css" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminClients.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminClients.tsx" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/client/ClientPortal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/pages/client/ClientPortal.tsx" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/ClientPortal.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/tests/ClientPortal.test.tsx" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/TaskCalendar.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/tests/TaskCalendar.test.tsx" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/WeeklyReview.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/tests/WeeklyReview.test.tsx" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/ClientAssessments.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/ClientAssessments.tsx" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -64,61 +51,61 @@
+ }</component>
+   <component name="NextEditCompletionFeaturesState">
+     <decayedCancelled>
+-      <entry key="MS100" value="1.0040748480385666" />
+-      <entry key="MS500" value="1.4138784673300167" />
+-      <entry key="S2" value="3.0163953994502424" />
+-      <entry key="S5" value="4.947472390650329" />
+-      <entry key="S10" value="6.191229662640883" />
+-      <entry key="S30" value="7.318886989788786" />
+-      <entry key="S60" value="7.648512454094841" />
+-      <entry key="M2" value="7.847374708484316" />
+-      <entry key="M5" value="11.458654335350726" />
+-      <entry key="M10" value="28.043497859980597" />
+-      <entry key="M15" value="45.49350702501236" />
+-      <entry key="M30" value="87.1555800543824" />
+-      <entry key="H1" value="157.50920830766347" />
+-      <entry key="H2" value="320.6738602703486" />
+-      <entry key="H4" value="638.0562757437384" />
+-      <entry key="D1" value="1523.2790923678524" />
+-      <entry key="W1" value="1824.5971142793967" />
++      <entry key="MS100" value="1.0004431245875571" />
++      <entry key="MS500" value="1.213749549549154" />
++      <entry key="S2" value="1.9993965581430628" />
++      <entry key="S5" value="3.4637981469631223" />
++      <entry key="S10" value="5.063110957780507" />
++      <entry key="S30" value="8.783863813261789" />
++      <entry key="S60" value="13.181645813431615" />
++      <entry key="M2" value="18.468231958195243" />
++      <entry key="M5" value="26.412541499814804" />
++      <entry key="M10" value="43.300451025050165" />
++      <entry key="M15" value="60.76685783718747" />
++      <entry key="M30" value="103.00931949151408" />
++      <entry key="H1" value="174.01210770257455" />
++      <entry key="H2" value="337.203960944553" />
++      <entry key="H4" value="654.6607149036373" />
++      <entry key="D1" value="1542.5407255798991" />
++      <entry key="W1" value="1845.2998252212471" />
+     </decayedCancelled>
+     <decayedSelected>
+-      <entry key="MS100" value="0.0" />
+-      <entry key="MS500" value="0.0" />
+-      <entry key="S2" value="0.0" />
+-      <entry key="S5" value="0.0" />
+-      <entry key="S10" value="0.0" />
+-      <entry key="S30" value="3.946953266310592E-247" />
+-      <entry key="S60" value="6.28247822623413E-124" />
+-      <entry key="M2" value="2.5064872284203193E-62" />
+-      <entry key="M5" value="2.288896728505409E-25" />
+-      <entry key="M10" value="4.784241557974926E-13" />
+-      <entry key="M15" value="6.117050503660049E-9" />
+-      <entry key="M30" value="7.821157525366716E-5" />
+-      <entry key="H1" value="0.008843730844709565" />
+-      <entry key="H2" value="0.0940411125237767" />
+-      <entry key="H4" value="0.30666123413919644" />
+-      <entry key="D1" value="0.8211890439643852" />
+-      <entry key="W1" value="0.9722491952832834" />
++      <entry key="MS100" value="2.355036540217902E-226" />
++      <entry key="MS500" value="7.489093063337565E-46" />
++      <entry key="S2" value="5.709025595821233E-12" />
++      <entry key="S5" value="4.421100781045841E-5" />
++      <entry key="S10" value="0.010747366998276574" />
++      <entry key="S30" value="0.5179306850212414" />
++      <entry key="S60" value="1.4248714070382986" />
++      <entry key="M2" value="2.3812126940732465" />
++      <entry key="M5" value="3.248514043230119" />
++      <entry key="M10" value="3.604351831828004" />
++      <entry key="M15" value="3.7315969849455626" />
++      <entry key="M30" value="3.863497735641096" />
++      <entry key="H1" value="3.9397135667786043" />
++      <entry key="H2" value="4.058170742962267" />
++      <entry key="H4" value="4.287243224943578" />
++      <entry key="D1" value="4.817362999974277" />
++      <entry key="W1" value="4.971677941911424" />
+     </decayedSelected>
+     <decayedShown>
+-      <entry key="MS100" value="0.9303900120403897" />
+-      <entry key="MS500" value="1.3929260798413017" />
+-      <entry key="S2" value="3.0036657250526284" />
+-      <entry key="S5" value="4.93740579705007" />
+-      <entry key="S10" value="6.184393073677772" />
+-      <entry key="S30" value="7.316033463050318" />
+-      <entry key="S60" value="7.646999520100637" />
+-      <entry key="M2" value="7.846593654253957" />
+-      <entry key="M5" value="11.458235387606178" />
+-      <entry key="M10" value="28.04303868298847" />
+-      <entry key="M15" value="45.49301888719167" />
+-      <entry key="M30" value="87.15518313977796" />
+-      <entry key="H1" value="157.5175578455444" />
+-      <entry key="H2" value="320.7672777382858" />
+-      <entry key="H4" value="638.3622508179027" />
+-      <entry key="D1" value="1524.1000003081904" />
+-      <entry key="W1" value="1825.5693154249755" />
++      <entry key="MS100" value="0.8830914418393633" />
++      <entry key="MS500" value="1.1835393997955042" />
++      <entry key="S2" value="1.971928565314843" />
++      <entry key="S5" value="3.3972810907147397" />
++      <entry key="S10" value="4.9794656328710065" />
++      <entry key="S30" value="9.1837027635642" />
++      <entry key="S60" value="14.497677527477725" />
++      <entry key="M2" value="20.770356098780862" />
++      <entry key="M5" value="29.620501945311926" />
++      <entry key="M10" value="46.88249494693336" />
++      <entry key="M15" value="64.48297779692189" />
++      <entry key="M30" value="106.8646262767101" />
++      <entry key="H1" value="177.94741300567821" />
++      <entry key="H2" value="341.259538401186" />
++      <entry key="H4" value="658.9462839614888" />
++      <entry key="D1" value="1547.3576418458322" />
++      <entry key="W1" value="1850.2714314018144" />
+     </decayedShown>
+   </component>
+   <component name="ProjectColorInfo">{
+@@ -165,6 +152,7 @@
+   </component>
+   <component name="RecentsManager">
+     <key name="MoveFile.RECENT_KEYS">
++      <recent name="D:\Code\JavaScript\Catalystic\catalysticfrontend\public\Brand" />
+       <recent name="D:\Code\JavaScript\Catalystic\CatalysticBackend\docs" />
+     </key>
+   </component>
+@@ -241,6 +229,9 @@
+       <workItem from="1795681423249" duration="4902000" />
+       <workItem from="1795699763967" duration="12851000" />
+       <workItem from="1795728328414" duration="12000" />
++      <workItem from="1795796049223" duration="1762000" />
++      <workItem from="1795806513202" duration="2538000" />
++      <workItem from="1795837445148" duration="4521000" />
+     </task>
+     <task id="LOCAL-00001" summary="user profile provision init">
+       <option name="closed" value="true" />
+@@ -282,7 +273,15 @@
+       <option name="project" value="LOCAL" />
+       <updated>1795709004523</updated>
+     </task>
+-    <option name="localTasksCounter" value="6" />
++    <task id="LOCAL-00006" summary="calendar events display">
++      <option name="closed" value="true" />
++      <created>1795796511157</created>
++      <option name="number" value="00006" />
++      <option name="presentableId" value="LOCAL-00006" />
++      <option name="project" value="LOCAL" />
++      <updated>1795796511158</updated>
++    </task>
++    <option name="localTasksCounter" value="7" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -305,6 +304,7 @@
+     <MESSAGE value="admin blog posts scheduling" />
+     <MESSAGE value="wellness assessments and blog labels modelled" />
+     <MESSAGE value="redesign and restructure" />
+-    <option name="LAST_COMMIT_MESSAGE" value="redesign and restructure" />
++    <MESSAGE value="calendar events display" />
++    <option name="LAST_COMMIT_MESSAGE" value="calendar events display" />
+   </component>
+ </project>
+\ No newline at end of file

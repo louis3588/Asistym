@@ -1,0 +1,17 @@
+[Unit]
+Description=Asistym signed GitHub workflow receiver
+After=network.target jenkins.service
+
+[Service]
+User=opc
+EnvironmentFile=/etc/asistym-webhook/credentials.env
+ExecStart=/usr/bin/python3 /home/opc/asistym-webhook/jenkins_webhook_receiver.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target
