@@ -12,8 +12,6 @@ pipeline {
         booleanParam(name: 'FORCE_PUBLISH', defaultValue: false, description: 'Republish the current run after changing report configuration')
     }
 
-    triggers { cron('H/15 * * * *') }
-
     stages {
         stage('Fetch GitHub Actions reports') {
             steps {
