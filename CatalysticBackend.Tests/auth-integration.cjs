@@ -315,6 +315,8 @@ function client() {
         assert.deepEqual(JSON.parse(otherWork.body).notes.map(note => note.content), ['Other client note']);
         assert.deepEqual(JSON.parse(otherWork.body).tasks, []);
         const calendarPath = `/api/admin/clients/${clientOne.id}/calendar`;
+        assert.equal((await client().request('GET', '/api/admin/calendar')).status, 401);
+        assert.equal((await owner.request('GET', '/api/admin/calendar')).status, 403);
         assert.equal((await client().request('GET', '/api/client/calendar/')).status, 401);
         assert.equal((await owner.request('GET', `${calendarPath}/`)).status, 403);
         assert.equal((await owner.request('POST', '/api/client/calendar/requests', { message: 'Please call' })).status, 400);
@@ -329,6 +331,9 @@ function client() {
         assert.equal((await afterChange.request('POST', `${calendarPath}/events`, appointment, adminToken)).status, 201);
         const ownEvents = JSON.parse((await owner.request('GET', '/api/client/calendar/')).body);
         assert.equal(ownEvents[0].title, 'Review call');
+        const adminCalendar = JSON.parse((await afterChange.request('GET', '/api/admin/calendar')).body);
+        assert.ok(adminCalendar.clients.some(item => item.id === clientOne.id));
+        assert.ok(adminCalendar.appointments.some(item => item.title === 'Review call' && item.clientId === clientOne.id));
         assert.equal(JSON.parse((await afterChange.request('GET', `${calendarPath}/`)).body).requests[0].status, 'Scheduled');
         assert.equal((await other.request('GET', `/api/client/calendar/events/${ownEvents[0].id}/file`)).status, 404);
         assert.equal((await client().request('GET', `/api/client/calendar/events/${ownEvents[0].id}/file`)).status, 401);

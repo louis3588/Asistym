@@ -99,7 +99,7 @@ test("administrator can replace an initial password without creating a session f
 test("an administrator can see new enquiries and sign out", async () => {
   window.history.pushState({}, "", "/admin");
   const originalFetch = window.fetch;
-  window.fetch = jest.fn()
+  const responses = jest.fn()
     .mockResolvedValueOnce({ ok: true, json: async () => [{
       id: 1,
       name: "Test Visitor",
@@ -111,6 +111,9 @@ test("an administrator can see new enquiries and sign out", async () => {
     }] } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "test-token" }) } as Response)
     .mockResolvedValueOnce({ ok: true } as Response);
+  window.fetch = jest.fn((input, init) => String(input) === "/api/admin/calendar"
+    ? Promise.resolve({ ok: true, json: async () => ({ clients: [], tasks: [], appointments: [] }) } as Response)
+    : responses(input, init));
 
   render(<App />);
   expect(await screen.findByRole("heading", { name: /hello daniel/i })).toBeInTheDocument();

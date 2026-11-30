@@ -63,7 +63,7 @@ function Home() {
               <span aria-hidden="true" />A better way forward
             </span>
             <h1>
-              Asistym
+              <img className="hero-wordmark" src={`${process.env.PUBLIC_URL}/brand/svg/asistym-header-black.svg`} alt="Asistym" />
               <br />
               <em>for you.</em>
             </h1>

@@ -103,6 +103,22 @@
 .assessment-table table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.85rem; }
 .assessment-table th, .assessment-table td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #d5e3d1; }
 .assessment-table caption { text-align: left; font-weight: 600; }
+.admin-calendar-section { margin-top: 3rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #cfe1cd; border-radius: 20px; background: rgba(235, 246, 231, .75); }
+.admin-calendar-intro h2 { margin: .35rem 0; font-size: clamp(1.55rem, 3vw, 2rem); }
+.admin-calendar-intro p { color: #405844; }
+.admin-calendar-layout { display: grid; grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.admin-calendar-layout .task-calendar { min-width: 0; margin: 0; }
+.admin-calendar-filters { display: grid; gap: 1rem; padding: 1.2rem; border: 1px solid #d5e3d1; border-radius: 14px; background: rgba(255, 255, 255, .72); }
+.admin-calendar-filters h3 { margin: 0; font-size: 1.05rem; }
+.admin-calendar-filters label { display: grid; gap: .4rem; font-weight: 600; }
+.admin-calendar-filters select { width: 100%; padding: .7rem; border: 1px solid #a9c9a5; border-radius: 8px; background: white; color: #173b29; }
+@media (max-width: 800px) { .admin-calendar-layout { grid-template-columns: 1fr; } }
+.admin-area h1 { color: #103027; letter-spacing: -.045em; }
+.admin-area .client-detail-panel, .admin-area .enquiry-item {
+  border: 1px solid rgba(37, 105, 57, .18);
+  box-shadow: 0 12px 32px rgba(16, 48, 39, .06);
+}
+.admin-area .client-detail-panel summary { cursor: pointer; }
 @media (max-width: 700px) {
   .admin-hero { flex-direction: column; }
 }
