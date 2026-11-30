@@ -2,8 +2,12 @@ import hashlib
 import hmac
 import json
 import unittest
+import threading
+from http.client import HTTPConnection
+from http.server import HTTPServer
+from unittest.mock import patch
 
-from jenkins_webhook_receiver import should_trigger
+from jenkins_webhook_receiver import build_handler, should_trigger
 
 
 class WorkflowNotificationTests(unittest.TestCase):
@@ -35,6 +39,25 @@ class WorkflowNotificationTests(unittest.TestCase):
         body = b"not json"
         signature = "sha256=" + hmac.new(self.secret, body, hashlib.sha256).hexdigest()
         self.assertFalse(should_trigger(body, signature, self.secret))
+
+    def test_signed_in_progress_is_acknowledged_without_queuing(self):
+        server = HTTPServer(("127.0.0.1", 0), build_handler(self.secret, "test", "test"))
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        payload = {**self.payload, "action": "in_progress"}
+        body, signature = self.signed(payload)
+        with patch("jenkins_webhook_receiver.urlopen") as queue:
+            conn = HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+            conn.request("POST", "/github-workflow", body, {"X-GitHub-Event": "workflow_run", "X-Hub-Signature-256": signature})
+            self.assertEqual(200, conn.getresponse().status)
+            conn.close()
+            conn = HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+            conn.request("POST", "/github-workflow", body, {"X-GitHub-Event": "workflow_run", "X-Hub-Signature-256": "sha256=wrong"})
+            self.assertEqual(403, conn.getresponse().status)
+            conn.close()
+            queue.assert_not_called()
 
 
 if __name__ == "__main__":

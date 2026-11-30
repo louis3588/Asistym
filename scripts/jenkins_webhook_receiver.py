@@ -53,12 +53,13 @@ def build_handler(secret, username, api_token):
                 self.send_error(400)
                 return
             body = self.rfile.read(length)
-            if self.headers.get("X-GitHub-Event") == "ping" and valid_signature(body, self.headers.get("X-Hub-Signature-256"), secret):
+            signature = self.headers.get("X-Hub-Signature-256")
+            if not valid_signature(body, signature, secret):
+                self.send_error(403)
+                return
+            if self.headers.get("X-GitHub-Event") != "workflow_run" or not should_trigger(body, signature, secret):
                 self.send_response(200)
                 self.end_headers()
-                return
-            if self.headers.get("X-GitHub-Event") != "workflow_run" or not should_trigger(body, self.headers.get("X-Hub-Signature-256"), secret):
-                self.send_error(403)
                 return
             request = Request("http://127.0.0.1:8080/job/Asistym-Coverage/buildWithParameters", data=b"", method="POST", headers={"Authorization": f"Basic {auth}"})
             try:
