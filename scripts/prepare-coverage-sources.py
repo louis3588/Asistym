@@ -13,8 +13,8 @@ for item in paths:
     if not item:
         continue
     path = Path(item)
-    backend = path.parts[0] == "CatalysticBackend" and path.suffix == ".cs"
-    frontend = path.parts[:2] == ("catalysticfrontend", "src") and path.suffix in {".js", ".jsx", ".ts", ".tsx"}
+    backend = path.parts[0] == "AsistymBackend" and path.suffix == ".cs"
+    frontend = path.parts[:2] == ("asistymfrontend", "src") and path.suffix in {".js", ".jsx", ".ts", ".tsx"}
     if backend or frontend:
         target = destination / path
         target.parent.mkdir(parents=True, exist_ok=True)
