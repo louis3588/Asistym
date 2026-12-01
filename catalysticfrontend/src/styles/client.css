@@ -68,6 +68,11 @@
 .client-score-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .client-score-summary div { display: grid; gap: 0.5rem; padding: 1rem; background: white; border-radius: 10px; }
 .client-score-summary strong { color: #1b5d35; font-size: 1.3rem; }
+.client-portal h1, .weekly-review-page h1 { color: #103027; }
+.client-portal-card, .client-score-section, .review-card {
+  border-color: rgba(37, 105, 57, .18);
+  box-shadow: 0 12px 32px rgba(16, 48, 39, .06);
+}
 .client-portal .container { position: relative; }
 .client-portal-toolbar { padding: 0.5rem 0 1rem; }
 .client-quick-links { width: fit-content; margin: 1rem auto 2rem; padding: 0.4rem; border: 1px solid rgba(60, 125, 69, .2); border-radius: 999px; background: rgba(226, 242, 221, .65); backdrop-filter: blur(16px); }

@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { sendRequest } from "../../api";
 import { Link } from "react-router-dom";
+import AdminCalendar from "./AdminCalendar";
 
 type Enquiry = { id: number; name: string; email: string; goals: string; message: string; status: string; createdAt: string };
 const statuses = ["New", "Under review", "Consultation requested", "Accepted", "Declined", "Converted to client", "Closed"];
@@ -134,6 +135,7 @@ export default function AdminEnquiries() {
           <label>Status <select value={item.status} onChange={event => void update(item.id, event.target.value)}>{statuses.map(status => <option key={status}>{status}</option>)}</select></label>
         </article>
       )))}
+      {view === "ready" && <AdminCalendar />}
     </div></section>
   );
 }
