@@ -8,7 +8,7 @@ pipeline {
     }
 
     parameters {
-        string(name: 'GITHUB_REPOSITORY', defaultValue: 'louis3588/Catalystic', description: 'GitHub repository in owner/repository format')
+        string(name: 'GITHUB_REPOSITORY', defaultValue: 'louis3588/Asistym', description: 'GitHub repository in owner/repository format')
         booleanParam(name: 'FORCE_PUBLISH', defaultValue: false, description: 'Republish the current run after changing report configuration')
     }
 
@@ -16,7 +16,7 @@ pipeline {
         stage('Fetch GitHub Actions reports') {
             steps {
                 dir('reports') { deleteDir() }
-                withEnv(["GITHUB_REPOSITORY=${params.GITHUB_REPOSITORY ?: 'louis3588/Catalystic'}"]) {
+                withEnv(["GITHUB_REPOSITORY=${params.GITHUB_REPOSITORY ?: 'louis3588/Asistym'}"]) {
                 withCredentials([string(credentialsId: 'github-actions-read-token', variable: 'GITHUB_TOKEN')]) {
                     sh '''#!/bin/sh
                         set -eu
@@ -93,8 +93,8 @@ PY'''
             when { expression { env.REPORT_ALREADY_PUBLISHED != 'true' } }
             steps {
                 junit testResults: 'reports/**/junit.xml', allowEmptyResults: false
-                recordCoverage id: 'backend-coverage', name: 'Backend coverage', tools: [[parser: 'COBERTURA', pattern: 'reports/**/coverage.cobertura.xml']], sourceCodeRetention: 'LAST_BUILD', sourceDirectories: [[path: 'reports/coverage-sources/CatalysticBackend']]
-                recordCoverage id: 'frontend-coverage', name: 'Frontend coverage', tools: [[parser: 'COBERTURA', pattern: 'reports/**/cobertura-coverage.xml']], sourceCodeRetention: 'LAST_BUILD', sourceDirectories: [[path: 'reports/coverage-sources/catalysticfrontend']]
+                recordCoverage id: 'backend-coverage', name: 'Backend coverage', tools: [[parser: 'COBERTURA', pattern: 'reports/**/coverage.cobertura.xml']], sourceCodeRetention: 'LAST_BUILD', sourceDirectories: [[path: 'reports/coverage-sources/AsistymBackend']]
+                recordCoverage id: 'frontend-coverage', name: 'Frontend coverage', tools: [[parser: 'COBERTURA', pattern: 'reports/**/cobertura-coverage.xml']], sourceCodeRetention: 'LAST_BUILD', sourceDirectories: [[path: 'reports/coverage-sources/asistymfrontend']]
             }
         }
     }

@@ -11,7 +11,9 @@ from urllib.request import Request, urlopen
 
 
 MAX_BODY_BYTES = 1024 * 1024
-REPOSITORY = "louis3588/Catalystic"
+# Accept both names during the repository transition; the GitHub signature is
+# still required for every notification.
+REPOSITORIES = frozenset({"louis3588/Catalystic", "louis3588/Asistym"})
 
 
 def valid_signature(body, signature, secret):
@@ -27,7 +29,7 @@ def should_trigger(body, signature, secret):
         run = payload["workflow_run"]
         return (
             payload["action"] == "completed"
-            and payload["repository"]["full_name"] == REPOSITORY
+            and payload["repository"]["full_name"] in REPOSITORIES
             and run["head_branch"] == "master"
             and run["event"] == "push"
             and run["conclusion"] == "success"

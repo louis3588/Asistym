@@ -17,8 +17,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore CatalysticBackend/CatalysticBackend.csproj
-      - run: dotnet build CatalysticBackend/CatalysticBackend.csproj --configuration Release --no-restore
+      - run: dotnet restore AsistymBackend/AsistymBackend.csproj
+      - run: dotnet build AsistymBackend/AsistymBackend.csproj --configuration Release --no-restore
 
   backend-test:
     name: Test backend
@@ -28,22 +28,22 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore CatalysticBackend.Tests/CatalysticBackend.Tests.csproj
-      - run: dotnet test CatalysticBackend.Tests/CatalysticBackend.Tests.csproj --configuration Release --no-restore
+      - run: dotnet restore AsistymBackend.Tests/AsistymBackend.Tests.csproj
+      - run: dotnet test AsistymBackend.Tests/AsistymBackend.Tests.csproj --configuration Release --no-restore
 
   frontend-build:
     name: Build frontend
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: catalysticfrontend
+        working-directory: asistymfrontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: catalysticfrontend/package-lock.json
+          cache-dependency-path: asistymfrontend/package-lock.json
       - run: npm ci
       - run: npm run build
 
@@ -52,14 +52,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: catalysticfrontend
+        working-directory: asistymfrontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: catalysticfrontend/package-lock.json
+          cache-dependency-path: asistymfrontend/package-lock.json
       - run: npm ci
       - run: npm test -- --watchAll=false --runInBand
         env:
@@ -91,7 +91,7 @@ jobs:
       - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
-          context: ./CatalysticBackend
+          context: ./AsistymBackend
           push: true
           tags: ${{ steps.image.outputs.tag }}
 
@@ -103,7 +103,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet test CatalysticBackend.Tests/CatalysticBackend.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --settings coverage.runsettings --logger:"junit;LogFilePath=${{ github.workspace }}/reports/backend/junit.xml" --results-directory reports/backend
+      - run: dotnet test AsistymBackend.Tests/AsistymBackend.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --settings coverage.runsettings --logger:"junit;LogFilePath=${{ github.workspace }}/reports/backend/junit.xml" --results-directory reports/backend
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -130,14 +130,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: catalysticfrontend
+        working-directory: asistymfrontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: catalysticfrontend/package-lock.json
+          cache-dependency-path: asistymfrontend/package-lock.json
       - run: npm ci
       - run: npm test -- --watchAll=false --runInBand --coverage --coveragePathIgnorePatterns=/src/tests/ --coverageReporters=cobertura --coverageReporters=text --reporters=default --reporters=jest-junit
         env:
@@ -147,6 +147,6 @@ jobs:
         if: always()
         with:
           name: frontend-reports
-          path: catalysticfrontend/coverage/
+          path: asistymfrontend/coverage/
           if-no-files-found: error
           retention-days: 14
