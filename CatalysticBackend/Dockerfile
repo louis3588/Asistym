@@ -2,7 +2,6 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
-EXPOSE 8081
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
@@ -11,8 +10,6 @@ COPY ["CatalysticBackend.csproj", "./"]
 RUN dotnet restore "CatalysticBackend.csproj"
 COPY . .
 WORKDIR "/src/"
-RUN dotnet build "./CatalysticBackend.csproj" -c $BUILD_CONFIGURATION -o /app/build
-
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./CatalysticBackend.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false

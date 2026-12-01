@@ -11,6 +11,9 @@
 # production
 /build
 
+/public/brand/jpg
+/public/brand/png
+
 # misc
 .DS_Store
 .env.local

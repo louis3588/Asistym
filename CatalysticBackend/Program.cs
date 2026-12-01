@@ -13,10 +13,35 @@ using CatalysticBackend.Security;
 using Microsoft.AspNetCore.Identity;
 using CatalysticBackend.Models;
 using System.Threading.RateLimiting;
+using System.Net;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
 DotNetEnv.Env.NoClobber().Load();
+var keyDirectory = builder.Configuration["DataProtection:KeysPath"];
+if (!string.IsNullOrWhiteSpace(keyDirectory))
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("Asistym")
+        .PersistKeysToFileSystem(new DirectoryInfo(keyDirectory));
+}
+
+var trustedProxies = builder.Configuration.GetSection("ReverseProxy:KnownProxies").Get<string[]>() ?? [];
+if (trustedProxies.Length > 0)
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        foreach (var proxy in trustedProxies)
+        {
+            if (!IPAddress.TryParse(proxy, out var address))
+                throw new InvalidOperationException("ReverseProxy:KnownProxies must contain valid IP addresses.");
+            options.KnownProxies.Add(address);
+        }
+    });
+}
 var connectionString =
     $"Host={Environment.GetEnvironmentVariable("PGHOST")};" +
     $"Database={Environment.GetEnvironmentVariable("PGDATABASE")};" +
@@ -105,6 +130,10 @@ if (app.Environment.IsDevelopment())
         // Relative to /swagger/index.html, including when hosted under a path base.
         options.SwaggerEndpoint("../openapi/v1.json", "Asistym API v1");
     });
+}
+if (trustedProxies.Length > 0)
+{
+    app.UseForwardedHeaders();
 }
 app.UseHttpsRedirection();
 app.UseRateLimiter();

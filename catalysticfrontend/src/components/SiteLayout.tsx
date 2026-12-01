@@ -12,12 +12,8 @@ const navigation = [
 function Brand() {
   return (
     <Link className="brand" to="/" aria-label="Asistym home">
-      <span className="brand-mark" aria-hidden="true">
-        <span />
-      </span>
-      <span>
-        Asistym<span className="brand-dot">.</span>
-      </span>
+      <span className="brand-symbol"><img src={`${process.env.PUBLIC_URL}/brand/svg/asistym-letter-A-white.svg`} alt="" /></span>
+      <img className="brand-wordmark" src={`${process.env.PUBLIC_URL}/brand/svg/asistym-header-white.svg`} alt="" />
     </Link>
   );
 }

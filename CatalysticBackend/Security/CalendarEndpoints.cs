@@ -11,6 +11,21 @@ public static class CalendarEndpoints
 {
     public static void MapCalendarEndpoints(this WebApplication app)
     {
+        app.MapGet("/api/admin/calendar", async (HttpContext context, CatalysticDbContext db) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            var clients = await db.Users.AsNoTracking().Where(user => user.Role == "Client")
+                .OrderBy(user => user.FirstName).ThenBy(user => user.LastName)
+                .Select(user => new { user.Id, user.FirstName, user.LastName }).ToListAsync(context.RequestAborted);
+            var tasks = await db.ClientTasks.AsNoTracking().Where(task => task.DueAt != null && task.CompletedAt == null)
+                .Select(task => new { task.Id, task.ClientId, task.Client.FirstName, task.Client.LastName, task.Title, task.Description, task.DueAt, task.CompletedAt })
+                .ToListAsync(context.RequestAborted);
+            var appointments = await db.Set<TimedEvent>().AsNoTracking()
+                .Select(item => new { item.Id, item.ClientId, item.Client.FirstName, item.Client.LastName, item.Title, item.Description, item.StartsAt, item.EndsAt, Type = item is ScheduledCall ? "Call" : "Meeting" })
+                .ToListAsync(context.RequestAborted);
+            return Results.Ok(new { clients, tasks, appointments });
+        }).RequireAuthorization("Admin");
+
         var client = app.MapGroup("/api/client/calendar").RequireAuthorization("Client");
         client.MapGet("/", async (HttpContext context, CalendarService calendar) =>
         {
