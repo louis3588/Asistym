@@ -4,212 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="docker backend container">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/main.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/main.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="renamed project">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/AssessmentServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/BlogServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/CalendarServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/CatalysticBackend.Tests.csproj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/ClientOwnershipTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/ModelResultTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/SessionValidationTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/WellnessScoresTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.dockerignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalysticBackend/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalysticBackend/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalysticBackend/.idea/indexLayout.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalysticBackend/.idea/projectSettingsUpdater.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalysticBackend/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalysticBackend/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalyticBackend/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalyticBackend/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalyticBackend/.idea/indexLayout.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalyticBackend/.idea/projectSettingsUpdater.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalyticBackend/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/.idea/.idea.CatalyticBackend/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/CatalysticBackend.csproj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/CatalysticBackend.http" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/CatalysticBackend.sln" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Data/CatalysticDbContext.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Dockerfile" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Domain/WellnessScores.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261118173403_UserProfile.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261118173403_UserProfile.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261118205146_BlogScaffold.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261118205146_BlogScaffold.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261120164445_PrepareAccountProvisioning.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261120164445_PrepareAccountProvisioning.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261121140642_AddAccountLifecycle.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261121140642_AddAccountLifecycle.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261122134231_AddEnquiries.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261122134231_AddEnquiries.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261122152434_AddClientWork.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261122152434_AddClientWork.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261122154210_AddClientInvitations.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261122154210_AddClientInvitations.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125114856_AddBlogPublishing.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125114856_AddBlogPublishing.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125160749_AddWellnessAssessments.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125160749_AddWellnessAssessments.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125161618_SeparateClientData.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125161618_SeparateClientData.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125170222_AddAccountState.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125170222_AddAccountState.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125181456_AddWeeklyReviews.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261125181456_AddWeeklyReviews.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261126085521_ReusableBlogLabels.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261126085521_ReusableBlogLabels.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261126160642_AddCalendarEvents.Designer.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/20261126160642_AddCalendarEvents.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Migrations/CatalysticDbContextModelSnapshot.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/ModelResult.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/AccountState.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/BlogLabel.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/BlogPost.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/CalendarEvent.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/CallRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/ClientData.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/ClientInvitation.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/ClientTask.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/Enquiry.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/PractitionerNote.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/ScheduledCall.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/ScheduledMeeting.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/SharedClientNote.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/TimedEvent.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/User.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/WeeklyReview.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Models/WellnessAssessment.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Program.Partial.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Program.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Properties/launchSettings.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/AccountEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/AdminBootstrap.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/AssessmentEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/BlogEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/CalendarEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/ClientWorkEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/EnquiryEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/InvitationEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/AccountEndpoints/BootstrapChange.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/AccountEndpoints/Credentials.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/AccountEndpoints/PasswordChange.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/BlogEndpoints/LabelInput.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/ClientWorkEndpoints/AccessRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/ClientWorkEndpoints/NoteRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/ClientWorkEndpoints/TaskRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/EnquiryEndpoints/StatusRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/EnquiryEndpoints/SubmitRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/InvitationEndpoints/AcceptRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/InvitationEndpoints/InviteRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/WeeklyReviewEndpoints/Finish.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/Requests/WeeklyReviewEndpoints/Submit.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/WeeklyReviewEndpoints.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/AssessmentService.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/BlogService.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/CalendarFile.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/CalendarService.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/AssessmentInput.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/BlogInput.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/BlogResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/CalendarEventResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/CallRequestInput.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/LabelResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/LoginRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/RegisterRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/ScheduleEventInput.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/DTOs/UserProfile.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/ProfileService.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Service/SessionValidation.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/appsettings.Development.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/appsettings.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Jenkinsfile" beforeDir="false" afterPath="$PROJECT_DIR$/Jenkinsfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.idea/catalysticfrontend.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.idea/dbnavigator.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/package.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/.idea/dbnavigator.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/.idea/public.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-full-logo.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-header-black.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-header-white.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-letter-A-transparent.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-letter-A-white.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-letter-A.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-logo-transparent.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/brand/svg/asistym-logo-white.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/favicon.ico" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/favicon.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/logo192.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/logo512.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/manifest.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/public/robots.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/scripts/start-backend.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/App.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/App.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/api.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/BlogCard.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/BlogLabels.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/CalendarBooking.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/EmptyPage.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/PageIntro.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/SectionHeading.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/SiteLayout.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/index.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/index.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/logo.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminBlog.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminCalendar.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminClients.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/ClientAssessments.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/WeeklyReviews.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/client/ClientPortal.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/client/Onboarding.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/client/WeeklyReview.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/About.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Blog.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Contact.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Home.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/NotFound.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Services.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Shop.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/react-app-env.d.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/reportWebVitals.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/setupProxy.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/setupTests.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/styles/admin.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/styles/client.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/AdminCalendar.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/App.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/Blog.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/CalendarBooking.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/ClientAssessments.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/ClientPortal.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/Contact.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/TaskCalendar.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/WeeklyReview.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/setupTests.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/tailwind.config.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/tsconfig.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/jenkins_webhook_receiver.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/jenkins_webhook_receiver.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/prepare-coverage-sources.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/prepare-coverage-sources.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/test_jenkins_webhook_receiver.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/test_jenkins_webhook_receiver.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -258,7 +54,7 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/louis3588/Catalystic.git&quot;,
+    &quot;url&quot;: &quot;https://github.com/louis3588/Asistym.git&quot;,
     &quot;accountId&quot;: &quot;acdb90f8-ee1f-4281-a67d-e0b9882e8304&quot;
   },
   &quot;recentNewPullRequestHead&quot;: {
@@ -274,23 +70,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000089" />
-      <entry key="MS500" value="1.0015499188297514" />
-      <entry key="S2" value="1.2412080588387289" />
-      <entry key="S5" value="1.9529868835117146" />
-      <entry key="S10" value="2.650153511697953" />
-      <entry key="S30" value="3.4452650949404116" />
-      <entry key="S60" value="3.7113742772586353" />
-      <entry key="M2" value="4.15686813562618" />
-      <entry key="M5" value="11.266340645495331" />
-      <entry key="M10" value="39.83387551204577" />
-      <entry key="M15" value="74.45734074557997" />
-      <entry key="M30" value="162.30547491720418" />
-      <entry key="H1" value="259.13232472000993" />
-      <entry key="H2" value="342.2192156829156" />
-      <entry key="H4" value="478.0752587232267" />
-      <entry key="D1" value="1371.0247274738633" />
-      <entry key="W1" value="1852.6497565777981" />
+      <entry key="MS100" value="1.0178541261795473" />
+      <entry key="MS500" value="1.6482058008410647" />
+      <entry key="S2" value="4.63573721500463" />
+      <entry key="S5" value="9.586102004906206" />
+      <entry key="S10" value="13.699208463664934" />
+      <entry key="S30" value="18.06808983971533" />
+      <entry key="S60" value="19.459516102147592" />
+      <entry key="M2" value="20.21004920485859" />
+      <entry key="M5" value="20.67914409754191" />
+      <entry key="M10" value="20.83874699529107" />
+      <entry key="M15" value="20.892313716764242" />
+      <entry key="M30" value="20.946065656139858" />
+      <entry key="H1" value="20.99873892158995" />
+      <entry key="H2" value="25.00033540294542" />
+      <entry key="H4" value="78.87408354606819" />
+      <entry key="D1" value="1057.9129652421157" />
+      <entry key="W1" value="1945.3815511679109" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -312,23 +108,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4533331119472334E-10" />
-      <entry key="MS500" value="0.012311196582389087" />
-      <entry key="S2" value="0.5625289982852534" />
-      <entry key="S5" value="1.5865955920905106" />
-      <entry key="S10" value="2.4454046011768273" />
-      <entry key="S30" value="3.371445992111083" />
-      <entry key="S60" value="3.6737087998695976" />
-      <entry key="M2" value="4.137816586020637" />
-      <entry key="M5" value="11.258422454939664" />
-      <entry key="M10" value="39.82930841725291" />
-      <entry key="M15" value="74.45373677812506" />
-      <entry key="M30" value="162.30288717377442" />
-      <entry key="H1" value="259.13056624700386" />
-      <entry key="H2" value="342.2181284625308" />
-      <entry key="H4" value="478.0745395811828" />
-      <entry key="D1" value="1371.0244232399084" />
-      <entry key="W1" value="1852.6496992946286" />
+      <entry key="MS100" value="0.8919341422016213" />
+      <entry key="MS500" value="1.602303585386315" />
+      <entry key="S2" value="4.599985171971699" />
+      <entry key="S5" value="9.553432350118413" />
+      <entry key="S10" value="13.674517536492889" />
+      <entry key="S30" value="18.056759015744703" />
+      <entry key="S60" value="19.45334557790679" />
+      <entry key="M2" value="20.20682674854024" />
+      <entry key="M5" value="20.67782068605564" />
+      <entry key="M10" value="20.838079421542414" />
+      <entry key="M15" value="20.891867353808188" />
+      <entry key="M30" value="20.945841815288727" />
+      <entry key="H1" value="20.99862668687356" />
+      <entry key="H2" value="25.000267898765326" />
+      <entry key="H4" value="78.87397457325103" />
+      <entry key="D1" value="1057.9127345953912" />
+      <entry key="W1" value="1945.3814916923839" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -347,9 +143,10 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "devops",
+    "git-widget-placeholder": "#34 on devops",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "D:/Code/JavaScript/Asistym",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -359,8 +156,9 @@
     "nodejs_interpreter_path": "node",
     "nodejs_package_manager_path": "npm",
     "npm.start.executor": "Run",
+    "npm.start:all.executor": "Run",
     "settings.editor.selected.configurable": "com.intellij.air.settings.ai.providers",
-    "ts.external.directory.path": "D:\\Code\\JavaScript\\Catalystic\\catalysticfrontend\\node_modules\\typescript\\lib"
+    "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
   }
 }]]></component>
   <component name="ReactDesignerToolWindowState">
@@ -378,15 +176,15 @@
       <recent name="D:\Code\JavaScript\Catalystic\CatalysticBackend\docs" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.start">
+  <component name="RunManager" selected="npm.start:all">
     <configuration name="Debug Application" type="JavascriptDebugType" uri="http://localhost:3000">
       <method v="2" />
     </configuration>
-    <configuration name="start" type="js.build_tools.npm" nameIsGenerated="true">
-      <package-json value="$PROJECT_DIR$/catalysticfrontend/package.json" />
+    <configuration name="start:all" type="js.build_tools.npm" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/asistymfrontend/package.json" />
       <command value="run" />
       <scripts>
-        <script value="start" />
+        <script value="start:all" />
       </scripts>
       <node-interpreter value="project" />
       <envs />
@@ -441,7 +239,9 @@
       <workItem from="1795600142596" duration="153000" />
       <workItem from="1795600324348" duration="4711000" />
       <workItem from="1795980891122" duration="5601000" />
-      <workItem from="1796145415887" duration="2853000" />
+      <workItem from="1796145415887" duration="3155000" />
+      <workItem from="1796148794764" duration="77000" />
+      <workItem from="1796148912855" duration="8764000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -499,7 +299,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796146084928</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="renamed project">
+      <option name="closed" value="true" />
+      <created>1796148483799</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796148483799</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -524,6 +332,7 @@
     <MESSAGE value="source level jenkins coverage" />
     <MESSAGE value="webhook delivery" />
     <MESSAGE value="docker backend container" />
-    <option name="LAST_COMMIT_MESSAGE" value="docker backend container" />
+    <MESSAGE value="renamed project" />
+    <option name="LAST_COMMIT_MESSAGE" value="renamed project" />
   </component>
 </project>

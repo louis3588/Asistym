@@ -62,7 +62,7 @@ function Header() {
               to="/client"
               onClick={() => setMenuOpen(false)}
           >
-            Client Login
+            Login
           </Link>
         </nav>
       </div>
