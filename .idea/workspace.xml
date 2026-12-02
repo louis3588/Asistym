@@ -4,22 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="jenkins polls error fix">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="re-configure cloudflare config">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend.Tests/auth-integration.cjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CatalysticBackend/Security/CalendarEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/CatalysticBackend/Security/CalendarEndpoints.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/App.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/SiteLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/components/SiteLayout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/components/TaskCalendar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/pages/static/Home.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/static/homepage.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/styles/admin.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/styles/client.css" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/styles/client.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalysticfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/catalysticfrontend/src/tests/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/public/favicon.ico" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,7 +55,7 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/louis3588/Catalystic.git&quot;,
+    &quot;url&quot;: &quot;https://github.com/louis3588/Asistym.git&quot;,
     &quot;accountId&quot;: &quot;acdb90f8-ee1f-4281-a67d-e0b9882e8304&quot;
   },
   &quot;recentNewPullRequestHead&quot;: {
@@ -84,61 +71,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0652581664116367" />
-      <entry key="MS500" value="1.9432665340548676" />
-      <entry key="S2" value="3.7615473622466022" />
-      <entry key="S5" value="6.632069886199407" />
-      <entry key="S10" value="10.299930548544632" />
-      <entry key="S30" value="26.616993537548655" />
-      <entry key="S60" value="46.479124879514636" />
-      <entry key="M2" value="66.8222347933157" />
-      <entry key="M5" value="86.7328627184144" />
-      <entry key="M10" value="107.46730735975686" />
-      <entry key="M15" value="135.1846816348562" />
-      <entry key="M30" value="221.6321685238549" />
-      <entry key="H1" value="328.59141939281034" />
-      <entry key="H2" value="421.4455571493854" />
-      <entry key="H4" value="527.151493777035" />
-      <entry key="D1" value="1382.706422809956" />
-      <entry key="W1" value="1974.2219014913878" />
+      <entry key="MS100" value="1.0013919456092277" />
+      <entry key="MS500" value="1.4498374462333214" />
+      <entry key="S2" value="4.199373310480405" />
+      <entry key="S5" value="8.104794120853095" />
+      <entry key="S10" value="11.969532343346694" />
+      <entry key="S30" value="20.551393633442622" />
+      <entry key="S60" value="28.037100507985667" />
+      <entry key="M2" value="37.776181657323335" />
+      <entry key="M5" value="55.128860394071175" />
+      <entry key="M10" value="76.14124628114287" />
+      <entry key="M15" value="97.02189291543905" />
+      <entry key="M30" value="158.3954174416085" />
+      <entry key="H1" value="251.62722846975342" />
+      <entry key="H2" value="354.5815293630441" />
+      <entry key="H4" value="465.77054190649085" />
+      <entry key="D1" value="1460.0175192122024" />
+      <entry key="W1" value="2446.5004298360577" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.2266993611260077E-287" />
-      <entry key="S10" value="4.1941707859942535E-144" />
-      <entry key="S30" value="2.789694017667988E-48" />
-      <entry key="S60" value="2.7973785098730686E-24" />
-      <entry key="M2" value="2.870657213031409E-12" />
-      <entry key="M5" value="4.661068399654934E-5" />
-      <entry key="M10" value="0.011820558466167048" />
-      <entry key="M15" value="0.07483340942345275" />
-      <entry key="M30" value="0.4737943968181137" />
-      <entry key="H1" value="1.192205067632722" />
-      <entry key="H2" value="1.8911890838642444" />
-      <entry key="H4" value="2.3819235281173827" />
-      <entry key="D1" value="2.886837298299265" />
-      <entry key="W1" value="2.9835662782128525" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9947309228141011" />
-      <entry key="MS500" value="1.9185792240008008" />
-      <entry key="S2" value="3.748858297469334" />
-      <entry key="S5" value="6.622475348560371" />
-      <entry key="S10" value="10.292429942728868" />
-      <entry key="S30" value="26.61074293532745" />
-      <entry key="S60" value="46.47370548624966" />
-      <entry key="M2" value="66.81833617936589" />
-      <entry key="M5" value="86.73086354350866" />
-      <entry key="M10" value="107.47772971090019" />
-      <entry key="M15" value="135.25808404168424" />
-      <entry key="M30" value="222.1041518570616" />
-      <entry key="H1" value="329.7818619572378" />
-      <entry key="H2" value="423.3354550913139" />
-      <entry key="H4" value="529.5325715603813" />
-      <entry key="D1" value="1385.5929304018787" />
-      <entry key="W1" value="1977.2054032623184" />
+      <entry key="MS100" value="0.902513616146416" />
+      <entry key="MS500" value="1.420574908560303" />
+      <entry key="S2" value="4.177930846418048" />
+      <entry key="S5" value="8.08764164049018" />
+      <entry key="S10" value="11.95648136091125" />
+      <entry key="S30" value="20.542770378336705" />
+      <entry key="S60" value="28.030403028641615" />
+      <entry key="M2" value="37.770780253326414" />
+      <entry key="M5" value="55.12474251314837" />
+      <entry key="M10" value="76.13794707025025" />
+      <entry key="M15" value="97.01884416224969" />
+      <entry key="M30" value="158.39262849544082" />
+      <entry key="H1" value="251.62496483833698" />
+      <entry key="H2" value="354.5799768308077" />
+      <entry key="H4" value="465.76957070016306" />
+      <entry key="D1" value="1460.0171337592135" />
+      <entry key="W1" value="2446.500344954471" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -157,9 +144,10 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "development",
+    "git-widget-placeholder": "#37 on devops",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "D:/Code/JavaScript/Asistym",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -171,7 +159,7 @@
     "npm.start.executor": "Run",
     "npm.start:all.executor": "Run",
     "settings.editor.selected.configurable": "com.intellij.air.settings.ai.providers",
-    "ts.external.directory.path": "D:\\Code\\JavaScript\\Catalystic\\catalysticfrontend\\node_modules\\typescript\\lib"
+    "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
   }
 }]]></component>
   <component name="ReactDesignerToolWindowState">
@@ -185,28 +173,16 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="D:\Code\JavaScript\Catalystic\catalysticfrontend\public\brand\svg" />
-      <recent name="D:\Code\JavaScript\Catalystic\catalysticfrontend\public\Brand\png" />
       <recent name="D:\Code\JavaScript\Catalystic\catalysticfrontend\public\Brand" />
       <recent name="D:\Code\JavaScript\Catalystic\CatalysticBackend\docs" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.start">
+  <component name="RunManager" selected="npm.start:all">
     <configuration name="Debug Application" type="JavascriptDebugType" uri="http://localhost:3000">
       <method v="2" />
     </configuration>
-    <configuration name="start" type="js.build_tools.npm" nameIsGenerated="true">
-      <package-json value="$PROJECT_DIR$/catalysticfrontend/package.json" />
-      <command value="run" />
-      <scripts>
-        <script value="start" />
-      </scripts>
-      <node-interpreter value="project" />
-      <envs />
-      <method v="2" />
-    </configuration>
-    <configuration name="start:all" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
-      <package-json value="$PROJECT_DIR$/catalysticfrontend/package.json" />
+    <configuration name="start:all" type="js.build_tools.npm" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/asistymfrontend/package.json" />
       <command value="run" />
       <scripts>
         <script value="start:all" />
@@ -215,11 +191,6 @@
       <envs />
       <method v="2" />
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="npm.start:all" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -268,9 +239,14 @@
       <workItem from="1795529224712" duration="1423000" />
       <workItem from="1795600142596" duration="153000" />
       <workItem from="1795600324348" duration="4711000" />
-      <workItem from="1795980891122" duration="10531000" />
-      <workItem from="1796043502329" duration="764000" />
-      <workItem from="1796044504375" duration="4528000" />
+      <workItem from="1795980891122" duration="5601000" />
+      <workItem from="1796145415887" duration="3155000" />
+      <workItem from="1796148794764" duration="77000" />
+      <workItem from="1796148912855" duration="17153000" />
+      <workItem from="1796219495845" duration="672000" />
+      <workItem from="1796220508324" duration="559000" />
+      <workItem from="1796221362485" duration="2865000" />
+      <workItem from="1796240523287" duration="1003000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -320,15 +296,47 @@
       <option name="project" value="LOCAL" />
       <updated>1795982896566</updated>
     </task>
-    <task id="LOCAL-00007" summary="jenkins polls error fix">
+    <task id="LOCAL-00007" summary="docker backend container">
       <option name="closed" value="true" />
-      <created>1796024018869</created>
+      <created>1796146084927</created>
       <option name="number" value="00007" />
       <option name="presentableId" value="LOCAL-00007" />
       <option name="project" value="LOCAL" />
-      <updated>1796024018869</updated>
+      <updated>1796146084928</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="renamed project">
+      <option name="closed" value="true" />
+      <created>1796148483799</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796148483799</updated>
+    </task>
+    <task id="LOCAL-00009" summary="small styling amendments">
+      <option name="closed" value="true" />
+      <created>1796210504084</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796210504084</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Site live">
+      <option name="closed" value="true" />
+      <created>1796223470390</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796223470390</updated>
+    </task>
+    <task id="LOCAL-00011" summary="re-configure cloudflare config">
+      <option name="closed" value="true" />
+      <created>1796223850168</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796223850168</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -352,7 +360,11 @@
     <MESSAGE value="jenkins config and test coverage reports" />
     <MESSAGE value="source level jenkins coverage" />
     <MESSAGE value="webhook delivery" />
-    <MESSAGE value="jenkins polls error fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="jenkins polls error fix" />
+    <MESSAGE value="docker backend container" />
+    <MESSAGE value="renamed project" />
+    <MESSAGE value="small styling amendments" />
+    <MESSAGE value="Site live" />
+    <MESSAGE value="re-configure cloudflare config" />
+    <option name="LAST_COMMIT_MESSAGE" value="re-configure cloudflare config" />
   </component>
 </project>
