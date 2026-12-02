@@ -16,12 +16,26 @@ using System.Threading.RateLimiting;
 using System.Net;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
+using System.Security.Cryptography.X509Certificates;
 
 var builder = WebApplication.CreateBuilder(args);
 
 DotNetEnv.Env.NoClobber().Load();
 var keyDirectory = builder.Configuration["DataProtection:KeysPath"];
-if (!string.IsNullOrWhiteSpace(keyDirectory))
+if (builder.Configuration.GetValue<bool>("DataProtection:UseDatabase"))
+{
+    var certificate = builder.Configuration["DataProtection:CertificateBase64"];
+    var password = builder.Configuration["DataProtection:CertificatePassword"];
+    if (string.IsNullOrWhiteSpace(certificate) || string.IsNullOrWhiteSpace(password))
+        throw new InvalidOperationException("Database Data Protection requires an encryption certificate and password.");
+    var keyCertificate = X509CertificateLoader.LoadPkcs12(Convert.FromBase64String(certificate), password,
+        X509KeyStorageFlags.EphemeralKeySet);
+    if (!keyCertificate.HasPrivateKey)
+        throw new InvalidOperationException("The Data Protection certificate must contain a private key.");
+    builder.Services.AddDataProtection().SetApplicationName("Asistym")
+        .PersistKeysToDbContext<AsistymDbContext>().ProtectKeysWithCertificate(keyCertificate);
+}
+else if (!string.IsNullOrWhiteSpace(keyDirectory))
 {
     builder.Services.AddDataProtection()
         .SetApplicationName("Asistym")
@@ -126,6 +140,20 @@ builder.Services.AddOpenApi("v1", options =>
 });
 
 var app = builder.Build();
+
+if (builder.Configuration.GetValue<bool>("CloudflareContainer"))
+{
+    // The container is only reachable through its Worker; do not accept forwarded
+    // headers supplied by the browser as evidence of HTTPS.
+    app.Use(async (context, next) =>
+    {
+        context.Request.Scheme = "https";
+        var clientIp = context.Request.Headers["X-Asistym-Client-Ip"].ToString();
+        context.Connection.RemoteIpAddress = IPAddress.TryParse(clientIp, out var address) ? address : null;
+        context.Request.Headers.Remove("X-Asistym-Client-Ip");
+        await next();
+    });
+}
 
 if (args.Length == 1 && args[0] == "bootstrap-admin")
 {
