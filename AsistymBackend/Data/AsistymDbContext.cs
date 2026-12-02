@@ -1,9 +1,10 @@
 using AsistymBackend.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 
 namespace AsistymBackend.Data;
 
-public class AsistymDbContext : DbContext
+public class AsistymDbContext : DbContext, IDataProtectionKeyContext
 {
     public AsistymDbContext(DbContextOptions<AsistymDbContext> options) : base(options)
     {
@@ -11,6 +12,7 @@ public class AsistymDbContext : DbContext
     }
     
     public DbSet<User> Users => Set<User>();
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
     public DbSet<BlogLabel> BlogLabels => Set<BlogLabel>();
     public DbSet<Enquiry> Enquiries => Set<Enquiry>();

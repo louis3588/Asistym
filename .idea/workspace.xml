@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="renamed project">
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="re-configure cloudflare config">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/public/favicon.ico" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,23 +71,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0178541261795473" />
-      <entry key="MS500" value="1.6482058008410647" />
-      <entry key="S2" value="4.63573721500463" />
-      <entry key="S5" value="9.586102004906206" />
-      <entry key="S10" value="13.699208463664934" />
-      <entry key="S30" value="18.06808983971533" />
-      <entry key="S60" value="19.459516102147592" />
-      <entry key="M2" value="20.21004920485859" />
-      <entry key="M5" value="20.67914409754191" />
-      <entry key="M10" value="20.83874699529107" />
-      <entry key="M15" value="20.892313716764242" />
-      <entry key="M30" value="20.946065656139858" />
-      <entry key="H1" value="20.99873892158995" />
-      <entry key="H2" value="25.00033540294542" />
-      <entry key="H4" value="78.87408354606819" />
-      <entry key="D1" value="1057.9129652421157" />
-      <entry key="W1" value="1945.3815511679109" />
+      <entry key="MS100" value="1.0013919456092277" />
+      <entry key="MS500" value="1.4498374462333214" />
+      <entry key="S2" value="4.199373310480405" />
+      <entry key="S5" value="8.104794120853095" />
+      <entry key="S10" value="11.969532343346694" />
+      <entry key="S30" value="20.551393633442622" />
+      <entry key="S60" value="28.037100507985667" />
+      <entry key="M2" value="37.776181657323335" />
+      <entry key="M5" value="55.128860394071175" />
+      <entry key="M10" value="76.14124628114287" />
+      <entry key="M15" value="97.02189291543905" />
+      <entry key="M30" value="158.3954174416085" />
+      <entry key="H1" value="251.62722846975342" />
+      <entry key="H2" value="354.5815293630441" />
+      <entry key="H4" value="465.77054190649085" />
+      <entry key="D1" value="1460.0175192122024" />
+      <entry key="W1" value="2446.5004298360577" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -108,23 +109,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8919341422016213" />
-      <entry key="MS500" value="1.602303585386315" />
-      <entry key="S2" value="4.599985171971699" />
-      <entry key="S5" value="9.553432350118413" />
-      <entry key="S10" value="13.674517536492889" />
-      <entry key="S30" value="18.056759015744703" />
-      <entry key="S60" value="19.45334557790679" />
-      <entry key="M2" value="20.20682674854024" />
-      <entry key="M5" value="20.67782068605564" />
-      <entry key="M10" value="20.838079421542414" />
-      <entry key="M15" value="20.891867353808188" />
-      <entry key="M30" value="20.945841815288727" />
-      <entry key="H1" value="20.99862668687356" />
-      <entry key="H2" value="25.000267898765326" />
-      <entry key="H4" value="78.87397457325103" />
-      <entry key="D1" value="1057.9127345953912" />
-      <entry key="W1" value="1945.3814916923839" />
+      <entry key="MS100" value="0.902513616146416" />
+      <entry key="MS500" value="1.420574908560303" />
+      <entry key="S2" value="4.177930846418048" />
+      <entry key="S5" value="8.08764164049018" />
+      <entry key="S10" value="11.95648136091125" />
+      <entry key="S30" value="20.542770378336705" />
+      <entry key="S60" value="28.030403028641615" />
+      <entry key="M2" value="37.770780253326414" />
+      <entry key="M5" value="55.12474251314837" />
+      <entry key="M10" value="76.13794707025025" />
+      <entry key="M15" value="97.01884416224969" />
+      <entry key="M30" value="158.39262849544082" />
+      <entry key="H1" value="251.62496483833698" />
+      <entry key="H2" value="354.5799768308077" />
+      <entry key="H4" value="465.76957070016306" />
+      <entry key="D1" value="1460.0171337592135" />
+      <entry key="W1" value="2446.500344954471" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -143,7 +144,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "#34 on devops",
+    "git-widget-placeholder": "#37 on devops",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "D:/Code/JavaScript/Asistym",
@@ -241,7 +242,11 @@
       <workItem from="1795980891122" duration="5601000" />
       <workItem from="1796145415887" duration="3155000" />
       <workItem from="1796148794764" duration="77000" />
-      <workItem from="1796148912855" duration="8764000" />
+      <workItem from="1796148912855" duration="17153000" />
+      <workItem from="1796219495845" duration="672000" />
+      <workItem from="1796220508324" duration="559000" />
+      <workItem from="1796221362485" duration="2865000" />
+      <workItem from="1796240523287" duration="1003000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -307,7 +312,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796148483799</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="small styling amendments">
+      <option name="closed" value="true" />
+      <created>1796210504084</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796210504084</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Site live">
+      <option name="closed" value="true" />
+      <created>1796223470390</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796223470390</updated>
+    </task>
+    <task id="LOCAL-00011" summary="re-configure cloudflare config">
+      <option name="closed" value="true" />
+      <created>1796223850168</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796223850168</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -333,6 +362,9 @@
     <MESSAGE value="webhook delivery" />
     <MESSAGE value="docker backend container" />
     <MESSAGE value="renamed project" />
-    <option name="LAST_COMMIT_MESSAGE" value="renamed project" />
+    <MESSAGE value="small styling amendments" />
+    <MESSAGE value="Site live" />
+    <MESSAGE value="re-configure cloudflare config" />
+    <option name="LAST_COMMIT_MESSAGE" value="re-configure cloudflare config" />
   </component>
 </project>
