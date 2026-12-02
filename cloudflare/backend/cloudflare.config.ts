@@ -3,7 +3,7 @@ import { bindings, defineConfig, defineContainer, exports } from "cf/config";
 const backend = defineContainer({
   name: "asistym-backend",
   schedulingPolicy: "durable-object",
-  images: { base: { reference: process.env.ASISTYM_IMAGE || "registry.cloudflare.com/46e75c7ad1c04d452a366fab9f9a111e/asistym@sha256:cb251d82807cb0dc53356d840a42e2da2bb631c1336ed2a05dbc307debf6fbdd" } },
+  images: { base: { reference: "registry.cloudflare.com/46e75c7ad1c04d452a366fab9f9a111e/asistym@sha256:cb251d82807cb0dc53356d840a42e2da2bb631c1336ed2a05dbc307debf6fbdd" } },
 });
 
 export default defineConfig({

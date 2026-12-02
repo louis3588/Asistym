@@ -4,14 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="small styling amendments">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="Site live">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-cloudflare.yml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/AsistymBackend.Tests.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend.Tests/AsistymBackend.Tests.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/AsistymBackend.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/AsistymBackend.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cloudflare/backend/cloudflare.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/cloudflare/backend/cloudflare.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,23 +72,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0043861364612516" />
-      <entry key="MS500" value="1.497868477109491" />
-      <entry key="S2" value="2.395696017651277" />
-      <entry key="S5" value="2.7302238176957045" />
-      <entry key="S10" value="2.859918890788369" />
-      <entry key="S30" value="2.9520995804834387" />
-      <entry key="S60" value="2.976842977865286" />
-      <entry key="M2" value="3.2146705516188088" />
-      <entry key="M5" value="11.081883794283103" />
-      <entry key="M10" value="36.86159882748428" />
-      <entry key="M15" value="63.01283833809483" />
-      <entry key="M30" value="126.26133569149852" />
-      <entry key="H1" value="206.94723935701708" />
-      <entry key="H2" value="288.37458536534444" />
-      <entry key="H4" value="381.1201830370363" />
-      <entry key="D1" value="1359.4994340703786" />
-      <entry key="W1" value="2329.7318434558697" />
+      <entry key="MS100" value="1.0807720519148432" />
+      <entry key="MS500" value="1.604597946786967" />
+      <entry key="S2" value="2.0873533867416425" />
+      <entry key="S5" value="4.183979226296325" />
+      <entry key="S10" value="8.68457690143361" />
+      <entry key="S30" value="19.42733207714153" />
+      <entry key="S60" value="25.129644270229907" />
+      <entry key="M2" value="29.514802439258712" />
+      <entry key="M5" value="36.650578051057614" />
+      <entry key="M10" value="54.165295435705836" />
+      <entry key="M15" value="76.01194412185824" />
+      <entry key="M30" value="137.3329151075613" />
+      <entry key="H1" value="222.392603206519" />
+      <entry key="H2" value="311.1659911276476" />
+      <entry key="H4" value="409.96206984550344" />
+      <entry key="D1" value="1393.261458742467" />
+      <entry key="W1" value="2368.9593015588894" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -114,23 +110,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9052228856404281" />
-      <entry key="MS500" value="1.465098073343613" />
-      <entry key="S2" value="2.38113510943001" />
-      <entry key="S5" value="2.7234088813685338" />
-      <entry key="S10" value="2.856317342248411" />
-      <entry key="S30" value="2.9508528761922572" />
-      <entry key="S60" value="2.9762134555838506" />
-      <entry key="M2" value="3.2143248063796017" />
-      <entry key="M5" value="11.080957462293888" />
-      <entry key="M10" value="36.859356952350346" />
-      <entry key="M15" value="63.010077467855595" />
-      <entry key="M30" value="126.25858206039382" />
-      <entry key="H1" value="206.9451546134258" />
-      <entry key="H2" value="288.373242768536" />
-      <entry key="H4" value="381.11936459871765" />
-      <entry key="D1" value="1359.4990817198773" />
-      <entry key="W1" value="2329.731763924476" />
+      <entry key="MS100" value="0.967820920082251" />
+      <entry key="MS500" value="1.5702189354291498" />
+      <entry key="S2" value="2.076059509166704" />
+      <entry key="S5" value="4.174578459408593" />
+      <entry key="S10" value="8.67422880538187" />
+      <entry key="S30" value="19.41868836633522" />
+      <entry key="S60" value="25.123814464810792" />
+      <entry key="M2" value="29.51130692623327" />
+      <entry key="M5" value="36.64873997467734" />
+      <entry key="M10" value="54.16336653119559" />
+      <entry key="M15" value="76.00967726413501" />
+      <entry key="M30" value="137.33046633163835" />
+      <entry key="H1" value="222.39060766527305" />
+      <entry key="H2" value="311.16465051116006" />
+      <entry key="H4" value="409.9612364178971" />
+      <entry key="D1" value="1393.261101453572" />
+      <entry key="W1" value="2368.9592211149356" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -250,7 +246,7 @@
       <workItem from="1796148912855" duration="17153000" />
       <workItem from="1796219495845" duration="672000" />
       <workItem from="1796220508324" duration="559000" />
-      <workItem from="1796221362485" duration="1609000" />
+      <workItem from="1796221362485" duration="2427000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -324,7 +320,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796210504084</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Site live">
+      <option name="closed" value="true" />
+      <created>1796223470390</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796223470390</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -351,6 +355,7 @@
     <MESSAGE value="docker backend container" />
     <MESSAGE value="renamed project" />
     <MESSAGE value="small styling amendments" />
-    <option name="LAST_COMMIT_MESSAGE" value="small styling amendments" />
+    <MESSAGE value="Site live" />
+    <option name="LAST_COMMIT_MESSAGE" value="Site live" />
   </component>
 </project>
