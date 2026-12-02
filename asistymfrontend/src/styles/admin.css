@@ -113,7 +113,7 @@
 .admin-calendar-filters label { display: grid; gap: .4rem; font-weight: 600; }
 .admin-calendar-filters select { width: 100%; padding: .7rem; border: 1px solid #a9c9a5; border-radius: 8px; background: white; color: #173b29; }
 @media (max-width: 800px) { .admin-calendar-layout { grid-template-columns: 1fr; } }
-.admin-area h1 { color: #103027; letter-spacing: -.045em; }
+.admin-area h1 { color: #ffffff; letter-spacing: -.045em; }
 .admin-area .client-detail-panel, .admin-area .enquiry-item {
   border: 1px solid rgba(37, 105, 57, .18);
   box-shadow: 0 12px 32px rgba(16, 48, 39, .06);
