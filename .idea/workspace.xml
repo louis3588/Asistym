@@ -4,14 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="babel support config">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/AsistymBackend.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/AsistymBackend.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/App.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/replay_pid25956.log" beforeDir="false" />
-    </list>
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -78,23 +71,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000020903000086" />
-      <entry key="S2" value="1.0437523104786999" />
-      <entry key="S5" value="1.53376352690156" />
-      <entry key="S10" value="2.969948097495536" />
-      <entry key="S30" value="13.880802781083393" />
-      <entry key="S60" value="33.49195821833611" />
-      <entry key="M2" value="63.4150573344894" />
-      <entry key="M5" value="126.81318820432803" />
-      <entry key="M10" value="207.69377520217432" />
-      <entry key="M15" value="263.4961156823643" />
-      <entry key="M30" value="370.2930080443967" />
-      <entry key="H1" value="506.1212244895602" />
-      <entry key="H2" value="664.2626924619439" />
-      <entry key="H4" value="827.0771585600962" />
-      <entry key="D1" value="1875.2763942042372" />
-      <entry key="W1" value="2902.027640409974" />
+      <entry key="MS100" value="1.0047071412020447" />
+      <entry key="MS500" value="1.5004183314652493" />
+      <entry key="S2" value="3.2269578026065444" />
+      <entry key="S5" value="4.958408200802213" />
+      <entry key="S10" value="6.1417232224201355" />
+      <entry key="S30" value="7.280968185540454" />
+      <entry key="S60" value="7.626056056330125" />
+      <entry key="M2" value="7.809260692761358" />
+      <entry key="M5" value="8.147737989030457" />
+      <entry key="M10" value="16.709043110699152" />
+      <entry key="M15" value="39.871735635396675" />
+      <entry key="M30" value="136.82312879963314" />
+      <entry key="H1" value="306.5321616817459" />
+      <entry key="H2" value="518.164347217349" />
+      <entry key="H4" value="732.8223180866972" />
+      <entry key="D1" value="1842.4799653800587" />
+      <entry key="W1" value="2900.9233819963342" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -116,23 +109,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9138314502294005" />
-      <entry key="MS500" value="0.9821416482300704" />
-      <entry key="S2" value="1.0390612259057004" />
-      <entry key="S5" value="1.5310052235106908" />
-      <entry key="S10" value="2.967267009074125" />
-      <entry key="S30" value="13.876375469621594" />
-      <entry key="S60" value="33.48525973731922" />
-      <entry key="M2" value="63.40617012541622" />
-      <entry key="M5" value="126.80476983308547" />
-      <entry key="M10" value="207.68740934601476" />
-      <entry key="M15" value="263.490995638286" />
-      <entry key="M30" value="370.2894302778909" />
-      <entry key="H1" value="506.1185342525573" />
-      <entry key="H2" value="664.2607638417528" />
-      <entry key="H4" value="827.0759038720586" />
-      <entry key="D1" value="1875.2759423024" />
-      <entry key="W1" value="2902.0275445390507" />
+      <entry key="MS100" value="0.9439446451896628" />
+      <entry key="MS500" value="1.4811621176195642" />
+      <entry key="S2" value="3.214696301340861" />
+      <entry key="S5" value="4.9493738185588985" />
+      <entry key="S10" value="6.135633871426902" />
+      <entry key="S30" value="7.278415601953276" />
+      <entry key="S60" value="7.624699461749304" />
+      <entry key="M2" value="7.808560997124707" />
+      <entry key="M5" value="8.147437863060539" />
+      <entry key="M10" value="16.70863149153947" />
+      <entry key="M15" value="39.87101996063718" />
+      <entry key="M30" value="136.82183595297815" />
+      <entry key="H1" value="306.5305507870088" />
+      <entry key="H2" value="518.1628539693829" />
+      <entry key="H4" value="732.8212125029559" />
+      <entry key="D1" value="1842.4795223064573" />
+      <entry key="W1" value="2900.923286282917" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -257,7 +250,7 @@
       <workItem from="1796220508324" duration="559000" />
       <workItem from="1796221362485" duration="2865000" />
       <workItem from="1796240523287" duration="5881000" />
-      <workItem from="1796306348382" duration="5795000" />
+      <workItem from="1796306348382" duration="6707000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -355,7 +348,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796241637563</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="file access quota limit">
+      <option name="closed" value="true" />
+      <created>1796327717112</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1796327717112</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -387,6 +388,7 @@
     <MESSAGE value="Site live" />
     <MESSAGE value="re-configure cloudflare config" />
     <MESSAGE value="babel support config" />
-    <option name="LAST_COMMIT_MESSAGE" value="babel support config" />
+    <MESSAGE value="file access quota limit" />
+    <option name="LAST_COMMIT_MESSAGE" value="file access quota limit" />
   </component>
 </project>
