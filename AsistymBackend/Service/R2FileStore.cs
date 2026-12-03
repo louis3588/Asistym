@@ -1,0 +1,59 @@
+using Amazon.Runtime;
+using Amazon.S3;
+using Amazon.S3.Model;
+
+namespace AsistymBackend.Service;
+
+public sealed class R2FileStore : IDisposable
+{
+    private readonly AmazonS3Client client;
+    private readonly string bucketName;
+
+    public R2FileStore(IConfiguration configuration)
+    {
+        var endpoint = configuration["R2:Endpoint"];
+        var accessKey = configuration["R2:AccessKeyId"];
+        var secretKey = configuration["R2:SecretAccessKey"];
+        bucketName = configuration["R2:Bucket"] ?? "";
+
+        if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var endpointUri) ||
+            endpointUri.Scheme != Uri.UriSchemeHttps ||
+            !endpointUri.Host.EndsWith(".r2.cloudflarestorage.com", StringComparison.OrdinalIgnoreCase) ||
+            string.IsNullOrWhiteSpace(accessKey) || string.IsNullOrWhiteSpace(secretKey) ||
+            string.IsNullOrWhiteSpace(bucketName))
+        {
+            throw new InvalidOperationException("R2 storage is not configured correctly.");
+        }
+
+        client = new AmazonS3Client(new BasicAWSCredentials(accessKey, secretKey), new AmazonS3Config
+        {
+            ServiceURL = endpointUri.GetLeftPart(UriPartial.Authority),
+            ForcePathStyle = true,
+            AuthenticationRegion = "auto"
+        });
+    }
+
+    public async Task UploadAsync(string objectKey, Stream contents, string contentType, CancellationToken cancellationToken)
+    {
+        var request = new PutObjectRequest
+        {
+            BucketName = bucketName,
+            Key = objectKey,
+            InputStream = contents,
+            ContentType = contentType,
+            AutoCloseStream = false
+        };
+
+        await client.PutObjectAsync(request, cancellationToken);
+    }
+
+    public Task<GetObjectResponse> OpenAsync(string objectKey, CancellationToken cancellationToken) =>
+        client.GetObjectAsync(new GetObjectRequest { BucketName = bucketName, Key = objectKey }, cancellationToken);
+
+    public async Task DeleteAsync(string objectKey, CancellationToken cancellationToken)
+    {
+        await client.DeleteObjectAsync(new DeleteObjectRequest { BucketName = bucketName, Key = objectKey }, cancellationToken);
+    }
+
+    public void Dispose() => client.Dispose();
+}

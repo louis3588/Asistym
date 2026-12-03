@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="re-configure cloudflare config">
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="babel support config">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/public/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/AsistymBackend.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/AsistymBackend.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/replay_pid25956.log" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,25 +73,28 @@
     &quot;repository&quot;: &quot;Catalystic&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/AsistymBackend/Security/BlogEndpoints.cs" root0="SKIP_HIGHLIGHTING" />
+  </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0013919456092277" />
-      <entry key="MS500" value="1.4498374462333214" />
-      <entry key="S2" value="4.199373310480405" />
-      <entry key="S5" value="8.104794120853095" />
-      <entry key="S10" value="11.969532343346694" />
-      <entry key="S30" value="20.551393633442622" />
-      <entry key="S60" value="28.037100507985667" />
-      <entry key="M2" value="37.776181657323335" />
-      <entry key="M5" value="55.128860394071175" />
-      <entry key="M10" value="76.14124628114287" />
-      <entry key="M15" value="97.02189291543905" />
-      <entry key="M30" value="158.3954174416085" />
-      <entry key="H1" value="251.62722846975342" />
-      <entry key="H2" value="354.5815293630441" />
-      <entry key="H4" value="465.77054190649085" />
-      <entry key="D1" value="1460.0175192122024" />
-      <entry key="W1" value="2446.5004298360577" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000020903000086" />
+      <entry key="S2" value="1.0437523104786999" />
+      <entry key="S5" value="1.53376352690156" />
+      <entry key="S10" value="2.969948097495536" />
+      <entry key="S30" value="13.880802781083393" />
+      <entry key="S60" value="33.49195821833611" />
+      <entry key="M2" value="63.4150573344894" />
+      <entry key="M5" value="126.81318820432803" />
+      <entry key="M10" value="207.69377520217432" />
+      <entry key="M15" value="263.4961156823643" />
+      <entry key="M30" value="370.2930080443967" />
+      <entry key="H1" value="506.1212244895602" />
+      <entry key="H2" value="664.2626924619439" />
+      <entry key="H4" value="827.0771585600962" />
+      <entry key="D1" value="1875.2763942042372" />
+      <entry key="W1" value="2902.027640409974" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -109,23 +116,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.902513616146416" />
-      <entry key="MS500" value="1.420574908560303" />
-      <entry key="S2" value="4.177930846418048" />
-      <entry key="S5" value="8.08764164049018" />
-      <entry key="S10" value="11.95648136091125" />
-      <entry key="S30" value="20.542770378336705" />
-      <entry key="S60" value="28.030403028641615" />
-      <entry key="M2" value="37.770780253326414" />
-      <entry key="M5" value="55.12474251314837" />
-      <entry key="M10" value="76.13794707025025" />
-      <entry key="M15" value="97.01884416224969" />
-      <entry key="M30" value="158.39262849544082" />
-      <entry key="H1" value="251.62496483833698" />
-      <entry key="H2" value="354.5799768308077" />
-      <entry key="H4" value="465.76957070016306" />
-      <entry key="D1" value="1460.0171337592135" />
-      <entry key="W1" value="2446.500344954471" />
+      <entry key="MS100" value="0.9138314502294005" />
+      <entry key="MS500" value="0.9821416482300704" />
+      <entry key="S2" value="1.0390612259057004" />
+      <entry key="S5" value="1.5310052235106908" />
+      <entry key="S10" value="2.967267009074125" />
+      <entry key="S30" value="13.876375469621594" />
+      <entry key="S60" value="33.48525973731922" />
+      <entry key="M2" value="63.40617012541622" />
+      <entry key="M5" value="126.80476983308547" />
+      <entry key="M10" value="207.68740934601476" />
+      <entry key="M15" value="263.490995638286" />
+      <entry key="M30" value="370.2894302778909" />
+      <entry key="H1" value="506.1185342525573" />
+      <entry key="H2" value="664.2607638417528" />
+      <entry key="H4" value="827.0759038720586" />
+      <entry key="D1" value="1875.2759423024" />
+      <entry key="W1" value="2902.0275445390507" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -137,31 +144,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "#37 on devops",
-    "ignore.virus.scanning.warn.message": "true",
-    "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "D:/Code/JavaScript/Asistym",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "node",
-    "nodejs_package_manager_path": "npm",
-    "npm.start.executor": "Run",
-    "npm.start:all.executor": "Run",
-    "settings.editor.selected.configurable": "com.intellij.air.settings.ai.providers",
-    "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;development&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Code/JavaScript/Asistym&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.start.executor&quot;: &quot;Run&quot;,
+    &quot;npm.start:all.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.air.settings.ai.providers&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib&quot;
   }
-}]]></component>
+}</component>
   <component name="ReactDesignerToolWindowState">
     <option name="myId2Visible">
       <map>
@@ -246,7 +256,8 @@
       <workItem from="1796219495845" duration="672000" />
       <workItem from="1796220508324" duration="559000" />
       <workItem from="1796221362485" duration="2865000" />
-      <workItem from="1796240523287" duration="1003000" />
+      <workItem from="1796240523287" duration="5881000" />
+      <workItem from="1796306348382" duration="5795000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -336,12 +347,21 @@
       <option name="project" value="LOCAL" />
       <updated>1796223850168</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="babel support config">
+      <option name="closed" value="true" />
+      <created>1796241637562</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796241637563</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
       <map>
@@ -354,6 +374,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="user profile provision init" />
     <MESSAGE value="static pages initialised" />
     <MESSAGE value="client to admin messaging" />
@@ -365,6 +386,7 @@
     <MESSAGE value="small styling amendments" />
     <MESSAGE value="Site live" />
     <MESSAGE value="re-configure cloudflare config" />
-    <option name="LAST_COMMIT_MESSAGE" value="re-configure cloudflare config" />
+    <MESSAGE value="babel support config" />
+    <option name="LAST_COMMIT_MESSAGE" value="babel support config" />
   </component>
 </project>

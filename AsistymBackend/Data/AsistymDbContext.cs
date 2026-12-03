@@ -12,6 +12,8 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     }
     
     public DbSet<User> Users => Set<User>();
+    public DbSet<StoredFile> StoredFiles => Set<StoredFile>();
+    public DbSet<StoredFileAccess> StoredFileAccess => Set<StoredFileAccess>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
     public DbSet<BlogLabel> BlogLabels => Set<BlogLabel>();
@@ -30,6 +32,22 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<StoredFile>(entity =>
+        {
+            entity.HasIndex(file => file.ObjectKey).IsUnique();
+            entity.Property(file => file.ObjectKey).HasMaxLength(128).IsRequired();
+            entity.Property(file => file.DisplayName).HasMaxLength(255).IsRequired();
+            entity.Property(file => file.ContentType).HasMaxLength(128).IsRequired();
+            entity.Property(file => file.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Size", "\"SizeBytes\" > 0"));
+            entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting')"));
+        });
+        modelBuilder.Entity<StoredFileAccess>(entity =>
+        {
+            entity.HasKey(access => new { access.StoredFileId, access.ClientId });
+            entity.HasOne(access => access.StoredFile).WithMany(file => file.Access).HasForeignKey(access => access.StoredFileId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(access => access.Client).WithMany().HasForeignKey(access => access.ClientId).OnDelete(DeleteBehavior.Cascade);
+        });
         modelBuilder.Entity<WeeklyReview>(entity =>
         {
             entity.HasOne(review => review.ClientData).WithMany().HasForeignKey(review => review.ClientDataId).OnDelete(DeleteBehavior.Cascade);
