@@ -4,7 +4,7 @@ using Amazon.S3.Model;
 
 namespace AsistymBackend.Service;
 
-public sealed class R2FileStore : IDisposable
+public sealed class R2FileStore : IFileStore, IDisposable
 {
     private readonly AmazonS3Client client;
     private readonly string bucketName;
@@ -41,7 +41,8 @@ public sealed class R2FileStore : IDisposable
             Key = objectKey,
             InputStream = contents,
             ContentType = contentType,
-            AutoCloseStream = false
+            AutoCloseStream = false,
+            AutoResetStreamPosition = false
         };
 
         await client.PutObjectAsync(request, cancellationToken);
@@ -49,6 +50,13 @@ public sealed class R2FileStore : IDisposable
 
     public Task<GetObjectResponse> OpenAsync(string objectKey, CancellationToken cancellationToken) =>
         client.GetObjectAsync(new GetObjectRequest { BucketName = bucketName, Key = objectKey }, cancellationToken);
+
+    public Task<ListObjectsV2Response> ListAsync(string? continuationToken, CancellationToken cancellationToken) =>
+        client.ListObjectsV2Async(new ListObjectsV2Request
+        {
+            BucketName = bucketName,
+            ContinuationToken = continuationToken
+        }, cancellationToken);
 
     public async Task DeleteAsync(string objectKey, CancellationToken cancellationToken)
     {

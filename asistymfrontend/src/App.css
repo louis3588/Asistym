@@ -1388,6 +1388,7 @@ body {
 .calendar-event-meeting, .client-portal button.calendar-event-meeting { background: #eae3f3; color: #49355e; }
 .calendar-export { display: inline-block; background: rgba(255,255,255,.2); color: white; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: .5rem .75rem; text-decoration: none; }
 .calendar-export:hover, .calendar-export:focus-visible { color: white; background: rgba(255,255,255,.35); }
+.file-preview { display: block; width: 100%; min-height: 32rem; border: 1px solid #c6dcc1; border-radius: 12px; background: white; }
 .calendar-booking > form { margin-top: 1.5rem; }
 .calendar-booking > ul { list-style: none; padding: 0; }
 .calendar-booking > ul > li { margin: .75rem 0; padding: 1rem; border: 1px solid #d5e3d1; border-radius: 12px; background: #f8fbf7; }

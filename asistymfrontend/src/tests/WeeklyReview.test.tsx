@@ -8,7 +8,7 @@ test("client submits seven ratings and a next review date", async () => {
   const fetchMock = jest.spyOn(window, "fetch")
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
     .mockResolvedValueOnce({ ok: true } as Response);
-  render(<MemoryRouter><WeeklyReview /></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><WeeklyReview /></MemoryRouter>);
   for (const label of ["physical", "dietary", "social", "emotional", "intellectual", "habitual", "financial"]) {
     fireEvent.change(screen.getByLabelText(label), { target: { value: "6" } });
   }
@@ -32,7 +32,7 @@ test.each([
   jest.spyOn(window, "fetch")
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
     .mockResolvedValueOnce({ ok: false, status } as Response);
-  render(<MemoryRouter><WeeklyReview /></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><WeeklyReview /></MemoryRouter>);
   for (const label of ["physical", "dietary", "social", "emotional", "intellectual", "habitual", "financial"]) {
     fireEvent.change(screen.getByLabelText(label), { target: { value: "6.5" } });
   }

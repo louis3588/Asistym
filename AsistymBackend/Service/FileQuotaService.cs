@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AsistymBackend.Service;
 
-public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider)
+public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider) : IFileQuotaService
 {
     public const long LimitBytes = 9_500_000_000;
 
@@ -28,7 +28,7 @@ public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider)
 
         var usedBytes = await db.StoredFiles.SumAsync(file => (long?)file.SizeBytes, cancellationToken) ?? 0;
 
-        if (usedBytes > LimitBytes - sizeBytes)
+        if (!CanReserve(usedBytes, sizeBytes))
         {
             await transaction.RollbackAsync(cancellationToken);
             return null;
@@ -49,5 +49,11 @@ public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider)
         await transaction.CommitAsync(cancellationToken);
 
         return storedFile;
+    }
+
+    public static bool CanReserve(long usedBytes, long requestedBytes)
+    {
+        return usedBytes >= 0 && requestedBytes > 0 &&
+               requestedBytes <= LimitBytes && usedBytes <= LimitBytes - requestedBytes;
     }
 }
