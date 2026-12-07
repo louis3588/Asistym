@@ -44,7 +44,7 @@ public static class FileEndpoints
 
             await using var contents = upload.OpenReadStream();
             var file = await transfers.UploadAsync(displayName, "application/octet-stream", contents,
-                upload.Length, context.RequestAborted);
+                upload.Length, context.RequestAborted, upload.FileName);
 
             return file is null
                 ? Results.Conflict(new { error = "The file storage limit has been reached." })
@@ -57,6 +57,20 @@ public static class FileEndpoints
             if (!await ValidCsrfAsync(context, antiforgery)) return Results.BadRequest();
             return await transfers.DeleteAsync(fileId, context.RequestAborted)
                 ? Results.NoContent() : Results.NotFound();
+        });
+
+        admin.MapPost("/{fileId:int}/retry-deletion", async (int fileId, FileRecoveryService recovery,
+            HttpContext context, IAntiforgery antiforgery) =>
+        {
+            if (!await ValidCsrfAsync(context, antiforgery)) return Results.BadRequest();
+            return await recovery.RetryDeletionAsync(fileId, context.RequestAborted)
+                ? Results.NoContent() : Results.NotFound();
+        });
+
+        admin.MapGet("/reconciliation", async (FileReconciliationService reconciliation, HttpContext context) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(await reconciliation.InspectAsync(context.RequestAborted));
         });
 
         admin.MapPut("/{fileId:int}/clients/{clientId:int}", async (int fileId, int clientId,
@@ -86,7 +100,7 @@ public static class FileEndpoints
             var files = await accessService.ListForClientAsync(clientId, context.RequestAborted);
             return Results.Ok(files.Select(access => new
             {
-                access.StoredFile.Id, access.StoredFile.DisplayName, access.StoredFile.SizeBytes,
+                access.StoredFile.Id, access.StoredFile.DisplayName, access.StoredFile.OriginalFileName, access.StoredFile.SizeBytes,
                 access.StoredFile.ContentType, access.StoredFile.CreatedAt, access.CanDownload
             }));
         });
@@ -137,6 +151,42 @@ public static class FileEndpoints
 
         var previewType = FilePreviewPolicy.GetContentType(prefix.AsSpan(0, bytesRead));
 
+        if (!download && previewType is null &&
+            string.Equals(Path.GetExtension(file.OriginalFileName), ".docx", StringComparison.OrdinalIgnoreCase))
+        {
+            // Keep the conversion bounded: the container also needs memory for
+            // the application and database connections.
+            if (file.SizeBytes > 10_000_000)
+            {
+                context.Response.StatusCode = StatusCodes.Status413PayloadTooLarge;
+                return;
+            }
+
+            await using var document = new MemoryStream();
+            await document.WriteAsync(prefix.AsMemory(0, bytesRead), context.RequestAborted);
+            await remote.ResponseStream.CopyToAsync(document, context.RequestAborted);
+            document.Position = 0;
+
+            try
+            {
+                var text = DocxPreviewExtractor.Extract(document);
+                var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+                context.Response.Headers.CacheControl = "no-store";
+                context.Response.Headers.XContentTypeOptions = "nosniff";
+                context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'";
+                context.Response.Headers.ContentDisposition = "inline";
+                context.Response.ContentType = "text/plain; charset=utf-8";
+                context.Response.ContentLength = bytes.Length;
+                await context.Response.Body.WriteAsync(bytes, context.RequestAborted);
+            }
+            catch (Exception exception) when (exception is InvalidDataException or System.Xml.XmlException)
+            {
+                context.Response.StatusCode = StatusCodes.Status415UnsupportedMediaType;
+            }
+
+            return;
+        }
+
         if (!download && previewType is null)
         {
             context.Response.StatusCode = StatusCodes.Status415UnsupportedMediaType;
@@ -153,7 +203,7 @@ public static class FileEndpoints
         {
             var disposition = new Microsoft.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
             {
-                FileNameStar = file.DisplayName
+                FileNameStar = file.OriginalFileName ?? file.DisplayName
             };
             context.Response.Headers.ContentDisposition = disposition.ToString();
         }

@@ -1,4 +1,6 @@
-import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+
+const filesEnabled = process.env.ASISTYM_ENABLE_R2 === "true";
 
 const backend = defineContainer({
   name: "asistym-backend",
@@ -13,11 +15,20 @@ export default defineConfig({
     compatibilityDate: "2026-12-02",
     workersDev: false,
     previewUrls: false,
+    triggers: filesEnabled ? [triggers.scheduled({ schedule: "0 0 * * 1,4" })] : [],
     exports: { BackendContainer: exports.durableObject({ storage: "sqlite", container: backend }) },
     env: {
       PGHOST: bindings.secret(), PGDATABASE: bindings.secret(), PGUSER: bindings.secret(),
       PGPASSWORD: bindings.secret(), PGSSLMODE: bindings.secret(), PGCHANNELBINDING: bindings.secret(),
       DATA_PROTECTION_CERTIFICATE: bindings.secret(), DATA_PROTECTION_PASSWORD: bindings.secret(),
+      R2_ENABLED: bindings.text(filesEnabled ? "true" : "false"),
+      ...(filesEnabled ? {
+        R2_ENDPOINT: bindings.secret(),
+        R2_BUCKET: bindings.secret(),
+        R2_ACCESS_KEY_ID: bindings.secret(),
+        R2_SECRET_ACCESS_KEY: bindings.secret(),
+        R2_RECOVERY_SECRET: bindings.secret(),
+      } : {}),
     },
   },
   containers: [backend],

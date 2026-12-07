@@ -2,6 +2,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import { csrfToken, sendRequest } from "../api";
 import { TransferProgress, uploadFile } from "../fileTransfers";
 import TransferProgressBar from "./TransferProgressBar";
+import StorageOverview from "./StorageOverview";
 
 type FileEntry = { id: number; displayName: string; sizeBytes: number; status: number; access: { clientId: number; canDownload: boolean }[] };
 
@@ -58,7 +59,27 @@ export default function AdminFiles({ clientId }: { clientId: number }) {
     }
   }
 
+  async function markForDeletion(fileId: number) {
+    setBusy(true);
+    setFeedback("");
+    try {
+      const response = await fetch(`/api/admin/files/${fileId}`, {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "X-CSRF-TOKEN": await csrfToken() },
+      });
+      if (!response.ok) throw new Error();
+      await load();
+      setFeedback("File marked for deletion.");
+    } catch {
+      setFeedback("Unable to mark the file for deletion.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return <section aria-label="Client files">
+    <StorageOverview files={files} busy={busy} onMarkForDeletion={fileId => void markForDeletion(fileId)} />
     <form onSubmit={event => void upload(event)}>
       <label>File <input name="file" type="file" required /></label>
       <label>Display name <input name="displayName" maxLength={255} required /></label>

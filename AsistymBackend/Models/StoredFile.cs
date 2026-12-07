@@ -8,6 +8,8 @@ public class StoredFile
 
     public string DisplayName { get; set; } = "";
 
+    public string? OriginalFileName { get; set; }
+
     public string ContentType { get; set; } = "";
 
     public long SizeBytes { get; set; }
@@ -15,6 +17,10 @@ public class StoredFile
     public DateTime CreatedAt { get; set; }
 
     public StoredFileStatus Status { get; set; } = StoredFileStatus.Pending;
+
+    public Guid? UploadLeaseId { get; set; }
+
+    public DateTime? UploadLeaseExpiresAt { get; set; }
 
     public ICollection<StoredFileAccess> Access { get; set; } = new List<StoredFileAccess>();
 }

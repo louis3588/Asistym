@@ -4,5 +4,6 @@ public enum StoredFileStatus
 {
     Pending,
     Ready,
-    Deleting
+    Deleting,
+    Recovering
 }

@@ -1389,6 +1389,14 @@ body {
 .calendar-export { display: inline-block; background: rgba(255,255,255,.2); color: white; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: .5rem .75rem; text-decoration: none; }
 .calendar-export:hover, .calendar-export:focus-visible { color: white; background: rgba(255,255,255,.35); }
 .file-preview { display: block; width: 100%; min-height: 32rem; border: 1px solid #c6dcc1; border-radius: 12px; background: white; }
+.storage-overview { padding: 1.25rem; border: 1px solid #cfe1cd; border-radius: 18px; background: #f5faf3; }
+.storage-overview summary { display: grid; gap: .65rem; cursor: pointer; }
+.storage-bar { display: flex; overflow: hidden; height: 1rem; border-radius: 999px; background: #dce8d9; }
+.storage-bar > span { min-width: 0; }
+.storage-schedule { padding: .8rem; border-radius: 10px; background: #e4f2df; }
+.storage-table-scroll { overflow-x: auto; }
+.storage-table-scroll table { width: 100%; border-collapse: collapse; text-align: left; }
+.storage-table-scroll th, .storage-table-scroll td { padding: .75rem; border-bottom: 1px solid #d5e3d1; }
 .calendar-booking > form { margin-top: 1.5rem; }
 .calendar-booking > ul { list-style: none; padding: 0; }
 .calendar-booking > ul > li { margin: .75rem 0; padding: 1rem; border: 1px solid #d5e3d1; border-radius: 12px; background: #f8fbf7; }

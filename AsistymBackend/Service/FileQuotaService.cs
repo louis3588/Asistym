@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AsistymBackend.Service;
 
-public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider) : IFileQuotaService
+public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider, IFileStore store) : IFileQuotaService
 {
     public const long LimitBytes = 9_500_000_000;
 
@@ -26,7 +26,7 @@ public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider) : 
 
         await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock({QuotaLock})", cancellationToken);
 
-        var usedBytes = await db.StoredFiles.SumAsync(file => (long?)file.SizeBytes, cancellationToken) ?? 0;
+        var usedBytes = await AccountedBytesAsync(cancellationToken);
 
         if (!CanReserve(usedBytes, sizeBytes))
         {
@@ -41,6 +41,8 @@ public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider) : 
             ContentType = contentType,
             SizeBytes = sizeBytes,
             CreatedAt = timeProvider.GetUtcNow().UtcDateTime,
+            UploadLeaseId = Guid.NewGuid(),
+            UploadLeaseExpiresAt = timeProvider.GetUtcNow().UtcDateTime.AddMinutes(30),
             Status = StoredFileStatus.Pending
         };
 
@@ -55,5 +57,45 @@ public class FileQuotaService(AsistymDbContext db, TimeProvider timeProvider) : 
     {
         return usedBytes >= 0 && requestedBytes > 0 &&
                requestedBytes <= LimitBytes && usedBytes <= LimitBytes - requestedBytes;
+    }
+
+    public async Task<long> AccountedBytesAsync(CancellationToken cancellationToken)
+    {
+        var tracked = await db.StoredFiles.AsNoTracking()
+            .Select(file => new { file.ObjectKey, file.SizeBytes })
+            .ToDictionaryAsync(file => file.ObjectKey, file => file.SizeBytes, cancellationToken);
+
+        var total = tracked.Values.Aggregate(0L, AddCapped);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var tokens = new HashSet<string>(StringComparer.Ordinal);
+        string? continuationToken = null;
+
+        do
+        {
+            var page = await store.ListAsync(continuationToken, cancellationToken);
+
+            foreach (var item in page.S3Objects)
+            {
+                if (!seen.Add(item.Key) || item.Size < 0)
+                    throw new InvalidOperationException("R2 returned an invalid object listing.");
+
+                if (!tracked.TryGetValue(item.Key, out var recordedBytes))
+                    total = AddCapped(total, item.Size);
+                else if (item.Size > recordedBytes)
+                    total = AddCapped(total, item.Size - recordedBytes);
+            }
+
+            continuationToken = page.IsTruncated ? page.NextContinuationToken : null;
+            if (page.IsTruncated && (string.IsNullOrEmpty(continuationToken) || !tokens.Add(continuationToken)))
+                throw new InvalidOperationException("R2 returned an invalid continuation token.");
+        } while (continuationToken is not null);
+
+        return total;
+    }
+
+    private static long AddCapped(long total, long value)
+    {
+        if (value < 0) throw new InvalidOperationException("A file has an invalid size.");
+        return value > LimitBytes - Math.Min(total, LimitBytes) ? LimitBytes + 1 : total + value;
     }
 }

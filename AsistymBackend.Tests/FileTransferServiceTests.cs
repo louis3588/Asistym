@@ -12,6 +12,20 @@ public class FileTransferServiceTests
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 
     [Fact]
+    public async Task IncorrectUploadLengthDoesNotCreateReservation()
+    {
+        await using var db = CreateDatabase();
+        var store = new FakeStore();
+        var service = new FileTransferService(db, new FakeQuota(db), store);
+        await using var contents = new MemoryStream(new byte[] { 1, 2, 3 });
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.UploadAsync("Notes", "application/octet-stream", contents, 2, default));
+
+        Assert.Empty(await db.StoredFiles.ToListAsync());
+        Assert.Equal(0, store.UploadedBytes);
+    }
+
+    [Fact]
     public async Task SuccessfulUploadMarksReservationReady()
     {
         await using var db = CreateDatabase();
@@ -27,6 +41,21 @@ public class FileTransferServiceTests
     }
 
     [Fact]
+    public async Task UploadKeepsOnlyTheOriginalFileNameSeparatelyFromDisplayName()
+    {
+        await using var db = CreateDatabase();
+        var service = new FileTransferService(db, new FakeQuota(db), new FakeStore());
+        await using var contents = new MemoryStream(new byte[] { 1, 2, 3 });
+
+        var file = await service.UploadAsync("Wellness guide", "application/octet-stream", contents, 3, default, @"C:\private\guide.docx");
+
+        Assert.NotNull(file);
+        Assert.Equal("Wellness guide", file.DisplayName);
+        Assert.Equal("guide.docx", file.OriginalFileName);
+        Assert.Equal("files/test", file.ObjectKey);
+    }
+
+    [Fact]
     public async Task FailedUploadKeepsPendingReservation()
     {
         await using var db = CreateDatabase();
@@ -39,23 +68,54 @@ public class FileTransferServiceTests
     }
 
     [Fact]
-    public async Task FailedDeletionKeepsDeletingReservation()
+    public async Task ExpiredLeaseCannotMarkAnUploadedFileReady()
+    {
+        await using var db = CreateDatabase();
+        var service = new FileTransferService(db, new FakeQuota(db, expired: true), new FakeStore());
+        await using var contents = new MemoryStream(new byte[] { 1, 2, 3 });
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.UploadAsync("Notes", "application/octet-stream", contents, 3, default));
+
+        Assert.Equal(StoredFileStatus.Pending, (await db.StoredFiles.SingleAsync()).Status);
+    }
+
+    [Fact]
+    public async Task RequestingDeletionKeepsTheReservationUntilRecovery()
     {
         await using var db = CreateDatabase();
         db.StoredFiles.Add(new StoredFile { Id = 1, ObjectKey = "files/test", DisplayName = "Notes", ContentType = "application/octet-stream", SizeBytes = 3, Status = StoredFileStatus.Ready });
         await db.SaveChangesAsync();
         var service = new FileTransferService(db, new FakeQuota(db), new FakeStore { FailDelete = true });
 
-        await Assert.ThrowsAsync<IOException>(() => service.DeleteAsync(1, default));
+        Assert.True(await service.DeleteAsync(1, default));
 
         Assert.Equal(StoredFileStatus.Deleting, (await db.StoredFiles.SingleAsync()).Status);
     }
 
-    private sealed class FakeQuota(AsistymDbContext db) : IFileQuotaService
+    [Fact]
+    public async Task RecoveryRetriesDeletingFilesWithoutRemovingPendingUploads()
+    {
+        await using var db = CreateDatabase();
+        db.StoredFiles.AddRange(
+            new StoredFile { Id = 1, ObjectKey = "files/deleting", DisplayName = "Deleting", ContentType = "application/octet-stream", SizeBytes = 3, Status = StoredFileStatus.Deleting },
+            new StoredFile { Id = 2, ObjectKey = "files/pending", DisplayName = "Pending", ContentType = "application/octet-stream", SizeBytes = 3, Status = StoredFileStatus.Pending });
+        await db.SaveChangesAsync();
+
+        var failingRecovery = new FileRecoveryService(db, new FakeStore { FailDelete = true });
+        await Assert.ThrowsAsync<IOException>(() => failingRecovery.RetryDeletionAsync(1, default));
+        Assert.Equal(StoredFileStatus.Deleting, (await db.StoredFiles.SingleAsync(file => file.Id == 1)).Status);
+
+        var recovery = new FileRecoveryService(db, new FakeStore());
+        Assert.False(await recovery.RetryDeletionAsync(2, default));
+        Assert.True(await recovery.RetryDeletionAsync(1, default));
+        Assert.Equal(StoredFileStatus.Pending, (await db.StoredFiles.SingleAsync()).Status);
+    }
+
+    private sealed class FakeQuota(AsistymDbContext db, bool expired = false) : IFileQuotaService
     {
         public async Task<StoredFile?> ReserveAsync(string displayName, string contentType, long sizeBytes, CancellationToken cancellationToken)
         {
-            var file = new StoredFile { ObjectKey = "files/test", DisplayName = displayName, ContentType = contentType, SizeBytes = sizeBytes, Status = StoredFileStatus.Pending };
+            var file = new StoredFile { ObjectKey = "files/test", DisplayName = displayName, ContentType = contentType, SizeBytes = sizeBytes, Status = StoredFileStatus.Pending, UploadLeaseId = Guid.NewGuid(), UploadLeaseExpiresAt = DateTime.UtcNow.AddMinutes(expired ? -1 : 30) };
             db.StoredFiles.Add(file);
             await db.SaveChangesAsync(cancellationToken);
             return file;

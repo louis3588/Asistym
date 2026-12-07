@@ -3,7 +3,7 @@ import { downloadFile, TransferProgress } from "../fileTransfers";
 import FilePreview from "./FilePreview";
 import TransferProgressBar from "./TransferProgressBar";
 
-type ClientFile = { id: number; displayName: string; sizeBytes: number; canDownload: boolean };
+type ClientFile = { id: number; displayName: string; originalFileName: string | null; sizeBytes: number; canDownload: boolean };
 
 export default function ClientFiles() {
   const [files, setFiles] = useState<ClientFile[]>([]);
@@ -34,7 +34,7 @@ export default function ClientFiles() {
     setBusy(true);
     setProgress({ loaded: 0, total: null });
     try {
-      await downloadFile(file.id, file.displayName, setProgress);
+      await downloadFile(file.id, file.originalFileName || file.displayName, setProgress);
     } catch {
       setError("Unable to download this file.");
     } finally {

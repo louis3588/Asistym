@@ -369,13 +369,25 @@ namespace AsistymBackend.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)");
 
+                    b.Property<string>("OriginalFileName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
                     b.Property<long>("SizeBytes")
                         .HasColumnType("bigint");
 
                     b.Property<string>("Status")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)");
+
+                    b.Property<DateTime?>("UploadLeaseExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UploadLeaseId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
@@ -386,7 +398,7 @@ namespace AsistymBackend.Migrations
                         {
                             t.HasCheckConstraint("CK_StoredFile_Size", "\"SizeBytes\" > 0");
 
-                            t.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting')");
+                            t.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting', 'Recovering')");
                         });
                 });
 

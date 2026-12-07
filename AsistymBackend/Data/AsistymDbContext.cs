@@ -37,10 +37,12 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.HasIndex(file => file.ObjectKey).IsUnique();
             entity.Property(file => file.ObjectKey).HasMaxLength(128).IsRequired();
             entity.Property(file => file.DisplayName).HasMaxLength(255).IsRequired();
+            entity.Property(file => file.OriginalFileName).HasMaxLength(255);
             entity.Property(file => file.ContentType).HasMaxLength(128).IsRequired();
-            entity.Property(file => file.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(file => file.Status).HasConversion<string>().HasMaxLength(16).IsRequired().IsConcurrencyToken();
+            entity.Property(file => file.UploadLeaseId).IsConcurrencyToken();
             entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Size", "\"SizeBytes\" > 0"));
-            entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting')"));
+            entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting', 'Recovering')"));
         });
         modelBuilder.Entity<StoredFileAccess>(entity =>
         {

@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { runScheduledRecovery } from "./recovery.js";
 
 const portNumber = 8080;
 const timeoutMs = 120000;
@@ -30,7 +31,13 @@ export class BackendContainer extends DurableObject {
         PGHOST: this.env.PGHOST, PGDATABASE: this.env.PGDATABASE, PGUSER: this.env.PGUSER,
         PGPASSWORD: this.env.PGPASSWORD, PGSSLMODE: this.env.PGSSLMODE, PGCHANNELBINDING: this.env.PGCHANNELBINDING,
         DataProtection__UseDatabase: "true", DataProtection__CertificateBase64: this.env.DATA_PROTECTION_CERTIFICATE,
-        DataProtection__CertificatePassword: this.env.DATA_PROTECTION_PASSWORD, CloudflareContainer: "true"
+        DataProtection__CertificatePassword: this.env.DATA_PROTECTION_PASSWORD, CloudflareContainer: "true",
+        R2__Enabled: this.env.R2_ENABLED || "false",
+        R2__Endpoint: this.env.R2_ENDPOINT || "",
+        R2__Bucket: this.env.R2_BUCKET || "",
+        R2__AccessKeyId: this.env.R2_ACCESS_KEY_ID || "",
+        R2__SecretAccessKey: this.env.R2_SECRET_ACCESS_KEY || "",
+        R2__RecoverySecret: this.env.R2_RECOVERY_SECRET || ""
       } });
     }
     await container.setInactivityTimeout(timeoutMs);
@@ -50,5 +57,8 @@ export class BackendContainer extends DurableObject {
 export default {
   fetch(request, env, ctx) {
     return ctx.exports.BackendContainer.getByName("backend").fetch(request);
-  }
+  },
+  async scheduled(controller, env, ctx) {
+    await runScheduledRecovery(env, ctx);
+  },
 };
