@@ -89,9 +89,12 @@ builder.Services.AddScoped<FileQuotaService>();
 builder.Services.AddScoped<IFileQuotaService>(services => services.GetRequiredService<FileQuotaService>());
 builder.Services.AddScoped<FileTransferService>();
 builder.Services.AddScoped<FileRecoveryService>();
+builder.Services.AddSingleton<IUploadLeaseHeartbeat, UploadLeaseHeartbeat>();
 builder.Services.AddScoped<FileReconciliationService>();
 builder.Services.AddScoped<R2FileStore>();
 builder.Services.AddScoped<IFileStore>(services => services.GetRequiredService<R2FileStore>());
+builder.Services.AddScoped<IFileReader>(services => services.GetRequiredService<R2FileStore>());
+builder.Services.AddSingleton<ILegacyWordPreview, LegacyWordPreview>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddAntiforgery(options =>

@@ -15,6 +15,12 @@ public static class FileEndpoints
     {
         var admin = app.MapGroup("/api/admin/files").RequireAuthorization("Admin");
 
+        admin.MapGet("/recovery-schedule", (IConfiguration configuration, HttpContext context) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new { enabled = configuration.GetValue<bool>("R2:RecoveryScheduled") });
+        });
+
         admin.MapGet("/", async (AsistymDbContext db, HttpContext context) =>
         {
             context.Response.Headers.CacheControl = "no-store";
@@ -106,16 +112,16 @@ public static class FileEndpoints
         });
 
         client.MapGet("/{fileId:int}/download", (int fileId, FileAccessService accessService,
-            R2FileStore store, HttpContext context) =>
-            StreamClientFileAsync(fileId, true, accessService, store, context));
+            IFileReader store, ILegacyWordPreview converter, HttpContext context) =>
+            StreamClientFileAsync(fileId, true, accessService, store, converter, context));
 
         client.MapGet("/{fileId:int}/preview", (int fileId, FileAccessService accessService,
-            R2FileStore store, HttpContext context) =>
-            StreamClientFileAsync(fileId, false, accessService, store, context));
+            IFileReader store, ILegacyWordPreview converter, HttpContext context) =>
+            StreamClientFileAsync(fileId, false, accessService, store, converter, context));
     }
 
     private static async Task StreamClientFileAsync(int fileId, bool download, FileAccessService accessService,
-        R2FileStore store, HttpContext context)
+        IFileReader store, ILegacyWordPreview converter, HttpContext context)
     {
         if (!int.TryParse(context.User.FindFirstValue(ClaimTypes.NameIdentifier), out var clientId) || clientId <= 0)
         {
@@ -151,8 +157,10 @@ public static class FileEndpoints
 
         var previewType = FilePreviewPolicy.GetContentType(prefix.AsSpan(0, bytesRead));
 
+        var extension = Path.GetExtension(file.OriginalFileName);
+        var legacyWord = string.Equals(extension, ".doc", StringComparison.OrdinalIgnoreCase);
         if (!download && previewType is null &&
-            string.Equals(Path.GetExtension(file.OriginalFileName), ".docx", StringComparison.OrdinalIgnoreCase))
+            (legacyWord || string.Equals(extension, ".docx", StringComparison.OrdinalIgnoreCase)))
         {
             // Keep the conversion bounded: the container also needs memory for
             // the application and database connections.
@@ -164,12 +172,29 @@ public static class FileEndpoints
 
             await using var document = new MemoryStream();
             await document.WriteAsync(prefix.AsMemory(0, bytesRead), context.RequestAborted);
-            await remote.ResponseStream.CopyToAsync(document, context.RequestAborted);
+            var buffer = new byte[8192];
+            int count;
+            while ((count = await remote.ResponseStream.ReadAsync(buffer, context.RequestAborted)) > 0)
+            {
+                if (document.Length + count > file.SizeBytes)
+                {
+                    context.Response.StatusCode = StatusCodes.Status502BadGateway;
+                    return;
+                }
+                await document.WriteAsync(buffer.AsMemory(0, count), context.RequestAborted);
+            }
+            if (document.Length != file.SizeBytes)
+            {
+                context.Response.StatusCode = StatusCodes.Status502BadGateway;
+                return;
+            }
             document.Position = 0;
 
             try
             {
-                var text = DocxPreviewExtractor.Extract(document);
+                var text = legacyWord
+                    ? await converter.ExtractAsync(document, context.RequestAborted)
+                    : DocxPreviewExtractor.Extract(document);
                 var bytes = System.Text.Encoding.UTF8.GetBytes(text);
                 context.Response.Headers.CacheControl = "no-store";
                 context.Response.Headers.XContentTypeOptions = "nosniff";
@@ -182,6 +207,14 @@ public static class FileEndpoints
             catch (Exception exception) when (exception is InvalidDataException or System.Xml.XmlException)
             {
                 context.Response.StatusCode = StatusCodes.Status415UnsupportedMediaType;
+            }
+            catch (HttpRequestException)
+            {
+                context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+            }
+            catch (OperationCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+            {
+                context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             }
 
             return;

@@ -37,6 +37,7 @@ public class FileTransferServiceTests
 
         Assert.NotNull(file);
         Assert.Equal(StoredFileStatus.Ready, (await db.StoredFiles.SingleAsync()).Status);
+        Assert.Equal("039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81", file!.ContentSha256);
         Assert.Equal(3, store.UploadedBytes);
     }
 
@@ -80,6 +81,18 @@ public class FileTransferServiceTests
     }
 
     [Fact]
+    public async Task LostLeaseCancelsTransferAndPreservesReservation()
+    {
+        await using var db = CreateDatabase();
+        var service = new FileTransferService(db, new FakeQuota(db), new FakeStore(), heartbeat: new LostLeaseHeartbeat());
+        await using var contents = new MemoryStream(new byte[] { 1, 2, 3 });
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.UploadAsync("Notes", "application/octet-stream", contents, 3, default));
+
+        Assert.Equal(StoredFileStatus.Pending, (await db.StoredFiles.SingleAsync()).Status);
+    }
+
+    [Fact]
     public async Task RequestingDeletionKeepsTheReservationUntilRecovery()
     {
         await using var db = CreateDatabase();
@@ -111,6 +124,16 @@ public class FileTransferServiceTests
         Assert.Equal(StoredFileStatus.Pending, (await db.StoredFiles.SingleAsync()).Status);
     }
 
+    [Fact]
+    public async Task LeaseRenewalRejectsNonUtcTimeAndEmptyLease()
+    {
+        await using var db = CreateDatabase();
+        var recovery = new FileRecoveryService(db, new FakeStore());
+
+        await Assert.ThrowsAsync<ArgumentException>(() => recovery.TryRenewUploadLeaseAsync(1, Guid.NewGuid(), DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified), default));
+        await Assert.ThrowsAsync<ArgumentException>(() => recovery.TryRenewUploadLeaseAsync(1, Guid.Empty, DateTime.UtcNow, default));
+    }
+
     private sealed class FakeQuota(AsistymDbContext db, bool expired = false) : IFileQuotaService
     {
         public async Task<StoredFile?> ReserveAsync(string displayName, string contentType, long sizeBytes, CancellationToken cancellationToken)
@@ -122,8 +145,19 @@ public class FileTransferServiceTests
         }
     }
 
+    private sealed class LostLeaseHeartbeat : IUploadLeaseHeartbeat
+    {
+        public Task MaintainAsync(int fileId, Guid leaseId, CancellationTokenSource uploadCancellation)
+        {
+            uploadCancellation.Cancel();
+            return Task.FromException(new InvalidOperationException("Lease lost"));
+        }
+    }
+
     private sealed class FakeStore : IFileStore
     {
+        public Task<string?> CalculateSha256Async(string objectKey, long expectedSize, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<long?> GetSizeAsync(string objectKey, CancellationToken cancellationToken) => throw new NotSupportedException();
         public bool FailUpload { get; init; }
         public bool FailDelete { get; init; }
         public long UploadedBytes { get; private set; }

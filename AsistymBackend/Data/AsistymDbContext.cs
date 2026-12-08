@@ -38,6 +38,7 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.Property(file => file.ObjectKey).HasMaxLength(128).IsRequired();
             entity.Property(file => file.DisplayName).HasMaxLength(255).IsRequired();
             entity.Property(file => file.OriginalFileName).HasMaxLength(255);
+            entity.Property(file => file.ContentSha256).HasMaxLength(64);
             entity.Property(file => file.ContentType).HasMaxLength(128).IsRequired();
             entity.Property(file => file.Status).HasConversion<string>().HasMaxLength(16).IsRequired().IsConcurrencyToken();
             entity.Property(file => file.UploadLeaseId).IsConcurrencyToken();

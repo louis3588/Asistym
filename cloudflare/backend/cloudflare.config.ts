@@ -5,7 +5,13 @@ const filesEnabled = process.env.ASISTYM_ENABLE_R2 === "true";
 const backend = defineContainer({
   name: "asistym-backend",
   schedulingPolicy: "durable-object",
-  images: { base: { reference: "registry.cloudflare.com/46e75c7ad1c04d452a366fab9f9a111e/asistym@sha256:cb251d82807cb0dc53356d840a42e2da2bb631c1336ed2a05dbc307debf6fbdd" } },
+  images: { base: { reference: "registry.cloudflare.com/46e75c7ad1c04d452a366fab9f9a111e/asistym-backend@sha256:028205cef7ad08f1a9efb37f73204aab080e9083a88044d5c8475dc6e3c580b0" } },
+});
+
+const documentConverter = defineContainer({
+  name: "asistym-document-converter",
+  schedulingPolicy: "durable-object",
+  images: { base: { dockerfile: "../doc-converter/Dockerfile" } },
 });
 
 export default defineConfig({
@@ -16,7 +22,10 @@ export default defineConfig({
     workersDev: false,
     previewUrls: false,
     triggers: filesEnabled ? [triggers.scheduled({ schedule: "0 0 * * 1,4" })] : [],
-    exports: { BackendContainer: exports.durableObject({ storage: "sqlite", container: backend }) },
+    exports: {
+      BackendContainer: exports.durableObject({ storage: "sqlite", container: backend }),
+      ...(filesEnabled ? { DocumentConverter: exports.durableObject({ storage: "sqlite", container: documentConverter }) } : {}),
+    },
     env: {
       PGHOST: bindings.secret(), PGDATABASE: bindings.secret(), PGUSER: bindings.secret(),
       PGPASSWORD: bindings.secret(), PGSSLMODE: bindings.secret(), PGCHANNELBINDING: bindings.secret(),
@@ -31,5 +40,5 @@ export default defineConfig({
       } : {}),
     },
   },
-  containers: [backend],
+  containers: filesEnabled ? [backend, documentConverter] : [backend],
 });

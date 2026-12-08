@@ -23,6 +23,41 @@ public class AssessmentServiceTests
         Assert.False(AssessmentService.IsValid(input with { AssessmentDate = null }));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(5)]
+    [InlineData(6)]
+    [InlineData(7)]
+    public void RejectsEachMissingScore(int index)
+    {
+        var input = Input(new DateOnly(2030, 1, 1));
+        var incomplete = index switch
+        {
+            0 => input with { Physical = null },
+            1 => input with { Dietary = null },
+            2 => input with { Social = null },
+            3 => input with { Emotional = null },
+            4 => input with { Intellectual = null },
+            5 => input with { Habitual = null },
+            6 => input with { Financial = null },
+            _ => input with { PREOS = null }
+        };
+
+        Assert.False(AssessmentService.IsValid(incomplete));
+    }
+
+    [Fact]
+    public void AcceptsScoresAtBothBoundaries()
+    {
+        var input = new AssessmentInput(new DateOnly(2030, 1, 1), 0, 10, 0, 10, 0, 10, 0, 10);
+
+        Assert.True(AssessmentService.IsValid(input));
+    }
+
     [Fact]
     public async Task Records_dated_scores_only_for_existing_clients_and_rejects_duplicates()
     {

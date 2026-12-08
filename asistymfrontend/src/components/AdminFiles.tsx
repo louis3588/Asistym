@@ -11,6 +11,7 @@ export default function AdminFiles({ clientId }: { clientId: number }) {
   const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<TransferProgress | null>(null);
+  const [recoveryScheduled, setRecoveryScheduled] = useState(false);
 
   const load = useCallback(async () => {
     const response = await fetch("/api/admin/files/", { credentials: "same-origin", cache: "no-store" });
@@ -19,6 +20,15 @@ export default function AdminFiles({ clientId }: { clientId: number }) {
   }, []);
 
   useEffect(() => { void load().catch(() => setFeedback("Unable to load files.")); }, [load]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch("/api/admin/files/recovery-schedule", { credentials: "same-origin", cache: "no-store", signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(settings => { if (!controller.signal.aborted) setRecoveryScheduled(settings?.enabled === true); })
+      .catch(() => { if (!controller.signal.aborted) setRecoveryScheduled(false); });
+    return () => controller.abort();
+  }, []);
 
   async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,7 +89,7 @@ export default function AdminFiles({ clientId }: { clientId: number }) {
   }
 
   return <section aria-label="Client files">
-    <StorageOverview files={files} busy={busy} onMarkForDeletion={fileId => void markForDeletion(fileId)} />
+    <StorageOverview files={files} busy={busy} scheduleEnabled={recoveryScheduled} onMarkForDeletion={fileId => void markForDeletion(fileId)} />
     <form onSubmit={event => void upload(event)}>
       <label>File <input name="file" type="file" required /></label>
       <label>Display name <input name="displayName" maxLength={255} required /></label>

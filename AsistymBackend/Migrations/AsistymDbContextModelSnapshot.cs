@@ -351,6 +351,10 @@ namespace AsistymBackend.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ContentSha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
                     b.Property<string>("ContentType")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -388,6 +392,9 @@ namespace AsistymBackend.Migrations
                     b.Property<Guid?>("UploadLeaseId")
                         .IsConcurrencyToken()
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("UploadWriteConfirmed")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 

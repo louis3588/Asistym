@@ -4,7 +4,7 @@ using Amazon.S3.Model;
 
 namespace AsistymBackend.Service;
 
-public sealed class R2FileStore : IFileStore, IDisposable
+public sealed class R2FileStore : IFileStore, IFileReader, IDisposable
 {
     private readonly AmazonS3Client client;
     private readonly string bucketName;
@@ -61,6 +61,52 @@ public sealed class R2FileStore : IFileStore, IDisposable
     public async Task DeleteAsync(string objectKey, CancellationToken cancellationToken)
     {
         await client.DeleteObjectAsync(new DeleteObjectRequest { BucketName = bucketName, Key = objectKey }, cancellationToken);
+    }
+
+    public async Task<long?> GetSizeAsync(string objectKey, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var metadata = await client.GetObjectMetadataAsync(new GetObjectMetadataRequest
+            {
+                BucketName = bucketName,
+                Key = objectKey
+            }, cancellationToken);
+
+            return metadata.ContentLength;
+        }
+        catch (AmazonS3Exception exception) when (exception.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+    }
+
+    public async Task<string?> CalculateSha256Async(string objectKey, long expectedSize, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var response = await client.GetObjectAsync(new GetObjectRequest { BucketName = bucketName, Key = objectKey }, cancellationToken);
+            if (response.ContentLength != expectedSize) return null;
+
+            using var hash = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+            var buffer = new byte[64 * 1024];
+            long total = 0;
+
+            while (true)
+            {
+                var count = await response.ResponseStream.ReadAsync(buffer, cancellationToken);
+                if (count == 0) break;
+                total += count;
+                if (total > expectedSize) return null;
+                hash.AppendData(buffer, 0, count);
+            }
+
+            return total == expectedSize ? Convert.ToHexStringLower(hash.GetHashAndReset()) : null;
+        }
+        catch (AmazonS3Exception exception) when (exception.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
     }
 
     public void Dispose() => client.Dispose();

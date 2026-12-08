@@ -10,6 +10,8 @@ public class StoredFile
 
     public string? OriginalFileName { get; set; }
 
+    public string? ContentSha256 { get; set; }
+
     public string ContentType { get; set; } = "";
 
     public long SizeBytes { get; set; }
@@ -21,6 +23,8 @@ public class StoredFile
     public Guid? UploadLeaseId { get; set; }
 
     public DateTime? UploadLeaseExpiresAt { get; set; }
+
+    public bool UploadWriteConfirmed { get; set; }
 
     public ICollection<StoredFileAccess> Access { get; set; } = new List<StoredFileAccess>();
 }

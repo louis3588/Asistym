@@ -38,8 +38,35 @@ public class FileQuotaServiceTests
         Assert.Equal(expected, FileQuotaService.CanReserve(usedBytes, requestedBytes));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task InvalidObjectListingsFailClosed(bool duplicateObject)
+    {
+        var options = new DbContextOptionsBuilder<AsistymDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
+        await using var db = new AsistymDbContext(options);
+        var quota = new FileQuotaService(db, TimeProvider.System, new InvalidListingStore(duplicateObject));
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => quota.AccountedBytesAsync(default));
+    }
+
+    private sealed class InvalidListingStore(bool duplicateObject) : IFileStore
+    {
+        public Task<ListObjectsV2Response> ListAsync(string? token, CancellationToken cancellationToken) =>
+            Task.FromResult(duplicateObject
+                ? new ListObjectsV2Response { S3Objects = [new S3Object { Key = "files/a", Size = 1 }, new S3Object { Key = "files/a", Size = 1 }] }
+                : new ListObjectsV2Response { IsTruncated = true, NextContinuationToken = null });
+        public Task UploadAsync(string objectKey, Stream contents, string contentType, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task DeleteAsync(string objectKey, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<long?> GetSizeAsync(string objectKey, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<string?> CalculateSha256Async(string objectKey, long expectedSize, CancellationToken cancellationToken) => throw new NotSupportedException();
+    }
+
     private sealed class FakeStore : IFileStore
     {
+        public Task<string?> CalculateSha256Async(string objectKey, long expectedSize, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<long?> GetSizeAsync(string objectKey, CancellationToken cancellationToken) => throw new NotSupportedException();
         public Task<ListObjectsV2Response> ListAsync(string? token, CancellationToken cancellationToken) =>
             Task.FromResult(token is null
                 ? new ListObjectsV2Response { IsTruncated = true, NextContinuationToken = "next", S3Objects = [new S3Object { Key = "files/changed", Size = 27 }] }

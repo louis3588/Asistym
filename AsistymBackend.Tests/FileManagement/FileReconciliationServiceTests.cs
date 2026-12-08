@@ -42,6 +42,8 @@ public class FileReconciliationServiceTests
 
     private sealed class ListingStore : IFileStore
     {
+        public Task<string?> CalculateSha256Async(string objectKey, long expectedSize, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<long?> GetSizeAsync(string objectKey, CancellationToken cancellationToken) => throw new NotSupportedException();
         public Task<ListObjectsV2Response> ListAsync(string? continuationToken, CancellationToken cancellationToken)
         {
             return Task.FromResult(continuationToken is null
@@ -55,6 +57,8 @@ public class FileReconciliationServiceTests
 
     private sealed class RepeatingStore : IFileStore
     {
+        public Task<string?> CalculateSha256Async(string objectKey, long expectedSize, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<long?> GetSizeAsync(string objectKey, CancellationToken cancellationToken) => throw new NotSupportedException();
         public Task<ListObjectsV2Response> ListAsync(string? continuationToken, CancellationToken cancellationToken) =>
             Task.FromResult(new ListObjectsV2Response { IsTruncated = true, NextContinuationToken = "same" });
 
