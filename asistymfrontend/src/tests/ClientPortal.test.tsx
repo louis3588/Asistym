@@ -20,10 +20,11 @@ test("client signs in, sees assigned work, and signs out", async () => {
     .mockResolvedValueOnce({ ok: true } as Response);
   const fetchMock = jest.spyOn(window, "fetch").mockImplementation((input, init) => {
     if (String(input).startsWith("/api/client/calendar")) return Promise.resolve({ ok: true, json: async () => [] } as Response);
+    if (String(input).startsWith("/api/client/files")) return Promise.resolve({ ok: true, json: async () => [] } as Response);
     return responses(input, init);
   });
 
-  render(<MemoryRouter><ClientPortal /></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ClientPortal /></MemoryRouter>);
   fireEvent.change(await screen.findByLabelText(/^email/i), { target: { value: "client@example.invalid" } });
   expect(screen.queryByRole("link", { name: /start weekly review/i })).not.toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/^password/i), { target: { value: "test password" } });
@@ -43,13 +44,13 @@ test("shows empty states and handles a forbidden session", async () => {
   jest.spyOn(window, "fetch")
     .mockResolvedValueOnce({ ok: true, json: async () => ({ notes: [], tasks: [] }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
-  const { unmount } = render(<MemoryRouter><ClientPortal /></MemoryRouter>);
+  const { unmount } = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ClientPortal /></MemoryRouter>);
   expect(await screen.findByText(/no tasks assigned yet/i)).toBeInTheDocument();
   expect(screen.getByText(/no notes shared with you yet/i)).toBeInTheDocument();
   unmount();
 
   jest.restoreAllMocks();
   jest.spyOn(window, "fetch").mockResolvedValueOnce({ status: 403 } as Response);
-  render(<MemoryRouter><ClientPortal /></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ClientPortal /></MemoryRouter>);
   expect(await screen.findByText(/available to client accounts/i)).toBeInTheDocument();
 });

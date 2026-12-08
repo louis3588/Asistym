@@ -20,7 +20,7 @@ test("the homepage introduces the programme and seven pillars", () => {
   ).toBeInTheDocument();
 });
 
-test("public navigation opens the blog and closes the mobile menu", () => {
+test("public navigation opens the blog and closes the mobile menu", async () => {
   window.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
   render(<App />);
 
@@ -41,6 +41,7 @@ test("public navigation opens the blog and closes the mobile menu", () => {
     "aria-expanded",
     "false",
   );
+  expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
 });
 
 test("the contact page collects an enquiry and requires consent", () => {
@@ -187,10 +188,11 @@ test.each([
   ["/blog", /ideas worth taking with you/i],
   ["/shop", /resources for the road ahead/i],
   ["/missing-page", /let’s get you back on track/i],
-])("%s renders its public page", (path, heading) => {
+])("%s renders its public page", async (path, heading) => {
   if (path === "/blog") window.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
   window.history.pushState({}, "", path);
   render(<App />);
 
   expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+  if (path === "/blog") expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
 });

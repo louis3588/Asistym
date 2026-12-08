@@ -7,7 +7,7 @@ afterEach(() => jest.restoreAllMocks());
 
 test("public article renders content as text", async () => {
   jest.spyOn(window, "fetch").mockResolvedValueOnce({ ok: true, json: async () => ({ id: 1, title: "A post", content: "<script>alert(1)</script>", releaseTime: "2026-01-01T12:00:00Z" }) } as Response);
-  render(<MemoryRouter initialEntries={["/blog/1"]}><Routes><Route path="/blog/:id" element={<Blog />} /></Routes></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={["/blog/1"]}><Routes><Route path="/blog/:id" element={<Blog />} /></Routes></MemoryRouter>);
   expect(await screen.findByText("<script>alert(1)</script>")).toBeInTheDocument();
   expect(document.querySelector("script")).toBeNull();
 });
@@ -20,7 +20,7 @@ test("admin can create a scheduled post", async () => {
     .mockResolvedValueOnce({ ok: true } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
-  render(<MemoryRouter><AdminBlog /></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><AdminBlog /></MemoryRouter>);
   fireEvent.change(await screen.findByLabelText(/^title/i), { target: { value: "A title" } });
   fireEvent.change(screen.getByLabelText(/article content/i), { target: { value: "Some content" } });
   fireEvent.change(screen.getByLabelText(/add label/i), { target: { value: "1" } });
@@ -39,7 +39,7 @@ test("filters public posts by label", async () => {
     { id: 1, title: "Habits article", content: "Text", releaseTime: "2026-01-01T12:00:00Z", labels: [{ id: 1, name: "Habits", colour: "#123456" }] },
     { id: 2, title: "Other article", content: "Text", releaseTime: "2026-01-01T12:00:00Z", labels: [] },
   ] } as Response);
-  render(<MemoryRouter><Blog /></MemoryRouter>);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Blog /></MemoryRouter>);
   expect(await screen.findByText("Other article")).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/filter by label/i), { target: { value: "1" } });
   expect(screen.queryByText("Other article")).not.toBeInTheDocument();

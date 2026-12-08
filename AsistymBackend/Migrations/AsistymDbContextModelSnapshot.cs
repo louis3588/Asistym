@@ -17,7 +17,7 @@ namespace AsistymBackend.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -341,6 +341,90 @@ namespace AsistymBackend.Migrations
                     b.HasIndex("ClientId", "SharedAt");
 
                     b.ToTable("SharedClientNotes");
+                });
+
+            modelBuilder.Entity("AsistymBackend.Models.StoredFile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContentSha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("ObjectKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("OriginalFileName")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<long>("SizeBytes")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Status")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<DateTime?>("UploadLeaseExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UploadLeaseId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("UploadWriteConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ObjectKey")
+                        .IsUnique();
+
+                    b.ToTable("StoredFiles", t =>
+                        {
+                            t.HasCheckConstraint("CK_StoredFile_Size", "\"SizeBytes\" > 0");
+
+                            t.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting', 'Recovering')");
+                        });
+                });
+
+            modelBuilder.Entity("AsistymBackend.Models.StoredFileAccess", b =>
+                {
+                    b.Property<int>("StoredFileId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("CanDownload")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("StoredFileId", "ClientId");
+
+                    b.HasIndex("ClientId");
+
+                    b.ToTable("StoredFileAccess");
                 });
 
             modelBuilder.Entity("AsistymBackend.Models.User", b =>
@@ -745,6 +829,25 @@ namespace AsistymBackend.Migrations
                     b.Navigation("Client");
                 });
 
+            modelBuilder.Entity("AsistymBackend.Models.StoredFileAccess", b =>
+                {
+                    b.HasOne("AsistymBackend.Models.User", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AsistymBackend.Models.StoredFile", "StoredFile")
+                        .WithMany("Access")
+                        .HasForeignKey("StoredFileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("StoredFile");
+                });
+
             modelBuilder.Entity("AsistymBackend.Models.WeeklyReview", b =>
                 {
                     b.HasOne("AsistymBackend.Models.ClientData", "ClientData")
@@ -780,6 +883,11 @@ namespace AsistymBackend.Migrations
                         .HasForeignKey("PostsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("AsistymBackend.Models.StoredFile", b =>
+                {
+                    b.Navigation("Access");
                 });
 #pragma warning restore 612, 618
         }
