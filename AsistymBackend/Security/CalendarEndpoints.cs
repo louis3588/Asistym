@@ -2,6 +2,7 @@ using System.Security.Claims;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
 using AsistymBackend.Service;
+using AsistymBackend.Service.DTOs;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.EntityFrameworkCore;
 

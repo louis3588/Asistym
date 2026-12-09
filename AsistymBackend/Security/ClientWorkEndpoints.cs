@@ -47,7 +47,7 @@ public static partial class ClientWorkEndpoints
             return Results.Ok(new { client, privateNotes, sharedNotes, tasks });
         });
 
-        admin.MapPatch("/{id:int}/access", async (int id, AccessRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPatch("/{id:int}/access", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.AccessRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
 
@@ -69,7 +69,7 @@ public static partial class ClientWorkEndpoints
             return Results.NoContent();
         });
 
-        admin.MapPost("/{id:int}/private-notes", async (int id, NoteRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPost("/{id:int}/private-notes", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.NoteRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var content = request.Content?.Trim() ?? "";
@@ -80,7 +80,7 @@ public static partial class ClientWorkEndpoints
             return Results.StatusCode(StatusCodes.Status201Created);
         });
 
-        admin.MapPost("/{id:int}/shared-notes", async (int id, NoteRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPost("/{id:int}/shared-notes", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.NoteRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var content = request.Content?.Trim() ?? "";
@@ -91,7 +91,7 @@ public static partial class ClientWorkEndpoints
             return Results.StatusCode(StatusCodes.Status201Created);
         });
 
-        admin.MapPost("/{id:int}/tasks", async (int id, TaskRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPost("/{id:int}/tasks", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.TaskRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var title = request.Title?.Trim() ?? "";

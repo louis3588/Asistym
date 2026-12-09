@@ -29,9 +29,20 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     public DbSet<WellnessAssessment> WellnessAssessments => Set<WellnessAssessment>();
     public DbSet<ClientData> ClientData => Set<ClientData>();
     public DbSet<WeeklyReview> WeeklyReviews => Set<WeeklyReview>();
+    public DbSet<AboutAdminRecord> AboutAdminRecords => Set<AboutAdminRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+
+        modelBuilder.Entity<AboutAdminRecord>(entity =>
+        {
+            entity.HasKey(record => record.Id);
+            entity.Property(record => record.Title).HasMaxLength(280);
+            entity.Property(record => record.Description).HasMaxLength(4000).IsRequired();
+            entity.Property(record => record.ImageUrl).HasMaxLength(254);
+            entity.Property(record => record.IsPinned).HasDefaultValue(false);
+            entity.HasIndex(record => record.IsPinned).IsUnique().HasFilter("\"IsPinned\" = true");
+        });
         modelBuilder.Entity<StoredFile>(entity =>
         {
             entity.HasIndex(file => file.ObjectKey).IsUnique();

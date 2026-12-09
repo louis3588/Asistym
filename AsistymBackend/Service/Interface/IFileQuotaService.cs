@@ -1,6 +1,6 @@
 using AsistymBackend.Models;
 
-namespace AsistymBackend.Service;
+namespace AsistymBackend.Service.Interface;
 
 public interface IFileQuotaService
 {

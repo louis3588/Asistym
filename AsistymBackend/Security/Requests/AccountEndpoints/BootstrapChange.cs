@@ -1,4 +1,4 @@
-namespace AsistymBackend.Security;
+namespace AsistymBackend.Security.Requests.AccountEndpoints;
 
 public static partial class AccountEndpoints
 {

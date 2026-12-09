@@ -9,6 +9,7 @@ using AsistymBackend.Data;
 using AsistymBackend.Models;
 using AsistymBackend.Security;
 using AsistymBackend.Service;
+using AsistymBackend.Service.Interface;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;

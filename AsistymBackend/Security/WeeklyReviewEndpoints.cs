@@ -13,7 +13,7 @@ public static partial class WeeklyReviewEndpoints
     public static void MapWeeklyReviewEndpoints(this WebApplication app)
     {
         var client = app.MapGroup("/api/client/weekly-reviews").RequireAuthorization("Client");
-        client.MapPost("/", async (Submit input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, TimeProvider clock, CancellationToken token) =>
+        client.MapPost("/", async (Requests.WeeklyReviewEndpoints.WeeklyReviewEndpoints.Submit input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, TimeProvider clock, CancellationToken token) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             if (!int.TryParse(context.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)) return Results.Unauthorized();
@@ -45,7 +45,7 @@ public static partial class WeeklyReviewEndpoints
                 .ExecuteUpdateAsync(s => s.SetProperty(r => r.Status, "Contacted").SetProperty(r => r.ContactedAt, clock.GetUtcNow().UtcDateTime), token);
             return changed == 1 ? Results.NoContent() : Results.Conflict();
         });
-        admin.MapPost("/{reviewId:long}/complete", async (int clientId, long reviewId, Finish input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, TimeProvider clock, CancellationToken token) => {
+        admin.MapPost("/{reviewId:long}/complete", async (int clientId, long reviewId, Requests.WeeklyReviewEndpoints.WeeklyReviewEndpoints.Finish input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, TimeProvider clock, CancellationToken token) => {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             if (input.Preos is null || input.Preos < 0 || input.Preos > 10 || decimal.Round(input.Preos.Value, 2) != input.Preos.Value) return Results.BadRequest();
             await using var tx = await db.Database.BeginTransactionAsync(token);

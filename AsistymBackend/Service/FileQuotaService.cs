@@ -1,5 +1,6 @@
 using AsistymBackend.Data;
 using AsistymBackend.Models;
+using AsistymBackend.Service.Interface;
 using Microsoft.EntityFrameworkCore;
 
 namespace AsistymBackend.Service;

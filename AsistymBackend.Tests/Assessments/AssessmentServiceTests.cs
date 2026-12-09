@@ -3,6 +3,7 @@ using AsistymBackend.Models;
 using AsistymBackend.Service;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
+using AsistymBackend.Service.DTOs;
 using Xunit;
 
 namespace AsistymBackend.Tests;

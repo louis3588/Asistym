@@ -1,6 +1,6 @@
 using Amazon.S3.Model;
 
-namespace AsistymBackend.Service;
+namespace AsistymBackend.Service.Interface;
 
 public interface IFileStore
 {
