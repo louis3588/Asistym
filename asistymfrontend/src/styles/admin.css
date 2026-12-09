@@ -35,6 +35,8 @@
 .admin-summary-card span, .admin-summary-card small, .admin-inbox-heading p { color: #536157; }
 .admin-summary-card strong { color: #172519; font-size: 1.7rem; }
 .admin-summary-card a { color: #276c28; font-weight: 700; }
+.admin-summary-card.admin-metrics-card { background: #e2f1dc; border-color: #b8d9af; align-content: start; }
+.admin-metrics-card .storage-overview { margin: 0; }
 .admin-inbox-heading { margin-bottom: 1.5rem; }
 .admin-inbox-heading h2 { margin: 0.4rem 0; }
 .client-table-scroll { overflow-x: auto; }

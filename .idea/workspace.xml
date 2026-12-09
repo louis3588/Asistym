@@ -6,38 +6,17 @@
   <component name="ChangeListManager">
     <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/AsistymBackend.Tests.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend.Tests/AsistymBackend.Tests.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/AssessmentServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/BlogServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/CalendarServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/ClientOwnershipTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/DataProtectionKeysTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/DocxPreviewExtractorTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/FileAccessServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/FilePreviewPolicyTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/FileQuotaServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/FileReconciliationServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/FileTransferServiceTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/ModelResultTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/SessionValidationTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/WellnessScoresTests.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Models/StoredFile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Models/StoredFile.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Security/FileEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Security/FileEndpoints.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Service/FileRecoveryService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Service/FileRecoveryService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Service/FileTransferService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Service/FileTransferService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Service/IFileStore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Service/IFileStore.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/AsistymBackend/Service/R2FileStore.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Service/R2FileStore.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/AdminFiles.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/AdminFiles.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/Contact.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/Contact.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/FilePreview.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/StorageOverview.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/TransferProgressBar.test.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/storageSchedule.test.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cloudflare/backend/cloudflare.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/cloudflare/backend/cloudflare.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cloudflare/backend/worker.js" beforeDir="false" afterPath="$PROJECT_DIR$/cloudflare/backend/worker.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Security/AccountEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Security/AccountEndpoints.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/SiteLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/SiteLayout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/TaskCalendar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/TaskCalendar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/client/ClientPortal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/client/ClientPortal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/static/Home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/static/Home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/styles/admin.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/FileManagement.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/FileManagement.test.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,23 +84,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0195356496401256" />
-      <entry key="MS500" value="1.8613903950988628" />
-      <entry key="S2" value="3.2041857102775473" />
-      <entry key="S5" value="4.7528865166743035" />
-      <entry key="S10" value="8.581454922546401" />
-      <entry key="S30" value="23.633557095705015" />
-      <entry key="S60" value="35.591555722715874" />
-      <entry key="M2" value="45.42151992416545" />
-      <entry key="M5" value="59.78418870720766" />
-      <entry key="M10" value="74.41198363470029" />
-      <entry key="M15" value="82.57434431112976" />
-      <entry key="M30" value="93.43718518525961" />
-      <entry key="H1" value="100.1806170262114" />
-      <entry key="H2" value="104.14198608592189" />
-      <entry key="H4" value="114.51171750682381" />
-      <entry key="D1" value="822.0628907258076" />
-      <entry key="W1" value="3400.0785675479833" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000708407049" />
+      <entry key="S10" value="1.0013091355550487" />
+      <entry key="S30" value="2.3551417684898" />
+      <entry key="S60" value="10.285402483985203" />
+      <entry key="M2" value="29.433180309770478" />
+      <entry key="M5" value="90.82074654731599" />
+      <entry key="M10" value="171.422382541166" />
+      <entry key="M15" value="224.72298906675414" />
+      <entry key="M30" value="310.5523617818831" />
+      <entry key="H1" value="375.63648785968815" />
+      <entry key="H2" value="417.0857717732221" />
+      <entry key="H4" value="448.0578882959737" />
+      <entry key="D1" value="1162.9387239112402" />
+      <entry key="W1" value="3748.8378464417856" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -132,34 +111,34 @@
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
       <entry key="M2" value="0.0" />
-      <entry key="M5" value="2.8547618845103044E-173" />
-      <entry key="M10" value="5.342997178092428E-87" />
-      <entry key="M15" value="3.0562576476914922E-58" />
-      <entry key="M30" value="1.7482155609911255E-29" />
-      <entry key="H1" value="4.181166776141671E-15" />
-      <entry key="H2" value="6.466194225463464E-8" />
-      <entry key="H4" value="2.542871256171527E-4" />
-      <entry key="D1" value="0.25170242251828373" />
-      <entry key="W1" value="0.8211310695584995" />
+      <entry key="M5" value="1.4162244597135618E-175" />
+      <entry key="M10" value="3.7632757801064775E-88" />
+      <entry key="M15" value="5.212475543127741E-59" />
+      <entry key="M30" value="7.21974760163247E-30" />
+      <entry key="H1" value="2.6869588016254266E-15" />
+      <entry key="H2" value="5.183588333987807E-8" />
+      <entry key="H4" value="2.2767495105934914E-4" />
+      <entry key="D1" value="0.24710747062366864" />
+      <entry key="W1" value="0.8189726730769884" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.892992485557574" />
-      <entry key="MS500" value="1.8103023833728" />
-      <entry key="S2" value="3.1822761429331377" />
-      <entry key="S5" value="4.737948110123968" />
-      <entry key="S10" value="8.5651354696189" />
-      <entry key="S30" value="23.61566769026105" />
-      <entry key="S60" value="35.57761660513459" />
-      <entry key="M2" value="45.412532978489715" />
-      <entry key="M5" value="59.77961646849622" />
-      <entry key="M10" value="74.40926604178526" />
-      <entry key="M15" value="82.57237669671747" />
-      <entry key="M30" value="93.43609864079023" />
-      <entry key="H1" value="100.18004202112154" />
-      <entry key="H2" value="104.14168911647997" />
-      <entry key="H4" value="114.51181070583223" />
-      <entry key="D1" value="822.3144344983987" />
-      <entry key="W1" value="3400.899600618201" />
+      <entry key="MS100" value="0.9201876506248751" />
+      <entry key="MS500" value="0.9835020740262483" />
+      <entry key="S2" value="0.9958497530944581" />
+      <entry key="S5" value="0.9983379004430585" />
+      <entry key="S10" value="1.000476782377487" />
+      <entry key="S30" value="2.354544893127784" />
+      <entry key="S60" value="10.284140839746879" />
+      <entry key="M2" value="29.431328198260015" />
+      <entry key="M5" value="90.81818152042779" />
+      <entry key="M10" value="171.41958469611" />
+      <entry key="M15" value="224.7203233805551" />
+      <entry key="M30" value="310.55030050030854" />
+      <entry key="H1" value="375.6351576434608" />
+      <entry key="H2" value="417.0850076418736" />
+      <entry key="H4" value="448.0576962436264" />
+      <entry key="D1" value="1163.1856278852247" />
+      <entry key="W1" value="3749.656714506664" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -215,7 +194,7 @@
       <recent name="D:\Code\JavaScript\Catalystic\CatalysticBackend\docs" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.test">
+  <component name="RunManager" selected="npm.start:all">
     <configuration name="Debug Application" type="JavascriptDebugType" uri="http://localhost:3000">
       <method v="2" />
     </configuration>
@@ -229,7 +208,7 @@
       <envs />
       <method v="2" />
     </configuration>
-    <configuration name="test" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+    <configuration name="test" type="js.build_tools.npm" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/asistymfrontend/package.json" />
       <command value="run" />
       <scripts>
@@ -239,11 +218,6 @@
       <envs />
       <method v="2" />
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="npm.test" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -304,6 +278,8 @@
       <workItem from="1796555504654" duration="6156000" />
       <workItem from="1796644266403" duration="16234000" />
       <workItem from="1796758248477" duration="673000" />
+      <workItem from="1796770741091" duration="1607000" />
+      <workItem from="1796772485148" duration="2066000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -433,7 +409,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796644840271</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="package mismatch fix">
+      <option name="closed" value="true" />
+      <created>1796770764174</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796770764175</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -469,6 +453,7 @@
     <MESSAGE value="removed accidental build trigger" />
     <MESSAGE value="file crud operations" />
     <MESSAGE value="file recovery and perma-deletion" />
-    <option name="LAST_COMMIT_MESSAGE" value="file recovery and perma-deletion" />
+    <MESSAGE value="package mismatch fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="package mismatch fix" />
   </component>
 </project>

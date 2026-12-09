@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { sendRequest } from "../api";
 
 const navigation = [
   { label: "Home", path: "/" },
@@ -20,6 +21,42 @@ function Brand() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    let latestRequest = 0;
+    const refresh = () => {
+      const request = ++latestRequest;
+      void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+        .then(response => response.ok ? response.json() : null)
+        .then(session => { if (active && request === latestRequest) setSignedIn(session?.authenticated === true); })
+        .catch(() => { if (active && request === latestRequest) setSignedIn(false); });
+    };
+    refresh();
+    window.addEventListener("asistym:session-changed", refresh);
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.removeEventListener("asistym:session-changed", refresh); window.removeEventListener("focus", refresh); };
+  }, []);
+
+  async function logout() {
+    setSigningOut(true);
+    setError("");
+    try {
+      const response = await sendRequest("/api/auth/logout", "POST", {});
+      if (!response.ok) throw new Error();
+      setSignedIn(false);
+      setMenuOpen(false);
+      navigate("/", { replace: true });
+    } catch {
+      setError("Unable to sign out. Please try again.");
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   return (
     <header className="site-header">
@@ -57,13 +94,16 @@ function Header() {
           >
             Explore the shop
           </Link>
-          <Link
+          {signedIn ? <button type="button" className="button button-small nav-logout" disabled={signingOut} onClick={() => void logout()}>
+            {signingOut ? "Signing out…" : "Log out"}
+          </button> : <Link
               className="button button-small"
               to="/client"
               onClick={() => setMenuOpen(false)}
           >
             Login
-          </Link>
+          </Link>}
+          {error && <span role="alert" className="nav-error">{error}</span>}
         </nav>
       </div>
     </header>

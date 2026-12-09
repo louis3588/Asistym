@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, CalendarDays } from "lucide-react";
+import { CheckCircle2, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 
 export type CalendarTask = { id: number; title: string; dueAt: string | null; completedAt: string | null; description?: string; clientName?: string; exportUrl?: string };
 export type ScheduledEvent = { id: number; type: "Call" | "Meeting"; title: string; description: string; startsAt: string; endsAt: string; clientName?: string; exportUrl?: string };
@@ -29,7 +29,7 @@ export default function TaskCalendar({ tasks, events = [], exportBase }: { tasks
   }, []);
 
   return <section ref={container} className="task-calendar" aria-label="Calendar">
-    <div className="calendar-heading"><div><span className="calendar-kicker">YOUR SCHEDULE</span><h3>Calendar</h3></div><div><button type="button" aria-label="Previous month" onClick={() => { setOpen(null); setMonth(new Date(Date.UTC(year, monthIndex - 1, 1))); }}>←</button> <strong>{month.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}</strong> <button type="button" aria-label="Next month" onClick={() => { setOpen(null); setMonth(new Date(Date.UTC(year, monthIndex + 1, 1))); }}>→</button></div></div>
+    <div className="calendar-heading"><div><span className="calendar-kicker">YOUR SCHEDULE</span><h3>Calendar</h3></div><div className="calendar-month-nav"><button type="button" aria-label="Previous month" onClick={() => { setOpen(null); setMonth(new Date(Date.UTC(year, monthIndex - 1, 1))); }}><ChevronLeft size={20} aria-hidden="true" /></button><strong aria-live="polite">{month.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}</strong><button type="button" aria-label="Next month" onClick={() => { setOpen(null); setMonth(new Date(Date.UTC(year, monthIndex + 1, 1))); }}><ChevronRight size={20} aria-hidden="true" /></button></div></div>
     <p>Upcoming tasks, reviews and appointments. Appointment times are shown in UK time.</p>
     <div className="calendar-scroll"><div className="calendar-grid">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => <strong key={day}>{day}</strong>)}{Array.from({ length: offset }, (_, i) => <div className="calendar-day calendar-empty" key={`empty-${i}`} />)}{Array.from({ length: days }, (_, i) => {
       const date = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`;
