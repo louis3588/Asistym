@@ -12,10 +12,16 @@ export async function csrfToken(): Promise<string> {
 export async function sendRequest(path: string, method: string, body: unknown): Promise<Response> {
   const token = await csrfToken();
 
-  return fetch(path, {
+  const response = await fetch(path, {
     method,
     credentials: "same-origin",
     headers: { "Content-Type": "application/json", "X-CSRF-TOKEN": token },
     body: JSON.stringify(body),
   });
+  if (response.ok && path === "/api/auth/logout") notifySessionChanged();
+  return response;
+}
+
+export function notifySessionChanged() {
+  window.dispatchEvent(new Event("asistym:session-changed"));
 }

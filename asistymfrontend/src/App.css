@@ -1444,6 +1444,15 @@ body {
 .blog-card h2 a { color: #183b23; text-decoration: none; }
 .blog-card p { white-space: pre-wrap; color: #536157; }
 .blog-card-link { color: #226638; font-weight: 700; }
+.calendar-heading .calendar-month-nav { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem; border: 1px solid #d4e4d0; border-radius: 999px; background: #f7fbf5; }
+.calendar-heading .calendar-month-nav strong { min-width: 9rem; text-align: center; color: #234d2c; font-size: .95rem; }
+.calendar-heading .calendar-month-nav button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #24542e; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.calendar-heading .calendar-month-nav button:hover { background: #e4f1e0; }
+.calendar-heading .calendar-month-nav button:focus-visible { outline: 2px solid #287f43; outline-offset: 2px; }
+.main-nav .nav-logout { background: #b72f35; border-color: #b72f35; color: #fff; cursor: pointer; }
+.main-nav .nav-logout:hover { background: #96242a; border-color: #96242a; color: #fff; }
+.main-nav .nav-logout:disabled { opacity: .7; cursor: wait; }
+.main-nav .nav-error { color: #ffd4d4; font-size: .85rem; }
 @media (max-width: 750px) { .calendar-scroll { overflow-x: auto; } }
 
 @media (max-width: 600px) {

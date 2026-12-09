@@ -4,9 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="re">
+    <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/asistymfrontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Security/AccountEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Security/AccountEndpoints.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/SiteLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/SiteLayout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/TaskCalendar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/TaskCalendar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/client/ClientPortal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/client/ClientPortal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/static/Home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/static/Home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/styles/admin.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/FileManagement.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/FileManagement.test.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,7 +41,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="development" />
+        <entry key="$PROJECT_DIR$" value="devops" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -77,20 +87,20 @@
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000419775" />
-      <entry key="S30" value="1.002539713719216" />
-      <entry key="S60" value="1.3578658553062102" />
-      <entry key="M2" value="6.448089331772351" />
-      <entry key="M5" value="35.46422680810474" />
-      <entry key="M10" value="72.03021406149344" />
-      <entry key="M15" value="93.90944102621833" />
-      <entry key="M30" value="124.88477460724464" />
-      <entry key="H1" value="145.2508891892698" />
-      <entry key="H2" value="157.19704843284896" />
-      <entry key="H4" value="171.65760198013075" />
-      <entry key="D1" value="879.5834417763631" />
-      <entry key="W1" value="3459.5275656143276" />
+      <entry key="S5" value="1.0000000708407049" />
+      <entry key="S10" value="1.0013091355550487" />
+      <entry key="S30" value="2.3551417684898" />
+      <entry key="S60" value="10.285402483985203" />
+      <entry key="M2" value="29.433180309770478" />
+      <entry key="M5" value="90.82074654731599" />
+      <entry key="M10" value="171.422382541166" />
+      <entry key="M15" value="224.72298906675414" />
+      <entry key="M30" value="310.5523617818831" />
+      <entry key="H1" value="375.63648785968815" />
+      <entry key="H2" value="417.0857717732221" />
+      <entry key="H4" value="448.0578882959737" />
+      <entry key="D1" value="1162.9387239112402" />
+      <entry key="W1" value="3748.8378464417856" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -101,34 +111,34 @@
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
       <entry key="M2" value="0.0" />
-      <entry key="M5" value="6.408715281781507E-174" />
-      <entry key="M10" value="2.5315440509265572E-87" />
-      <entry key="M15" value="1.8574779169060753E-58" />
-      <entry key="M30" value="1.3628932155184002E-29" />
-      <entry key="H1" value="3.691738364941883E-15" />
-      <entry key="H2" value="6.07596771300005E-8" />
-      <entry key="H4" value="2.4649478114150737E-4" />
-      <entry key="D1" value="0.25040017118984964" />
-      <entry key="W1" value="0.820522812921638" />
+      <entry key="M5" value="1.4162244597135618E-175" />
+      <entry key="M10" value="3.7632757801064775E-88" />
+      <entry key="M15" value="5.212475543127741E-59" />
+      <entry key="M30" value="7.21974760163247E-30" />
+      <entry key="H1" value="2.6869588016254266E-15" />
+      <entry key="H2" value="5.183588333987807E-8" />
+      <entry key="H4" value="2.2767495105934914E-4" />
+      <entry key="D1" value="0.24710747062366864" />
+      <entry key="W1" value="0.8189726730769884" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8827029962906549" />
-      <entry key="MS500" value="0.9753554615276419" />
-      <entry key="S2" value="0.9937810933225548" />
-      <entry key="S5" value="0.9975077808975293" />
-      <entry key="S10" value="0.998753113127206" />
-      <entry key="S30" value="1.0021229990787" />
-      <entry key="S60" value="1.3575874234104497" />
-      <entry key="M2" value="6.447346502685063" />
-      <entry key="M5" value="35.46230672060613" />
-      <entry key="M10" value="72.02817028604392" />
-      <entry key="M15" value="93.90764273477531" />
-      <entry key="M30" value="124.88356713738087" />
-      <entry key="H1" value="145.2501842978666" />
-      <entry key="H2" value="157.19666623548923" />
-      <entry key="H4" value="171.65763956982744" />
-      <entry key="D1" value="879.8336751590125" />
-      <entry key="W1" value="3460.347989216444" />
+      <entry key="MS100" value="0.9201876506248751" />
+      <entry key="MS500" value="0.9835020740262483" />
+      <entry key="S2" value="0.9958497530944581" />
+      <entry key="S5" value="0.9983379004430585" />
+      <entry key="S10" value="1.000476782377487" />
+      <entry key="S30" value="2.354544893127784" />
+      <entry key="S60" value="10.284140839746879" />
+      <entry key="M2" value="29.431328198260015" />
+      <entry key="M5" value="90.81818152042779" />
+      <entry key="M10" value="171.41958469611" />
+      <entry key="M15" value="224.7203233805551" />
+      <entry key="M30" value="310.55030050030854" />
+      <entry key="H1" value="375.6351576434608" />
+      <entry key="H2" value="417.0850076418736" />
+      <entry key="H4" value="448.0576962436264" />
+      <entry key="D1" value="1163.1856278852247" />
+      <entry key="W1" value="3749.656714506664" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -150,7 +160,7 @@
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;development&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/Code/JavaScript/Asistym&quot;,
@@ -184,7 +194,7 @@
       <recent name="D:\Code\JavaScript\Catalystic\CatalysticBackend\docs" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.test">
+  <component name="RunManager" selected="npm.start:all">
     <configuration name="Debug Application" type="JavascriptDebugType" uri="http://localhost:3000">
       <method v="2" />
     </configuration>
@@ -198,7 +208,7 @@
       <envs />
       <method v="2" />
     </configuration>
-    <configuration name="test" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+    <configuration name="test" type="js.build_tools.npm" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/asistymfrontend/package.json" />
       <command value="run" />
       <scripts>
@@ -208,11 +218,6 @@
       <envs />
       <method v="2" />
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="npm.test" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -273,6 +278,8 @@
       <workItem from="1796555504654" duration="6156000" />
       <workItem from="1796644266403" duration="16234000" />
       <workItem from="1796758248477" duration="673000" />
+      <workItem from="1796770741091" duration="1607000" />
+      <workItem from="1796772485148" duration="2066000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />
@@ -402,7 +409,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796644840271</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="package mismatch fix">
+      <option name="closed" value="true" />
+      <created>1796770764174</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1796770764175</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -438,6 +453,7 @@
     <MESSAGE value="removed accidental build trigger" />
     <MESSAGE value="file crud operations" />
     <MESSAGE value="file recovery and perma-deletion" />
-    <option name="LAST_COMMIT_MESSAGE" value="file recovery and perma-deletion" />
+    <MESSAGE value="package mismatch fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="package mismatch fix" />
   </component>
 </project>

@@ -1,7 +1,8 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { sendRequest } from "../../api";
+import { sendRequest, notifySessionChanged } from "../../api";
 import { Link } from "react-router-dom";
 import AdminCalendar from "./AdminCalendar";
+import DashboardStorage from "../../components/DashboardStorage";
 
 type Enquiry = { id: number; name: string; email: string; goals: string; message: string; status: string; createdAt: string };
 const statuses = ["New", "Under review", "Consultation requested", "Accepted", "Declined", "Converted to client", "Closed"];
@@ -39,6 +40,7 @@ export default function AdminEnquiries() {
         setFeedback("");
         return;
       }
+      notifySessionChanged();
       await load();
     } catch { setFeedback("Sign-in failed. Please check your details and try again."); }
   }
@@ -123,6 +125,7 @@ export default function AdminEnquiries() {
           <div className="admin-summary-card"><span>New enquiries</span><strong>{items.filter(item => item.status === "New").length}</strong><small>Within the latest 100 enquiries</small></div>
           <div className="admin-summary-card"><span>Client management</span><strong>Your clients</strong><Link to="/admin/clients">View clients →</Link></div>
           <div className="admin-summary-card"><span>Website content</span><strong>Blog posts</strong><Link to="/admin/blog">Manage blog →</Link></div>
+          <DashboardStorage />
         </div>
         <div className="admin-inbox-heading"><div><span className="admin-eyebrow">YOUR INBOX</span><h2>Enquiries</h2><p>Review enquiries and reply using your email application.</p></div></div>
       </>}

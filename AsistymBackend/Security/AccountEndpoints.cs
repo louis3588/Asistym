@@ -15,6 +15,11 @@ public static partial class AccountEndpoints
     public static void MapAccountEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/api/auth");
+        group.MapGet("/session", (HttpContext context) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new { authenticated = context.User.Identity?.IsAuthenticated == true });
+        }).AllowAnonymous();
         group.MapGet("/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         {
             context.Response.Headers.CacheControl = "no-store";
