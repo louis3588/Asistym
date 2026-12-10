@@ -1,6 +1,7 @@
 using AsistymBackend.Data;
 using AsistymBackend.Models;
 using AsistymBackend.Service;
+using AsistymBackend.Service.DTOs;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 

@@ -1,0 +1,102 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import FilePreview from "../components/FilePreview";
+import AdminFiles from "../components/AdminFiles";
+import DashboardStorage from "../components/DashboardStorage";
+import StorageOverview from "../components/StorageOverview";
+import TransferProgressBar from "../components/TransferProgressBar";
+import { nextFileRecovery } from "../storageSchedule";
+
+afterEach(() => jest.restoreAllMocks());
+
+describe("File preview", () => {
+  test("shows a loading state and then an error when the preview fails", async () => {
+    jest.spyOn(global, "fetch").mockResolvedValue({ ok: false } as Response);
+    render(<FilePreview fileId={3} name="Notes.docx" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading preview");
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Unable to load this preview"));
+  });
+});
+
+describe("Storage overview", () => {
+  test("dashboard metrics show the actual storage usage when files are enabled", async () => {
+    const previous = process.env.REACT_APP_FILES_ENABLED;
+    process.env.REACT_APP_FILES_ENABLED = "true";
+    jest.spyOn(global, "fetch").mockImplementation(async input => ({
+      ok: true,
+      json: async () => String(input).endsWith("/recovery-schedule")
+        ? { enabled: true }
+        : [{ id: 1, displayName: "Guide", sizeBytes: 2_000_000, status: 1 }],
+    } as Response));
+    try {
+      render(<DashboardStorage />);
+      expect(screen.getByText("App metrics")).toBeInTheDocument();
+      expect(await screen.findByText("2.0 MB of 9.5 GB used")).toBeInTheDocument();
+      fireEvent.click(screen.getByText("File storage", { selector: "summary strong" }));
+      expect(screen.getByText("Guide")).toBeInTheDocument();
+    } finally {
+      process.env.REACT_APP_FILES_ENABLED = previous;
+    }
+  });
+
+  test("shows the deletion schedule only when the backend reports it is configured", async () => {
+    jest.spyOn(global, "fetch").mockImplementation(async input => ({
+      ok: true,
+      json: async () => String(input).endsWith("/recovery-schedule") ? { enabled: true } : [],
+    } as Response));
+    render(<AdminFiles clientId={1} />);
+    fireEvent.click(await screen.findByText("File storage"));
+    expect(await screen.findByText(/files marked for deletion are scheduled for removal/i)).toBeInTheDocument();
+  });
+
+  test("lists storage and only marks active files for deletion", () => {
+    const onMarkForDeletion = jest.fn();
+    render(<StorageOverview busy={false} onMarkForDeletion={onMarkForDeletion} files={[
+      { id: 1, displayName: "Plan.pdf", sizeBytes: 2_000_000, status: 1 },
+      { id: 2, displayName: "Old.docx", sizeBytes: 3_000_000, status: 2 },
+    ]} />);
+    fireEvent.click(screen.getByText("File storage"));
+    expect(screen.getByText("Pending deletion")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Mark for deletion" }));
+    expect(onMarkForDeletion).toHaveBeenCalledWith(1);
+  });
+
+  test("disables deletion while another operation is running", () => {
+    render(<StorageOverview busy onMarkForDeletion={jest.fn()} files={[{ id: 1, displayName: "Plan.pdf", sizeBytes: 1, status: 1 }]} />);
+    fireEvent.click(screen.getByText("File storage"));
+    expect(screen.getByRole("button", { name: "Mark for deletion" })).toBeDisabled();
+  });
+});
+
+describe("Transfer progress", () => {
+  test("shows a proportion for a known total", () => {
+    render(<TransferProgressBar label="Uploading" progress={{ loaded: 25, total: 100 }} />);
+    expect(screen.getByRole("progressbar", { name: "Uploading" })).toHaveValue(25);
+  });
+
+  test("is indeterminate when the total is unknown", () => {
+    render(<TransferProgressBar label="Downloading" progress={{ loaded: 25, total: null }} />);
+    expect(screen.getByRole("progressbar", { name: "Downloading" })).not.toHaveAttribute("value");
+  });
+
+  test("does not display more than 100 percent", () => {
+    render(<TransferProgressBar label="Uploading" progress={{ loaded: 110, total: 100 }} />);
+    expect(screen.getByRole("progressbar", { name: "Uploading" })).toHaveValue(100);
+  });
+
+  test("is indeterminate when the reported total is zero", () => {
+    render(<TransferProgressBar label="Uploading" progress={{ loaded: 0, total: 0 }} />);
+    expect(screen.getByRole("progressbar", { name: "Uploading" })).not.toHaveAttribute("value");
+  });
+});
+
+describe("Recovery schedule", () => {
+  test.each([
+    ["2026-12-06T23:59:59Z", "2026-12-07T00:00:00.000Z"],
+    ["2026-12-07T00:00:00Z", "2026-12-10T00:00:00.000Z"],
+    ["2026-12-10T00:01:00Z", "2026-12-14T00:00:00.000Z"],
+    ["2026-12-31T10:00:00Z", "2027-01-04T00:00:00.000Z"],
+    ["2026-07-05T23:59:59Z", "2026-07-06T00:00:00.000Z"],
+  ])("finds the next recovery after %s", (now, expected) => {
+    expect(nextFileRecovery(new Date(now)).toISOString()).toBe(expected);
+  });
+});

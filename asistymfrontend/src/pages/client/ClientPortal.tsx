@@ -1,7 +1,8 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { sendRequest } from "../../api";
+import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
+import ClientFiles from "../../components/ClientFiles";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type SharedNote = {
@@ -111,6 +112,7 @@ export default function ClientPortal() {
         setFeedback("This account needs its initial password changed. Please use the administrator sign-in.");
         return;
       }
+      notifySessionChanged();
       await loadWork();
     } catch {
       setFeedback("Unable to sign in. Please check your connection and try again.");
@@ -212,6 +214,7 @@ export default function ClientPortal() {
                 )}
               </section>
             </div>
+            {process.env.REACT_APP_FILES_ENABLED === "true" && <ClientFiles />}
             <CalendarBooking tasks={work.nextReviewDate ? [...work.tasks, { id: -1, title: "Weekly review", dueAt: work.nextReviewDate, completedAt: null }] : work.tasks} />
           </>
         )}

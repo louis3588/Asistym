@@ -30,7 +30,7 @@ function RouteChange() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <RouteChange />
       <a className="skip-link" href="#main-content">
         Skip to content

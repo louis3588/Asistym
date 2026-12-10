@@ -1,12 +1,9 @@
 using AsistymBackend.Data;
 using AsistymBackend.Models;
+using AsistymBackend.Service.DTOs;
 using Microsoft.EntityFrameworkCore;
 
 namespace AsistymBackend.Service;
-
-
-
-
 
 public sealed class BlogService(AsistymDbContext db, TimeProvider clock)
 {

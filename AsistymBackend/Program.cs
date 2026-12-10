@@ -17,10 +17,10 @@ using System.Net;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Security.Cryptography.X509Certificates;
-
-var builder = WebApplication.CreateBuilder(args);
+using AsistymBackend.Service.Interface;
 
 DotNetEnv.Env.NoClobber().Load();
+var builder = WebApplication.CreateBuilder(args);
 var keyDirectory = builder.Configuration["DataProtection:KeysPath"];
 if (builder.Configuration.GetValue<bool>("DataProtection:UseDatabase"))
 {
@@ -85,6 +85,18 @@ builder.Services.AddScoped<SessionValidation>();
 builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<AssessmentService>();
 builder.Services.AddScoped<CalendarService>();
+builder.Services.AddScoped<AboutMeService>();
+builder.Services.AddScoped<FileAccessService>();
+builder.Services.AddScoped<FileQuotaService>();
+builder.Services.AddScoped<IFileQuotaService>(services => services.GetRequiredService<FileQuotaService>());
+builder.Services.AddScoped<FileTransferService>();
+builder.Services.AddScoped<FileRecoveryService>();
+builder.Services.AddSingleton<IUploadLeaseHeartbeat, UploadLeaseHeartbeat>();
+builder.Services.AddScoped<FileReconciliationService>();
+builder.Services.AddScoped<R2FileStore>();
+builder.Services.AddScoped<IFileStore>(services => services.GetRequiredService<R2FileStore>());
+builder.Services.AddScoped<IFileReader>(services => services.GetRequiredService<R2FileStore>());
+builder.Services.AddSingleton<ILegacyWordPreview, LegacyWordPreview>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddAntiforgery(options =>
@@ -186,5 +198,28 @@ app.MapBlogEndpoints();
 app.MapAssessmentEndpoints();
 app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
+app.MapAboutMeEndpoints();
+if (builder.Configuration.GetValue<bool>("R2:Enabled"))
+{
+    app.MapFileEndpoints();
+    app.MapPost("/internal/file-recovery", async (HttpContext context, FileRecoveryService recovery, IConfiguration configuration, ILoggerFactory loggerFactory) =>
+    {
+        var expected = configuration["R2:RecoverySecret"];
+        var supplied = context.Request.Headers["X-Asistym-Recovery-Secret"].ToString();
+
+        if (string.IsNullOrWhiteSpace(expected) || expected.Length < 32 || supplied.Length != expected.Length ||
+            !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                System.Text.Encoding.UTF8.GetBytes(expected), System.Text.Encoding.UTF8.GetBytes(supplied)))
+        {
+            return Results.Unauthorized();
+        }
+
+        var count = await recovery.RetryPendingDeletionsAsync(context.RequestAborted);
+        if (count is null) return Results.Conflict();
+
+        loggerFactory.CreateLogger("FileRecovery").LogInformation("Scheduled file recovery completed; {Count} files deleted.", count.Value);
+        return Results.Ok(new { deleted = count.Value });
+    }).AllowAnonymous();
+}
 app.Run();
 
