@@ -1,3 +1,6 @@
+using AsistymBackend.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -6,6 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace AsistymBackend.Migrations;
 
 [Migration("20261209140000_AddAboutAdminRecords")]
+[DbContext(typeof(AsistymDbContext))]
 public partial class AddAboutAdminRecords : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
