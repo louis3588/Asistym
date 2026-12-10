@@ -18,17 +18,22 @@ export default defineConfig({
   worker: {
     name: "asistym-api",
     entrypoint: "./worker.js",
-    compatibilityDate: "2026-12-02",
+    compatibilityDate: "2026-12-09",
     workersDev: false,
     previewUrls: false,
     triggers: filesEnabled ? [triggers.scheduled({ schedule: "0 0 * * 1,4" })] : [],
     exports: {
       BackendContainer: exports.durableObject({ storage: "sqlite", container: backend }),
+      JenkinsDeliveryGuard: exports.durableObject({ storage: "sqlite" }),
       ...(filesEnabled ? { DocumentConverter: exports.durableObject({ storage: "sqlite", container: documentConverter }) } : {}),
     },
     env: {
       PGHOST: bindings.secret(), PGDATABASE: bindings.secret(), PGUSER: bindings.secret(),
       PGPASSWORD: bindings.secret(), PGSSLMODE: bindings.secret(), PGCHANNELBINDING: bindings.secret(),
+      GITHUB_WEBHOOK_SECRET: bindings.secret(),
+      JENKINS_TRIGGER_URL: bindings.secret(),
+      JENKINS_TRIGGER_USER: bindings.secret(),
+      JENKINS_TRIGGER_TOKEN: bindings.secret(),
       DATA_PROTECTION_CERTIFICATE: bindings.secret(), DATA_PROTECTION_PASSWORD: bindings.secret(),
       R2_ENABLED: bindings.text(filesEnabled ? "true" : "false"),
       ...(filesEnabled ? {

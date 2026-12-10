@@ -3,6 +3,7 @@ import { sendRequest, notifySessionChanged } from "../../api";
 import { Link } from "react-router-dom";
 import AdminCalendar from "./AdminCalendar";
 import DashboardStorage from "../../components/DashboardStorage";
+import AboutDraftsOverlay from "../../components/AboutDraftsOverlay";
 
 type Enquiry = { id: number; name: string; email: string; goals: string; message: string; status: string; createdAt: string };
 const statuses = ["New", "Under review", "Consultation requested", "Accepted", "Declined", "Converted to client", "Closed"];
@@ -12,6 +13,7 @@ export default function AdminEnquiries() {
   const [view, setView] = useState<"loading" | "login" | "ready" | "error">("loading");
   const [feedback, setFeedback] = useState("");
   const [bootstrap, setBootstrap] = useState<{ email: string; password: string } | null>(null);
+  const [aboutOverlayOpen, setAboutOverlayOpen] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -124,7 +126,12 @@ export default function AdminEnquiries() {
         <div className="admin-summary">
           <div className="admin-summary-card"><span>New enquiries</span><strong>{items.filter(item => item.status === "New").length}</strong><small>Within the latest 100 enquiries</small></div>
           <div className="admin-summary-card"><span>Client management</span><strong>Your clients</strong><Link to="/admin/clients">View clients →</Link></div>
-          <div className="admin-summary-card"><span>Website content</span><strong>Blog posts</strong><Link to="/admin/blog">Manage blog →</Link></div>
+          <div className="admin-summary-card">
+            <span>Page content</span>
+            <strong>Blog posts &amp; About</strong>
+            <button type="button" className="admin-summary-link" aria-haspopup="false" onClick={() => {window.location.assign("/admin/blog")}}>Manage blog →</button>
+            <button type="button" className="admin-summary-link" aria-haspopup="dialog" onClick={() => setAboutOverlayOpen(true)}>Manage About drafts →</button>
+          </div>
           <DashboardStorage />
         </div>
         <div className="admin-inbox-heading"><div><span className="admin-eyebrow">YOUR INBOX</span><h2>Enquiries</h2><p>Review enquiries and reply using your email application.</p></div></div>
@@ -139,6 +146,7 @@ export default function AdminEnquiries() {
         </article>
       )))}
       {view === "ready" && <AdminCalendar />}
+      <AboutDraftsOverlay open={aboutOverlayOpen} onClose={() => setAboutOverlayOpen(false)} />
     </div></section>
   );
 }
