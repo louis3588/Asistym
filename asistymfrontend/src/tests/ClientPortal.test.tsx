@@ -14,7 +14,7 @@ test("client signs in, sees assigned work, and uses the task and note views", as
     .mockResolvedValueOnce({ ok: true, json: async () => ({
       notes: [{ id: 1, content: "Your shared note", sharedAt: "2026-01-01T12:00:00Z" }],
       tasks: [
-        { id: 2, title: "Make a plan", description: "Take a first step", pillar: "Physical", dueAt: null, completedAt: null },
+        { id: 2, title: "Make a plan", description: "Take a first step", pillar: "Physical", dueAt: null, completedAt: null, hasAttachedFile: true },
         { id: 3, title: "Finish plan", description: "Review the notes", pillar: "Practical", dueAt: "2026-02-01T12:00:00Z", completedAt: "2026-01-31T12:00:00Z" },
       ],
     }) } as Response)
@@ -36,6 +36,7 @@ test("client signs in, sees assigned work, and uses the task and note views", as
   expect(await screen.findByText("Your shared note")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /start weekly review/i })).toBeInTheDocument();
   expect(screen.getByText("Make a plan")).toBeInTheDocument();
+  expect(screen.getByTitle("Attached file")).toBeInTheDocument();
   expect(screen.queryByText("Finish plan")).not.toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/^show/i), { target: { value: "completed" } });
   expect(screen.getByText("Finish plan")).toBeInTheDocument();

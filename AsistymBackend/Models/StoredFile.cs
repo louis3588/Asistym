@@ -27,4 +27,6 @@ public class StoredFile
     public bool UploadWriteConfirmed { get; set; }
 
     public ICollection<StoredFileAccess> Access { get; set; } = new List<StoredFileAccess>();
+
+    public ICollection<StoredFileTask> TaskLinks { get; set; } = new List<StoredFileTask>();
 }

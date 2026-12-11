@@ -1,6 +1,8 @@
 import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
 
-const filesEnabled = process.env.ASISTYM_ENABLE_R2 === "true";
+// R2 is part of the production backend. Set ASISTYM_ENABLE_R2=false only for
+// an intentional deployment without file storage and scheduled recovery.
+const filesEnabled = process.env.ASISTYM_ENABLE_R2 !== "false";
 
 const backend = defineContainer({
   name: "asistym-backend",

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { csrfToken } from "../api";
+import { csrfToken, sendRequest } from "../api";
 import StorageOverview, { StorageFile } from "./StorageOverview";
 
 export default function DashboardStorage() {
@@ -41,11 +41,52 @@ export default function DashboardStorage() {
     }
   }
 
+  async function renameFile(fileId: number, displayName: string) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await sendRequest(`/api/admin/files/${fileId}`, "PATCH", { displayName });
+      if (!response.ok) throw new Error();
+      await load();
+    } catch {
+      setError("Unable to rename the file.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function updateAccess(fileId: number, clientId: number, canDownload: boolean) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await sendRequest(`/api/admin/files/${fileId}/clients/${clientId}`, "PUT", { canDownload });
+      if (!response.ok) throw new Error();
+      await load();
+    } catch {
+      setError("Unable to update file access.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeAccess(fileId: number, clientId: number) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/admin/files/${fileId}/clients/${clientId}`, { method: "DELETE", credentials: "same-origin", headers: { "X-CSRF-TOKEN": await csrfToken() } });
+      if (!response.ok) throw new Error();
+      await load();
+    } catch {
+      setError("Unable to revoke file access.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return <div className="admin-summary-card admin-metrics-card">
     <span>App metrics</span>
-    <strong>File storage</strong>
-    {!enabled ? <small>File storage is not enabled yet.</small> : loading ? <small>Loading storage usage…</small> :
-      error && files.length === 0 ? null : <StorageOverview files={files} busy={busy} scheduleEnabled={scheduleEnabled} onMarkForDeletion={id => void markForDeletion(id)} />}
+    {!enabled ? <><strong>Manage your files</strong><small>File storage is not enabled yet.</small></> : loading ? <><strong>Manage your files</strong><small>Loading storage usage...</small></> :
+      error && files.length === 0 ? null : <StorageOverview files={files} busy={busy} scheduleEnabled={scheduleEnabled} onMarkForDeletion={id => void markForDeletion(id)} onRename={(id, name) => void renameFile(id, name)} onSetAccess={(id, clientId, canDownload) => void updateAccess(id, clientId, canDownload)} onRevokeAccess={(id, clientId) => void revokeAccess(id, clientId)} />}
     {error && <p role="alert">{error}</p>}
   </div>;
 }

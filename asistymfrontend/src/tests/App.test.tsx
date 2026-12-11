@@ -128,7 +128,10 @@ test("an administrator can see new enquiries and sign out", async () => {
   renderApp();
   expect(await screen.findByRole("heading", { name: /hello daniel/i })).toBeInTheDocument();
   expect(screen.getByText("1")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /reply to visitor@example.com/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
+  expect(screen.getByRole("link", { name: /view reply/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
+  fireEvent.click(screen.getByRole("button", { name: /see details/i }));
+  expect(screen.getByRole("dialog")).toHaveTextContent("A message");
+  fireEvent.click(screen.getByRole("button", { name: /close enquiry details/i }));
   fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
   expect(await screen.findByRole("heading", { name: /administrator sign in/i })).toBeInTheDocument();
   window.fetch = originalFetch;

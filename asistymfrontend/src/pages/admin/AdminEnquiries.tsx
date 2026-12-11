@@ -14,6 +14,7 @@ export default function AdminEnquiries() {
   const [feedback, setFeedback] = useState("");
   const [bootstrap, setBootstrap] = useState<{ email: string; password: string } | null>(null);
   const [aboutOverlayOpen, setAboutOverlayOpen] = useState(false);
+  const [selectedEnquiryId, setSelectedEnquiryId] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -97,7 +98,7 @@ export default function AdminEnquiries() {
   return (
     <section className="section admin-area"><div className="container">
       {view !== "ready" && <h1>Administrator portal</h1>}
-      {view === "loading" && <p>Loading enquiries…</p>}
+      {view === "loading" && <p>Loading enquiries...</p>}
       {view === "error" && <p role="alert">Unable to load enquiries. Check your connection and permissions.</p>}
       {view === "login" && !bootstrap && <form className="enquiry-form" onSubmit={login}>
         <h2>Administrator sign in</h2>
@@ -119,32 +120,62 @@ export default function AdminEnquiries() {
           <div>
             <span className="admin-eyebrow">ADMIN PORTAL</span>
             <h1>Hello Daniel</h1>
-            <p>Welcome back. Here’s what needs your attention.</p>
+            <p>Welcome back. Here's what needs your attention.</p>
           </div>
           <button className="button button-outline" type="button" onClick={() => void logout()}>Sign out</button>
         </div>
         <div className="admin-summary">
           <div className="admin-summary-card"><span>New enquiries</span><strong>{items.filter(item => item.status === "New").length}</strong><small>Within the latest 100 enquiries</small></div>
-          <div className="admin-summary-card"><span>Client management</span><strong>Your clients</strong><Link to="/admin/clients">View clients →</Link></div>
+          <div className="admin-summary-card"><span>Client management</span><strong>Your clients</strong><Link to="/admin/clients">View clients</Link></div>
           <div className="admin-summary-card">
             <span>Page content</span>
             <strong>Blog posts &amp; About</strong>
-            <button type="button" className="admin-summary-link" aria-haspopup="false" onClick={() => {window.location.assign("/admin/blog")}}>Manage blog →</button>
-            <button type="button" className="admin-summary-link" aria-haspopup="dialog" onClick={() => setAboutOverlayOpen(true)}>Manage About drafts →</button>
+            <button type="button" className="admin-summary-link" aria-haspopup="false" onClick={() => {window.location.assign("/admin/blog")}}>Manage blog</button>
+            <button type="button" className="admin-summary-link" aria-haspopup="dialog" onClick={() => setAboutOverlayOpen(true)}>Manage About drafts</button>
           </div>
           <DashboardStorage />
         </div>
         <div className="admin-inbox-heading"><div><span className="admin-eyebrow">YOUR INBOX</span><h2>Enquiries</h2><p>Review enquiries and reply using your email application.</p></div></div>
       </>}
-      {view === "ready" && (items.length === 0 ? <p>No enquiries yet.</p> : items.map(item => (
-        <article className="enquiry-item" key={item.id}>
-          <h2>{item.name}</h2>
-          <p><a href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent("Your Asistym enquiry")}`}>Reply to {item.email}</a> · {new Date(item.createdAt).toLocaleString()}</p>
-          {item.goals && <p><strong>Goals:</strong> {item.goals}</p>}
-          <p className="enquiry-message">{item.message}</p>
-          <label>Status <select value={item.status} onChange={event => void update(item.id, event.target.value)}>{statuses.map(status => <option key={status}>{status}</option>)}</select></label>
-        </article>
-      )))}
+      {view === "ready" && (items.length === 0 ? <p>No enquiries yet.</p> : <div className="enquiry-table-scroll">
+        <table className="enquiry-table">
+          <caption className="sr-only">Enquiries</caption>
+          <thead><tr><th scope="col">Enquirer</th><th scope="col">Received</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+          <tbody>{items.map(item => <tr key={item.id}>
+            <th scope="row"><strong>{item.name}</strong><span className="enquiry-contact">{item.email}</span></th>
+            <td className="enquiry-date">{new Date(item.createdAt).toLocaleString()}</td>
+            <td>
+              <label className="sr-only" htmlFor={`enquiry-status-${item.id}`}>Change status for {item.name}</label>
+              <select id={`enquiry-status-${item.id}`} value={item.status} onChange={event => void update(item.id, event.target.value)}>{statuses.map(status => <option key={status}>{status}</option>)}</select>
+            </td>
+            <td className="enquiry-actions">
+              <button type="button" onClick={() => setSelectedEnquiryId(item.id)}>See details</button>
+              <a className="enquiry-action-link" href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent("Your Asistym enquiry")}`}>View reply</a>
+            </td>
+          </tr>)}</tbody>
+        </table>
+      </div>)}
+      {selectedEnquiryId !== null && (() => {
+        const enquiry = items.find(item => item.id === selectedEnquiryId);
+        if (!enquiry) return null;
+        return <div className="enquiry-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedEnquiryId(null); }}>
+          <section className="enquiry-details-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-details-heading">
+            <header className="enquiry-details-heading">
+              <div><span className="admin-eyebrow">ENQUIRY DETAILS</span><h2 id="enquiry-details-heading">{enquiry.name}</h2><p>{enquiry.email}</p></div>
+              <button type="button" className="enquiry-modal-close" onClick={() => setSelectedEnquiryId(null)} aria-label="Close enquiry details">×</button>
+            </header>
+            <div className="enquiry-details-body">
+              <p className="enquiry-date">Received {new Date(enquiry.createdAt).toLocaleString()}</p>
+              {enquiry.goals && <div><strong>Goals</strong><p>{enquiry.goals}</p></div>}
+              <div><strong>Message</strong><p className="enquiry-message">{enquiry.message}</p></div>
+              <div className="enquiry-details-actions">
+                <a className="button" href={`mailto:${encodeURIComponent(enquiry.email)}?subject=${encodeURIComponent("Your Asistym enquiry")}`}>View reply</a>
+                <button type="button" onClick={() => setSelectedEnquiryId(null)}>Close</button>
+              </div>
+            </div>
+          </section>
+        </div>;
+      })()}
       {view === "ready" && <AdminCalendar />}
       <AboutDraftsOverlay open={aboutOverlayOpen} onClose={() => setAboutOverlayOpen(false)} />
     </div></section>

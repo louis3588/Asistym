@@ -6,6 +6,28 @@
   <component name="ChangeListManager">
     <list default="true" id="e3112146-aa0f-4b49-b205-694b2e1769c5" name="Changes" comment="reconfigured settings">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend.Tests/FileManagement/FileFlowTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend.Tests/FileManagement/FileFlowTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Data/AsistymDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Models/ClientTask.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Models/ClientTask.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Models/StoredFile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Models/StoredFile.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Security/ClientWorkEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Security/ClientWorkEndpoints.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Security/FileEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Security/FileEndpoints.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Security/Requests/ClientWorkEndpoints/TaskRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Security/Requests/ClientWorkEndpoints/TaskRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AsistymBackend/Service/FileAccessService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/AsistymBackend/Service/FileAccessService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/ClientFiles.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/ClientFiles.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/DashboardStorage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/DashboardStorage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/components/StorageOverview.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/components/StorageOverview.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminClients.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminClients.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/pages/client/ClientPortal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/pages/client/ClientPortal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/styles/admin.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/styles/client.css" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/styles/client.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/ClientPortal.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/ClientPortal.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/asistymfrontend/src/tests/FileManagement.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/asistymfrontend/src/tests/FileManagement.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cloudflare/backend/cloudflare.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/cloudflare/backend/cloudflare.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -143,7 +165,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "intergration",
+    "git-widget-placeholder": "development",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "D:/Code/JavaScript/Asistym",
@@ -246,6 +268,7 @@
       <workItem from="1796220508324" duration="559000" />
       <workItem from="1796221362485" duration="2865000" />
       <workItem from="1796240523287" duration="1003000" />
+      <workItem from="1797027671815" duration="21000" />
     </task>
     <task id="LOCAL-00001" summary="user profile provision init">
       <option name="closed" value="true" />

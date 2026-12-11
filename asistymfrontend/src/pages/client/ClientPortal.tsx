@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Paperclip } from "lucide-react";
 import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
 import ClientFiles from "../../components/ClientFiles";
@@ -18,6 +19,7 @@ type ClientTask = {
   pillar: string;
   dueAt: string | null;
   completedAt: string | null;
+  hasAttachedFile?: boolean;
 };
 
 type ClientWork = {
@@ -47,6 +49,7 @@ export default function ClientPortal() {
   const [scores, setScores] = useState<{ assessmentDate: string; score: number }[] | null>(null);
   const [scoresError, setScoresError] = useState(false);
   const [taskView, setTaskView] = useState<TaskView>("active");
+  const [filesOpen, setFilesOpen] = useState(false);
 
   const loadWork = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -176,7 +179,7 @@ export default function ClientPortal() {
         )}
         {view === "ready" && work && (
           <>
-            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a></nav>
+            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><button type="button" onClick={() => setFilesOpen(true)}>Shared with you →</button></nav>
             <p role="status">{feedback}</p>
             {scoresError && <p role="alert">Unable to load your score history.</p>}
             {scores && <section className="client-score-section" aria-labelledby="score-history-heading">
@@ -197,12 +200,12 @@ export default function ClientPortal() {
                 {visibleTasks.length === 0 ? <p className="client-empty-card">{taskView === "active" ? "No tasks assigned yet." : "No completed tasks."}</p> : (
                   <div className="client-table-scroll">
                     <table className="client-data-table">
-                      <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th></tr></thead>
+                      <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th><th scope="col"><span className="sr-only">Files</span></th></tr></thead>
                       <tbody>{visibleTasks.map(task => (
                         <tr key={task.id}>
                           <th scope="row"><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</th>
                           <td>{task.pillar}</td>
-                          <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td>
+                          <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td><td>{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"><Paperclip size={16} aria-hidden="true" /><span className="sr-only">Attached file</span></span>}</td>
                         </tr>
                       ))}</tbody>
                     </table>
@@ -223,7 +226,7 @@ export default function ClientPortal() {
                 )}
               </section>
             </div>
-            {process.env.REACT_APP_FILES_ENABLED === "true" && <ClientFiles />}
+            {process.env.REACT_APP_FILES_ENABLED === "true" && <ClientFiles isOpen={filesOpen} onClose={() => setFilesOpen(false)} />}
             <CalendarBooking tasks={work.nextReviewDate ? [...work.tasks, { id: -1, title: "Weekly review", dueAt: work.nextReviewDate, completedAt: null }] : work.tasks} />
           </>
         )}

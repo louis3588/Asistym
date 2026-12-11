@@ -29,7 +29,9 @@ type Task = {
   pillar: string;
   dueAt: string | null;
   completedAt: string | null;
+  hasAttachedFile?: boolean;
 };
+type AvailableFile = { id: number; displayName: string; status: number };
 type Detail = {
   client: Client;
   privateNotes: Note[];
@@ -68,6 +70,7 @@ export default function AdminClients() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [filesOpen, setFilesOpen] = useState(false);
   const [assessmentVersion, setAssessmentVersion] = useState(0);
+  const [availableFiles, setAvailableFiles] = useState<AvailableFile[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -88,6 +91,15 @@ export default function AdminClients() {
       .catch(() => {
         if (!controller.signal.aborted) setState("error");
       });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (process.env.REACT_APP_FILES_ENABLED !== "true") return;
+    const controller = new AbortController();
+    fetch("/api/admin/files/", { credentials: "same-origin", cache: "no-store", signal: controller.signal })
+      .then(async response => response.ok ? setAvailableFiles(await response.json()) : undefined)
+      .catch(() => undefined);
     return () => controller.abort();
   }, []);
 
@@ -124,6 +136,7 @@ export default function AdminClients() {
             dueAt: data.get("dueAt")
               ? new Date(`${data.get("dueAt")}T00:00:00Z`).toISOString()
               : null,
+            fileId: data.get("fileId") ? Number(data.get("fileId")) : null,
           }
         : { content: data.get("content") };
 
@@ -405,7 +418,7 @@ export default function AdminClients() {
                   <summary>Tasks and homework</summary>
                   {detail.tasks.map((task) => (
                     <div className="client-note-card" key={task.id}>
-                      <strong>{task.title}</strong>
+                      <strong>{task.title}{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"> 📎<span className="sr-only">Attached file</span></span>}</strong>
                       <p>
                         {task.pillar} ·{" "}
                         {task.completedAt ? "Completed" : "Assigned"}
@@ -444,6 +457,13 @@ export default function AdminClients() {
                       Due date (optional){" "}
                       <input name="dueAt" type="date" />
                     </label>
+                    {process.env.REACT_APP_FILES_ENABLED === "true" && <label>
+                      Attach a shared file (optional){" "}
+                      <select name="fileId" defaultValue="">
+                        <option value="">No file attached</option>
+                        {availableFiles.filter(file => file.status === 1).map(file => <option key={file.id} value={file.id}>{file.displayName}</option>)}
+                      </select>
+                    </label>}
                     <button className="button book-button" disabled={busy}>
                       Assign task
                     </button>
