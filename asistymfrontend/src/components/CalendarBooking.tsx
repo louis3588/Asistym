@@ -4,6 +4,15 @@ import TaskCalendar, { ScheduledEvent } from "./TaskCalendar";
 
 type Task = { id: number; title: string; description?: string; dueAt: string | null; completedAt: string | null };
 type Request = { id: number; message: string; status: string; createdAt: string };
+type AppointmentFilter = "All" | "Call" | "Meeting";
+
+function formatAppointmentDate(value: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Europe/London",
+  }).format(new Date(value));
+}
 
 export default function CalendarBooking({ clientId, tasks, onPendingCallsChange }: { clientId?: number; tasks: Task[]; onPendingCallsChange?: (count: number) => void }) {
   const admin = clientId !== undefined;
@@ -13,6 +22,7 @@ export default function CalendarBooking({ clientId, tasks, onPendingCallsChange 
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [appointmentFilter, setAppointmentFilter] = useState<AppointmentFilter>("All");
   const pendingChanged = useRef(onPendingCallsChange);
   pendingChanged.current = onPendingCallsChange;
 
@@ -75,12 +85,34 @@ export default function CalendarBooking({ clientId, tasks, onPendingCallsChange 
     finally { setBusy(false); }
   }
 
+  const filteredEvents = events.filter(event => appointmentFilter === "All" || event.type === appointmentFilter);
+
   return <section className="calendar-booking" id="calendar-booking">
     <TaskCalendar tasks={tasks} events={events} exportBase={base} />
+    <section className="appointment-table-section" aria-labelledby="scheduled-appointments-heading">
+      <div className="appointment-table-heading">
+        <div><span className="calendar-kicker">UPCOMING</span><h3 id="scheduled-appointments-heading">Scheduled appointments</h3></div>
+        <label htmlFor="appointment-filter">Filter <select id="appointment-filter" value={appointmentFilter} onChange={event => setAppointmentFilter(event.target.value as AppointmentFilter)}><option value="All">All appointments</option><option value="Call">Calls</option><option value="Meeting">Meetings</option></select></label>
+      </div>
+      {filteredEvents.length === 0 ? <p className="client-empty-card">No appointments match this filter.</p> : (
+        <div className="client-table-scroll">
+          <table className="client-data-table appointment-table">
+            <thead><tr><th scope="col">Appointment</th><th scope="col">Type</th><th scope="col" className="client-table-date">Date and time</th></tr></thead>
+            <tbody>{filteredEvents.map(event => (
+              <tr key={event.id}>
+                <th scope="row"><strong>{event.title}</strong>{event.description && <span>{event.description}</span>}</th>
+                <td>{event.type}</td>
+                <td className="client-table-date">{formatAppointmentDate(event.startsAt)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+    </section>
     {error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
     {admin ? <>
       <h3>Call requests</h3>
-      {requests.length === 0 ? <p>No call requests yet.</p> : <ul>{requests.map(request => <li key={request.id}><strong>{request.status}</strong> · {new Date(request.createdAt).toLocaleDateString("en-GB", { timeZone: "Europe/London" })}<p>{request.message}</p>{request.status === "Pending" && <button type="button" disabled={busy} onClick={() => void decline(request.id)}>Decline request</button>}</li>)}</ul>}
+      {requests.length === 0 ? <p>No call requests yet.</p> : <div className="client-table-scroll"><table className="client-data-table call-request-table"><thead><tr><th scope="col">Status</th><th scope="col">Message</th><th scope="col" className="client-table-date">Received</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead><tbody>{requests.map(request => <tr key={request.id}><td><strong>{request.status}</strong></td><td>{request.message}</td><td className="client-table-date">{new Date(request.createdAt).toLocaleDateString("en-GB", { timeZone: "Europe/London" })}</td><td>{request.status === "Pending" && <button type="button" disabled={busy} onClick={() => void decline(request.id)}>Decline request</button>}</td></tr>)}</tbody></table></div>}
       <form className="enquiry-form" onSubmit={event => void submit(event)}>
         <h3>Schedule an appointment</h3>
         <p>Times use your device’s time zone. Confirm the date and time with the client.</p>
@@ -96,7 +128,7 @@ export default function CalendarBooking({ clientId, tasks, onPendingCallsChange 
       <h3>Request a call</h3><p>Tell us when you would like to talk. Your practitioner will review your request; no time is booked until confirmed.</p>
       <label>Message <textarea name="message" maxLength={1000} rows={3} required /></label>
       <button className="button book-button" disabled={busy}>Send call request</button>
-      {requests.length > 0 && <ul>{requests.map(request => <li key={request.id}>{request.message} — {request.status}</li>)}</ul>}
+      {requests.length > 0 && <div className="client-table-scroll call-request-history"><table className="client-data-table"><caption>Your call requests</caption><thead><tr><th scope="col">Message</th><th scope="col">Status</th><th scope="col" className="client-table-date">Sent</th></tr></thead><tbody>{requests.map(request => <tr key={request.id}><th scope="row">{request.message}</th><td>{request.status}</td><td className="client-table-date">{new Date(request.createdAt).toLocaleDateString("en-GB", { timeZone: "Europe/London" })}</td></tr>)}</tbody></table></div>}
     </form>}
   </section>;
 }

@@ -6,14 +6,17 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-test("client signs in, sees assigned work, and signs out", async () => {
+test("client signs in, sees assigned work, and uses the task and note views", async () => {
   const responses = jest.fn()
     .mockResolvedValueOnce({ status: 401 } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({ passwordChangeRequired: false }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({
       notes: [{ id: 1, content: "Your shared note", sharedAt: "2026-01-01T12:00:00Z" }],
-      tasks: [{ id: 2, title: "Make a plan", description: "Take a first step", pillar: "Physical", dueAt: null, completedAt: null }],
+      tasks: [
+        { id: 2, title: "Make a plan", description: "Take a first step", pillar: "Physical", dueAt: null, completedAt: null },
+        { id: 3, title: "Finish plan", description: "Review the notes", pillar: "Practical", dueAt: "2026-02-01T12:00:00Z", completedAt: "2026-01-31T12:00:00Z" },
+      ],
     }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
@@ -33,11 +36,13 @@ test("client signs in, sees assigned work, and signs out", async () => {
   expect(await screen.findByText("Your shared note")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /start weekly review/i })).toBeInTheDocument();
   expect(screen.getByText("Make a plan")).toBeInTheDocument();
+  expect(screen.queryByText("Finish plan")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText(/^show/i), { target: { value: "completed" } });
+  expect(screen.getByText("Finish plan")).toBeInTheDocument();
+  expect(screen.getByText("01/01/2026")).toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledWith("/api/auth/login", expect.objectContaining({ method: "POST" }));
 
-  fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
-  expect(await screen.findByText(/you have been signed out/i)).toBeInTheDocument();
-  expect(screen.queryByText("Your shared note")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /sign out/i })).not.toBeInTheDocument();
 });
 
 test("shows empty states and handles a forbidden session", async () => {

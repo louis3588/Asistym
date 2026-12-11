@@ -28,6 +28,7 @@ type ClientWork = {
 };
 
 type View = "loading" | "login" | "ready" | "forbidden" | "error";
+type TaskView = "active" | "completed";
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("en-GB", {
@@ -45,6 +46,7 @@ export default function ClientPortal() {
   const [busy, setBusy] = useState(false);
   const [scores, setScores] = useState<{ assessmentDate: string; score: number }[] | null>(null);
   const [scoresError, setScoresError] = useState(false);
+  const [taskView, setTaskView] = useState<TaskView>("active");
 
   const loadWork = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -138,6 +140,8 @@ export default function ClientPortal() {
     }
   }
 
+  const visibleTasks = work?.tasks.filter(task => taskView === "completed" ? task.completedAt : !task.completedAt) ?? [];
+
   return (
     <section className="section client-portal">
       <div className="container">
@@ -172,10 +176,6 @@ export default function ClientPortal() {
         )}
         {view === "ready" && work && (
           <>
-            <div className="client-portal-toolbar">
-              <p>Keep your focus on the steps you’ve agreed with your practitioner.</p>
-              <button type="button" onClick={() => void signOut()} disabled={busy}>Sign out</button>
-            </div>
             <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a></nav>
             <p role="status">{feedback}</p>
             {scoresError && <p role="alert">Unable to load your score history.</p>}
@@ -187,30 +187,39 @@ export default function ClientPortal() {
             <div className="client-portal-grid">
               <section aria-labelledby="client-tasks-heading">
                 <h2 id="client-tasks-heading">Your tasks</h2>
-                {work.tasks.length === 0 ? <p className="client-portal-card">No tasks assigned yet.</p> : (
-                  <ul className="client-portal-list">
-                    {work.tasks.map((task) => (
-                      <li className="client-portal-card" key={task.id}>
-                        <p className="client-portal-meta">{task.pillar} · {task.completedAt ? "Completed" : "Assigned"}</p>
-                        <h3>{task.title}</h3>
-                        {task.description && <p className="client-portal-content">{task.description}</p>}
-                        {task.dueAt && <p className="client-portal-meta">Due {formatDate(task.dueAt)}</p>}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="client-section-controls">
+                  <label htmlFor="task-view">Show</label>
+                  <select id="task-view" value={taskView} onChange={event => setTaskView(event.target.value as TaskView)}>
+                    <option value="active">Active tasks</option>
+                    <option value="completed">Completed tasks</option>
+                  </select>
+                </div>
+                {visibleTasks.length === 0 ? <p className="client-empty-card">{taskView === "active" ? "No tasks assigned yet." : "No completed tasks."}</p> : (
+                  <div className="client-table-scroll">
+                    <table className="client-data-table">
+                      <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th></tr></thead>
+                      <tbody>{visibleTasks.map(task => (
+                        <tr key={task.id}>
+                          <th scope="row"><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</th>
+                          <td>{task.pillar}</td>
+                          <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
                 )}
               </section>
               <section aria-labelledby="client-notes-heading">
                 <h2 id="client-notes-heading">Shared notes</h2>
-                {work.notes.length === 0 ? <p className="client-portal-card">No notes shared with you yet.</p> : (
-                  <ul className="client-portal-list">
-                    {work.notes.map((note) => (
-                      <li className="client-portal-card" key={note.id}>
-                        <p className="client-portal-meta">Shared {formatDate(note.sharedAt)}</p>
+                {work.notes.length === 0 ? <p className="client-empty-card">No notes shared with you yet.</p> : (
+                  <div className="shared-notes-list">
+                    {work.notes.map(note => (
+                      <article className="shared-note-card" key={note.id}>
+                        <header><strong>Shared note</strong><time dateTime={note.sharedAt}>{formatDate(note.sharedAt)}</time></header>
                         <p className="client-portal-content">{note.content}</p>
-                      </li>
+                      </article>
                     ))}
-                  </ul>
+                  </div>
                 )}
               </section>
             </div>

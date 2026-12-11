@@ -99,3 +99,110 @@
   .client-portal-grid { grid-template-columns: 1fr; }
 }
 
+.client-section-controls,
+.appointment-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.client-section-controls label,
+.appointment-table-heading label {
+  color: #617066;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.client-section-controls select,
+.appointment-table-heading select {
+  min-width: 10rem;
+  margin-left: .4rem;
+  padding: .55rem .7rem;
+  border: 1px solid #b8cdb5;
+  border-radius: .6rem;
+  color: #20462b;
+  background: #fff;
+}
+
+.client-empty-card {
+  padding: 1.2rem;
+  border: 1px dashed #b9ceb6;
+  border-radius: .8rem;
+  color: #627065;
+  background: #f5faf3;
+}
+
+.client-table-scroll {
+  overflow-x: auto;
+  border: 1px solid #d0e1cc;
+  border-radius: .85rem;
+  background: #fbfdf9;
+}
+
+.client-data-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.client-data-table th,
+.client-data-table td {
+  padding: .9rem 1rem;
+  border-bottom: 1px solid #e0ebdd;
+  vertical-align: top;
+}
+
+.client-data-table thead th {
+  color: #617066;
+  background: #eef6eb;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.client-data-table tbody tr:last-child th,
+.client-data-table tbody tr:last-child td { border-bottom: 0; }
+.client-data-table tbody tr:hover { background: #f1f8ee; }
+.client-data-table tbody th { color: #1d4428; font-weight: 600; }
+.client-data-table tbody th strong,
+.client-data-table tbody th span { display: block; }
+.client-data-table tbody th span { margin-top: .25rem; color: #68766b; font-size: .85rem; font-weight: 400; white-space: pre-wrap; }
+.client-data-table tbody td { color: #4f6254; }
+.client-table-date { color: #7c877f !important; text-align: right; white-space: nowrap; }
+.client-data-table button { padding: .45rem .7rem; font-size: .8rem; }
+
+.shared-notes-list { display: grid; gap: .85rem; }
+
+.shared-note-card {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #cbdcc7;
+  border-radius: .9rem;
+  background: linear-gradient(135deg, #f5fbf2, #e8f4e3);
+  box-shadow: 0 .5rem 1.2rem rgba(35, 88, 43, .06);
+}
+
+.shared-note-card:nth-child(2n) { background: linear-gradient(135deg, #f1f8ed, #e0efdd); }
+.shared-note-card:nth-child(3n) { background: linear-gradient(135deg, #f8fbf3, #e7f1e8); }
+.shared-note-card header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+.shared-note-card header strong { color: #265d35; font-size: .9rem; }
+.shared-note-card time { color: #7c877f; font-size: .8rem; white-space: nowrap; }
+.shared-note-card .client-portal-content { margin: 0; color: #3f5746; line-height: 1.65; }
+
+.appointment-table-section { margin-top: 1.5rem; }
+.appointment-table-heading h3 { margin: .25rem 0 0; color: #173d25; }
+.appointment-table caption { padding: .85rem 1rem; color: #365d40; font-weight: 700; text-align: left; }
+.call-request-history { margin-top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 620px) {
+  .client-section-controls,
+  .appointment-table-heading { align-items: flex-start; flex-direction: column; }
+  .client-section-controls select,
+  .appointment-table-heading select { width: 100%; margin: .35rem 0 0; }
+  .client-data-table { min-width: 30rem; }
+  .shared-note-card header { align-items: flex-start; flex-direction: column; gap: .25rem; }
+}
+
