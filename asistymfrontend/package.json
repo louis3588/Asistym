@@ -2,6 +2,7 @@
   "name": "asistymfrontend",
   "version": "0.1.0",
   "private": true,
+  "proxy": "http://127.0.0.1:5031",
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
@@ -26,12 +27,16 @@
     "start:all": "concurrently --kill-others --names backend,frontend \"node scripts/start-backend.js\" \"npm start\"",
     "start:test-db": "concurrently --kill-others --names backend,frontend \"node scripts/start-test-backend.js\" \"npm start\"",
     "build": "react-scripts build",
-    "test": "react-scripts test",
+    "test": "npm run test:unit",
+    "test:unit": "react-scripts test --testPathPattern=src/tests",
+    "test:integration:jest": "react-scripts test --testPathPattern=src/integration",
+    "test:integration": "node scripts/run-integration-tests.js",
     "eject": "react-scripts eject"
   },
   "jest": {
     "testMatch": [
-      "<rootDir>/src/tests/**/*.{test,spec}.{js,jsx,ts,tsx}"
+      "<rootDir>/src/tests/**/*.{test,spec}.{js,jsx,ts,tsx}",
+      "<rootDir>/src/integration/**/*.{test,spec}.{js,jsx,ts,tsx}"
     ]
   },
   "eslintConfig": {

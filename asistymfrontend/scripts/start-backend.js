@@ -21,7 +21,8 @@ if (!dotnet) {
   process.exit(1);
 }
 
-const backend = spawn(dotnet, ["run", "--launch-profile", "https"], {
+const profile = process.env.ASISTYM_BACKEND_PROFILE || "https";
+const backend = spawn(dotnet, ["run", "--launch-profile", profile], {
   cwd: path.resolve(__dirname, "../../AsistymBackend"),
   stdio: "inherit",
   env: path.isAbsolute(dotnet)
