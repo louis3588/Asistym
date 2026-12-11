@@ -206,3 +206,13 @@
   .shared-note-card header { align-items: flex-start; flex-direction: column; gap: .25rem; }
 }
 
+.client-quick-links button { color: inherit; font: inherit; text-decoration: none; background: transparent; border: 0; cursor: pointer; }
+.client-quick-links button:hover { text-decoration: underline; }
+.task-file-indicator { display: inline-flex; margin-left: .45rem; color: #28744a; vertical-align: middle; }
+.client-modal-backdrop, .storage-modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1rem; background: rgba(10, 29, 18, .58); }
+.client-files-modal, .storage-management-modal { width: min(1080px, 100%); max-height: min(800px, 92vh); overflow: auto; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid #bfd6bc; border-radius: 22px; background: #f7fbf5; box-shadow: 0 24px 80px rgba(10, 36, 18, .25); }
+.client-modal-heading, .storage-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.client-modal-heading h2, .storage-modal-heading h3 { margin: .35rem 0 0; }
+.client-modal-close, .storage-modal-close { width: 2.25rem; height: 2.25rem; border: 1px solid #bfd6bc; border-radius: 50%; background: #fff; color: #193b20; font-size: 1.45rem; line-height: 1; cursor: pointer; }
+.client-files-table th:first-child span { display: block; color: #536157; font-size: .85rem; font-weight: 400; }
+

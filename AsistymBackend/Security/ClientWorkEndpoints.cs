@@ -42,7 +42,8 @@ public static partial class ClientWorkEndpoints
                 .Select(note => new { note.Id, note.Content, note.SharedAt }).ToListAsync(context.RequestAborted);
             var tasks = await db.ClientTasks.AsNoTracking().Where(task => task.ClientId == id)
                 .OrderByDescending(task => task.CreatedAt).Take(100)
-                .Select(task => new { task.Id, task.Title, task.Description, task.Pillar, task.DueAt, task.CompletedAt, task.CreatedAt })
+                .Select(task => new { task.Id, task.Title, task.Description, task.Pillar, task.DueAt, task.CompletedAt, task.CreatedAt,
+                    HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready) })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(new { client, privateNotes, sharedNotes, tasks });
         });
@@ -100,8 +101,24 @@ public static partial class ClientWorkEndpoints
                 request.Pillar is null || !Pillars.Contains(request.Pillar) ||
                 (request.DueAt.HasValue && request.DueAt.Value.Kind != DateTimeKind.Utc)) return Results.BadRequest();
             if (!await IsClient(db, id, context.RequestAborted)) return Results.NotFound();
-            db.ClientTasks.Add(new ClientTask { ClientId = id, Title = title, Description = description,
-                Pillar = request.Pillar, DueAt = request.DueAt, CreatedAt = DateTime.UtcNow });
+
+            StoredFile? attachedFile = null;
+            if (request.FileId.HasValue)
+            {
+                attachedFile = await db.StoredFiles.Include(file => file.Access)
+                    .SingleOrDefaultAsync(file => file.Id == request.FileId.Value && file.Status == StoredFileStatus.Ready, context.RequestAborted);
+                if (attachedFile is null) return Results.BadRequest(new { error = "The selected file is not ready." });
+            }
+
+            var task = new ClientTask { ClientId = id, Title = title, Description = description,
+                Pillar = request.Pillar, DueAt = request.DueAt, CreatedAt = DateTime.UtcNow };
+            db.ClientTasks.Add(task);
+            if (attachedFile is not null)
+            {
+                if (attachedFile.Access.All(access => access.ClientId != id))
+                    attachedFile.Access.Add(new StoredFileAccess { ClientId = id, CanDownload = false });
+                task.FileLinks.Add(new StoredFileTask { StoredFile = attachedFile });
+            }
             await db.SaveChangesAsync(context.RequestAborted);
             return Results.StatusCode(StatusCodes.Status201Created);
         });
@@ -121,7 +138,8 @@ public static partial class ClientWorkEndpoints
                 .Select(note => new { note.Id, note.Content, note.SharedAt }).ToListAsync(context.RequestAborted);
             var tasks = await db.ClientTasks.AsNoTracking().Where(task => task.ClientId == id)
                 .OrderByDescending(task => task.CreatedAt).Take(100)
-                .Select(task => new { task.Id, task.Title, task.Description, task.Pillar, task.DueAt, task.CompletedAt, task.CreatedAt })
+                .Select(task => new { task.Id, task.Title, task.Description, task.Pillar, task.DueAt, task.CompletedAt, task.CreatedAt,
+                    HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready) })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(new { firstName, nextReviewDate, notes, tasks });
         });

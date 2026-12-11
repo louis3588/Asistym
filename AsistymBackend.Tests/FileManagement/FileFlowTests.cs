@@ -106,6 +106,34 @@ public class FileFlowTests
     }
 
     [Fact]
+    public async Task TaskAttachmentGrantsViewAccessAndAppearsInSharedFileList()
+    {
+        await using var fixture = await Fixture.CreateAsync();
+        using var admin = fixture.Client("Admin", 99);
+        using var client = fixture.Client("Client", 1);
+        await fixture.AuthoriseWritesAsync(admin);
+
+        using var upload = Upload("guide.pdf", Pdf);
+        var fileId = (await (await admin.PostAsync("/api/admin/files/", upload)).Content.ReadFromJsonAsync<CreatedFile>())!.Id;
+        long taskId;
+        await using (var scope = fixture.App.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AsistymDbContext>();
+            var task = new ClientTask { ClientId = 1, Title = "Read the guide", Description = "Review the shared guide", Pillar = "Physical", CreatedAt = DateTime.UtcNow };
+            db.ClientTasks.Add(task);
+            await db.SaveChangesAsync();
+            taskId = task.Id;
+        }
+
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsync($"/api/admin/files/{fileId}/tasks/{taskId}", null)).StatusCode);
+        var sharedFiles = await client.GetFromJsonAsync<List<ClientFileSummary>>("/api/client/files/");
+        Assert.NotNull(sharedFiles);
+        var shared = Assert.Single(sharedFiles!);
+        Assert.False(shared.CanDownload);
+        Assert.Contains("Read the guide", shared.TaskTitles);
+    }
+
+    [Fact]
     public async Task UnsupportedPreviewAndIncorrectRemoteLengthAreRejected()
     {
         await using var fixture = await Fixture.CreateAsync();
@@ -243,6 +271,7 @@ public class FileFlowTests
     }
 
     private sealed record CreatedFile(int Id);
+    private sealed record ClientFileSummary(int Id, string DisplayName, string? OriginalFileName, long SizeBytes, string ContentType, DateTime CreatedAt, bool CanDownload, List<string> TaskTitles);
     private sealed record ScheduleStatus(bool Enabled);
 
     private sealed class Fixture(WebApplication app, MemoryStore store, FakeLegacyWordPreview converter) : IAsyncDisposable
