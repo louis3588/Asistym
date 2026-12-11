@@ -8,7 +8,6 @@ pipeline {
     }
 
     parameters {
-        string(name: 'GITHUB_REPOSITORY', defaultValue: 'louis3588/Asistym', description: 'GitHub repository in owner/repository format')
         booleanParam(name: 'FORCE_PUBLISH', defaultValue: false, description: 'Republish the current run after changing report configuration')
     }
 
@@ -16,7 +15,7 @@ pipeline {
         stage('Fetch GitHub Actions reports') {
             steps {
                 dir('reports') { deleteDir() }
-                withEnv(["GITHUB_REPOSITORY=${params.GITHUB_REPOSITORY ?: 'louis3588/Asistym'}"]) {
+                withEnv(["GITHUB_REPOSITORY=louis3588/Asistym"]) {
                 withCredentials([string(credentialsId: 'github-actions-read-token', variable: 'GITHUB_TOKEN')]) {
                     sh '''#!/bin/sh
                         set -eu

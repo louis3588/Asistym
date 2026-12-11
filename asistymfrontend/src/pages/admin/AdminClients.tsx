@@ -4,6 +4,7 @@ import { sendRequest } from "../../api";
 import ClientAssessments from "./ClientAssessments";
 import CalendarBooking from "../../components/CalendarBooking";
 import WeeklyReviews from "./WeeklyReviews";
+import AdminFiles from "../../components/AdminFiles";
 
 type Client = {
   id: number;
@@ -65,6 +66,7 @@ export default function AdminClients() {
   const [pendingDeactivation, setPendingDeactivation] = useState<Client | null>(null);
   const [reviewsOpen, setReviewsOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const [filesOpen, setFilesOpen] = useState(false);
   const [assessmentVersion, setAssessmentVersion] = useState(0);
 
   useEffect(() => {
@@ -345,6 +347,7 @@ export default function AdminClients() {
                 </p>
                 <details className="client-detail-panel" onToggle={event => setReviewsOpen(event.currentTarget.open)}><summary>Weekly reviews</summary>{reviewsOpen && <WeeklyReviews key={detail.client.id} clientId={detail.client.id} onCompleted={() => { setAssessmentVersion(value => value + 1); setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingReviews: 0 } : client)); }} />}</details>
                 <details className="client-detail-panel"><summary>Wellness assessments</summary><ClientAssessments key={`${detail.client.id}-${assessmentVersion}`} clientId={detail.client.id} /></details>
+                {process.env.REACT_APP_FILES_ENABLED === "true" && <details className="client-detail-panel" onToggle={event => setFilesOpen(event.currentTarget.open)}><summary>Files</summary>{filesOpen && <AdminFiles key={detail.client.id} clientId={detail.client.id} />}</details>}
                 <details className="client-detail-panel" onToggle={event => setCalendarOpen(event.currentTarget.open)}><summary>Client calendar and call requests</summary>{calendarOpen && <CalendarBooking key={detail.client.id} clientId={detail.client.id} tasks={detail.tasks} onPendingCallsChange={count => setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingCalls: count } : client))} />}</details>
                 <details className="enquiry-item client-detail-panel">
                   <summary>Private practitioner notes</summary>

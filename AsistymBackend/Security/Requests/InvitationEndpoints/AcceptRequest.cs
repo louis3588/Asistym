@@ -1,4 +1,4 @@
-namespace AsistymBackend.Security;
+namespace AsistymBackend.Security.Requests.InvitationEndpoints;
 
 public static partial class InvitationEndpoints
 {

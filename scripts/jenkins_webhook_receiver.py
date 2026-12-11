@@ -11,9 +11,8 @@ from urllib.request import Request, urlopen
 
 
 MAX_BODY_BYTES = 1024 * 1024
-# Accept both names during the repository transition; the GitHub signature is
-# still required for every notification.
-REPOSITORIES = frozenset({"louis3588/Catalystic", "louis3588/Asistym"})
+# Only successful pushes to Asistym's master workflow may queue Jenkins.
+REPOSITORIES = frozenset({"louis3588/Asistym"})
 
 
 def valid_signature(body, signature, secret):

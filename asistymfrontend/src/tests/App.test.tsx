@@ -1,13 +1,22 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "../App";
 
+function renderApp() {
+  const originalFetch = window.fetch;
+  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+    String(input) === "/api/auth/session"
+      ? Promise.resolve({ ok: true, json: async () => ({ authenticated: false }) } as Response)
+      : originalFetch(input, init)) as typeof fetch;
+  return render(<App />);
+}
+
 beforeEach(() => {
   window.history.pushState({}, "", "/");
   window.scrollTo = jest.fn();
 });
 
 test("the homepage introduces the programme and seven pillars", () => {
-  render(<App />);
+  renderApp();
 
   expect(
     screen.getByRole("heading", { name: /asistym for you/i }),
@@ -20,9 +29,9 @@ test("the homepage introduces the programme and seven pillars", () => {
   ).toBeInTheDocument();
 });
 
-test("public navigation opens the blog and closes the mobile menu", () => {
+test("public navigation opens the blog and closes the mobile menu", async () => {
   window.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
-  render(<App />);
+  renderApp();
 
   fireEvent.click(screen.getByRole("button", { name: /menu/i }));
   expect(screen.getByRole("button", { name: /close/i })).toHaveAttribute(
@@ -41,11 +50,12 @@ test("public navigation opens the blog and closes the mobile menu", () => {
     "aria-expanded",
     "false",
   );
+  expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
 });
 
 test("the contact page collects an enquiry and requires consent", () => {
   window.history.pushState({}, "", "/contact");
-  render(<App />);
+  renderApp();
 
   expect(
     screen.getByRole("button", { name: /send enquiry/i }),
@@ -60,7 +70,7 @@ test("submits a contact enquiry and confirms receipt", async () => {
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "test-token" }) } as Response)
     .mockResolvedValueOnce({ ok: true } as Response);
   window.fetch = mockFetch;
-  render(<App />);
+  renderApp();
 
   fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Test Visitor" } });
   fireEvent.change(screen.getByLabelText(/^email address/i), { target: { value: "test@example.com" } });
@@ -83,7 +93,7 @@ test("administrator can replace an initial password without creating a session f
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "test-token" }) } as Response)
     .mockResolvedValueOnce({ ok: true } as Response);
   window.fetch = mockFetch;
-  render(<App />);
+  renderApp();
 
   fireEvent.change(await screen.findByLabelText(/^email$/i), { target: { value: "admin@example.com" } });
   fireEvent.change(screen.getByLabelText(/^password$/i), { target: { value: "temporary-password" } });
@@ -115,7 +125,7 @@ test("an administrator can see new enquiries and sign out", async () => {
     ? Promise.resolve({ ok: true, json: async () => ({ clients: [], tasks: [], appointments: [] }) } as Response)
     : responses(input, init));
 
-  render(<App />);
+  renderApp();
   expect(await screen.findByRole("heading", { name: /hello daniel/i })).toBeInTheDocument();
   expect(screen.getByText("1")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /reply to visitor@example.com/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
@@ -138,7 +148,7 @@ test("an administrator can select a client and save a private note", async () =>
     .mockResolvedValueOnce({ ok: true, json: async () => detail } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
 
-  render(<App />);
+  renderApp();
   fireEvent.click(await screen.findByRole("button", { name: /view client/i }));
   fireEvent.click(await screen.findByText("Private practitioner notes"));
   fireEvent.change(await screen.findByLabelText(/^private note$/i), { target: { value: "Private observation" } });
@@ -154,7 +164,7 @@ test("an invited client can choose a password and the credential is removed from
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
     .mockResolvedValueOnce({ ok: true } as Response);
 
-  render(<App />);
+  renderApp();
   expect(window.location.hash).toBe("");
   fireEvent.change(screen.getByLabelText(/^new password$/i), { target: { value: "valid password example" } });
   fireEvent.change(screen.getByLabelText(/^confirm password$/i), { target: { value: "valid password example" } });
@@ -172,7 +182,7 @@ test("administrator explicitly approves and creates an invitation", async () => 
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "invitation-token" }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
 
-  render(<App />);
+  renderApp();
   fireEvent.change(await screen.findByLabelText(/^first name/i), { target: { value: "Alex" } });
   fireEvent.change(screen.getByLabelText(/^email$/i), { target: { value: "alex@example.com" } });
   fireEvent.click(screen.getByLabelText(/personally approved/i));
@@ -187,10 +197,11 @@ test.each([
   ["/blog", /ideas worth taking with you/i],
   ["/shop", /resources for the road ahead/i],
   ["/missing-page", /let’s get you back on track/i],
-])("%s renders its public page", (path, heading) => {
+])("%s renders its public page", async (path, heading) => {
   if (path === "/blog") window.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
   window.history.pushState({}, "", path);
-  render(<App />);
+  renderApp();
 
   expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+  if (path === "/blog") expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
 });

@@ -17,7 +17,7 @@ public static partial class InvitationEndpoints
 
     public static void MapInvitationEndpoints(this WebApplication app)
     {
-        app.MapPost("/api/admin/invitations", async (InviteRequest request, HttpContext context,
+        app.MapPost("/api/admin/invitations", async (Requests.InvitationEndpoints.InvitationEndpoints.InviteRequest request, HttpContext context,
             IAntiforgery csrf, AsistymDbContext db) =>
         {
             context.Response.Headers.CacheControl = "no-store";
@@ -82,7 +82,7 @@ public static partial class InvitationEndpoints
             return Results.Ok(new { token = secret, expiresAt = expires });
         }).RequireAuthorization("Admin");
 
-        app.MapPost("/api/invitations/accept", async (AcceptRequest request, HttpContext context,
+        app.MapPost("/api/invitations/accept", async (Requests.InvitationEndpoints.InvitationEndpoints.AcceptRequest request, HttpContext context,
             IAntiforgery csrf, AsistymDbContext db, IPasswordHasher<User> hasher) =>
         {
             context.Response.Headers.CacheControl = "no-store";

@@ -12,6 +12,8 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     }
     
     public DbSet<User> Users => Set<User>();
+    public DbSet<StoredFile> StoredFiles => Set<StoredFile>();
+    public DbSet<StoredFileAccess> StoredFileAccess => Set<StoredFileAccess>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
     public DbSet<BlogLabel> BlogLabels => Set<BlogLabel>();
@@ -27,9 +29,39 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     public DbSet<WellnessAssessment> WellnessAssessments => Set<WellnessAssessment>();
     public DbSet<ClientData> ClientData => Set<ClientData>();
     public DbSet<WeeklyReview> WeeklyReviews => Set<WeeklyReview>();
+    public DbSet<AboutAdminRecord> AboutAdminRecords => Set<AboutAdminRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+
+        modelBuilder.Entity<AboutAdminRecord>(entity =>
+        {
+            entity.HasKey(record => record.Id);
+            entity.Property(record => record.Title).HasMaxLength(280);
+            entity.Property(record => record.Description).HasMaxLength(4000).IsRequired();
+            entity.Property(record => record.ImageUrl).HasMaxLength(254);
+            entity.Property(record => record.IsPinned).HasDefaultValue(false);
+            entity.HasIndex(record => record.IsPinned).IsUnique().HasFilter("\"IsPinned\" = true");
+        });
+        modelBuilder.Entity<StoredFile>(entity =>
+        {
+            entity.HasIndex(file => file.ObjectKey).IsUnique();
+            entity.Property(file => file.ObjectKey).HasMaxLength(128).IsRequired();
+            entity.Property(file => file.DisplayName).HasMaxLength(255).IsRequired();
+            entity.Property(file => file.OriginalFileName).HasMaxLength(255);
+            entity.Property(file => file.ContentSha256).HasMaxLength(64);
+            entity.Property(file => file.ContentType).HasMaxLength(128).IsRequired();
+            entity.Property(file => file.Status).HasConversion<string>().HasMaxLength(16).IsRequired().IsConcurrencyToken();
+            entity.Property(file => file.UploadLeaseId).IsConcurrencyToken();
+            entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Size", "\"SizeBytes\" > 0"));
+            entity.ToTable(table => table.HasCheckConstraint("CK_StoredFile_Status", "\"Status\" IN ('Pending', 'Ready', 'Deleting', 'Recovering')"));
+        });
+        modelBuilder.Entity<StoredFileAccess>(entity =>
+        {
+            entity.HasKey(access => new { access.StoredFileId, access.ClientId });
+            entity.HasOne(access => access.StoredFile).WithMany(file => file.Access).HasForeignKey(access => access.StoredFileId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(access => access.Client).WithMany().HasForeignKey(access => access.ClientId).OnDelete(DeleteBehavior.Cascade);
+        });
         modelBuilder.Entity<WeeklyReview>(entity =>
         {
             entity.HasOne(review => review.ClientData).WithMany().HasForeignKey(review => review.ClientDataId).OnDelete(DeleteBehavior.Cascade);

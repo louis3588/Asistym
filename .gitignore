@@ -2,6 +2,7 @@
 /CatalyticBackend/bin/
 /CatalyticBackend/obj
 /AsistymBackend/.env
+/AsistymBackend/.env.neon-test
 /AsistymBackend/bin/
 /AsistymBackend/obj/
 /docs/*.md
@@ -20,3 +21,4 @@
 /AsistymBackend.Tests/bin/
 /AsistymBackend.Tests/obj/
 /AsistymBackend/docs/
+/AsistymBackend/.env.neon-test

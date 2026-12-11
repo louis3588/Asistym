@@ -1,4 +1,4 @@
-namespace AsistymBackend.Security;
+namespace AsistymBackend.Security.Requests.EnquiryEndpoints;
 
 public static partial class EnquiryEndpoints
 {
