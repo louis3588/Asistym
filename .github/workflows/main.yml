@@ -1,0 +1,225 @@
+name: Build, test and coverage
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-build:
+    name: Build backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore AsistymBackend/AsistymBackend.csproj
+      - run: dotnet build AsistymBackend/AsistymBackend.csproj --configuration Release --no-restore
+
+  backend-test:
+    name: Test backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore AsistymBackend.Tests/AsistymBackend.Tests.csproj
+      - run: dotnet test AsistymBackend.Tests/AsistymBackend.Tests.csproj --configuration Release --no-restore
+
+  frontend-build:
+    name: Build frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: asistymfrontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: asistymfrontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  frontend-test:
+    name: Frontend unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: asistymfrontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: asistymfrontend/package-lock.json
+      - run: npm ci
+      - run: npm run test:unit -- --watchAll=false --runInBand
+        env:
+          CI: true
+
+  application-integration:
+    name: Application integration tests
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    needs: [backend-build, frontend-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: asistymfrontend/package-lock.json
+      - name: Restore backend dependencies
+        run: dotnet restore AsistymBackend/AsistymBackend.csproj
+      - name: Install Entity Framework CLI
+        run: |
+          dotnet tool install --global dotnet-ef --version 10.0.15
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+      - name: Write Neon integration environment
+        env:
+          NEON_TEST_PGHOST: ${{ secrets.NEON_TEST_PGHOST }}
+          NEON_TEST_PGDATABASE: ${{ secrets.NEON_TEST_PGDATABASE }}
+          NEON_TEST_PGUSER: ${{ secrets.NEON_TEST_PGUSER }}
+          NEON_TEST_PGPASSWORD: ${{ secrets.NEON_TEST_PGPASSWORD }}
+          NEON_TEST_PGSSLMODE: ${{ secrets.NEON_TEST_PGSSLMODE }}
+          NEON_TEST_PGCHANNELBINDING: ${{ secrets.NEON_TEST_PGCHANNELBINDING }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          names = {
+              "PGHOST": "NEON_TEST_PGHOST",
+              "PGDATABASE": "NEON_TEST_PGDATABASE",
+              "PGUSER": "NEON_TEST_PGUSER",
+              "PGPASSWORD": "NEON_TEST_PGPASSWORD",
+              "PGSSLMODE": "NEON_TEST_PGSSLMODE",
+              "PGCHANNELBINDING": "NEON_TEST_PGCHANNELBINDING",
+          }
+          missing = [source for source in names.values() if not os.environ.get(source)]
+          if missing:
+              raise SystemExit("Missing GitHub secrets: " + ", ".join(missing))
+          test_env = "".join(f"{target}={os.environ[source]}\n" for target, source in names.items())
+          Path("AsistymBackend/.env.neon-test").write_text(test_env, encoding="utf-8")
+          # start-test-backend.js requires a production host to be present, but
+          # all database credentials supplied to the running process are test values.
+          Path("AsistymBackend/.env").write_text("PGHOST=production-not-used.invalid\n", encoding="utf-8")
+          PY
+      - name: Apply test database migrations
+        env:
+          PGHOST: ${{ secrets.NEON_TEST_PGHOST }}
+          PGDATABASE: ${{ secrets.NEON_TEST_PGDATABASE }}
+          PGUSER: ${{ secrets.NEON_TEST_PGUSER }}
+          PGPASSWORD: ${{ secrets.NEON_TEST_PGPASSWORD }}
+          PGSSLMODE: ${{ secrets.NEON_TEST_PGSSLMODE }}
+          PGCHANNELBINDING: ${{ secrets.NEON_TEST_PGCHANNELBINDING }}
+        run: dotnet ef database update --project AsistymBackend/AsistymBackend.csproj --startup-project AsistymBackend/AsistymBackend.csproj --configuration Release
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y postgresql-client
+      - run: npm ci
+        working-directory: asistymfrontend
+      - run: npm run test:integration
+        working-directory: asistymfrontend
+        env:
+          CI: true
+
+  backend-image:
+    name: Publish backend PR image
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'master' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    needs: [backend-build, backend-test, frontend-build, frontend-test, application-integration]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set image tag
+        id: image
+        shell: bash
+        run: echo "tag=ghcr.io/${GITHUB_REPOSITORY,,}/asistym:pr-${{ github.event.pull_request.number }}-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - name: Sign in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./AsistymBackend
+          push: true
+          tags: ${{ steps.image.outputs.tag }}
+
+  backend-coverage:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test AsistymBackend.Tests/AsistymBackend.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --settings coverage.runsettings --logger:"junit;LogFilePath=${{ github.workspace }}/reports/backend/junit.xml" --results-directory reports/backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-reports
+          path: reports/backend/
+          if-no-files-found: error
+          retention-days: 14
+
+  coverage-sources:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/prepare-coverage-sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-sources
+          path: reports/source-files/
+          if-no-files-found: error
+          retention-days: 14
+
+  frontend-coverage:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: asistymfrontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: asistymfrontend/package-lock.json
+      - run: npm ci
+      - run: npm run test:unit -- --watchAll=false --runInBand --coverage --coveragePathIgnorePatterns=/src/tests/ --coverageReporters=cobertura --coverageReporters=text --reporters=default --reporters=jest-junit
+        env:
+          JEST_JUNIT_OUTPUT_DIR: coverage
+          JEST_JUNIT_OUTPUT_NAME: junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-reports
+          path: asistymfrontend/coverage/
+          if-no-files-found: error
+          retention-days: 14

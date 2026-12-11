@@ -2,7 +2,7 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AsistymBackend", "AsistymBackend.csproj", "{832B7ADD-3778-4C18-94C8-BB979CD6848B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AsistymBackend.Tests", "..\AsistymBackend.Tests\AsistymBackend.Tests.csproj", "{11E8A786-27E1-44E3-8EFD-4C8A216FC5C7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AsistymBackend.Tests", "..\AsistymBackend.Tests\AsistymBackend.Tests.csproj", "{AE2F0F71-0DB5-469B-9A38-F00D98ECADF0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -14,9 +14,9 @@ Global
 		{832B7ADD-3778-4C18-94C8-BB979CD6848B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{832B7ADD-3778-4C18-94C8-BB979CD6848B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{832B7ADD-3778-4C18-94C8-BB979CD6848B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{11E8A786-27E1-44E3-8EFD-4C8A216FC5C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{11E8A786-27E1-44E3-8EFD-4C8A216FC5C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{11E8A786-27E1-44E3-8EFD-4C8A216FC5C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{11E8A786-27E1-44E3-8EFD-4C8A216FC5C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AE2F0F71-0DB5-469B-9A38-F00D98ECADF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AE2F0F71-0DB5-469B-9A38-F00D98ECADF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AE2F0F71-0DB5-469B-9A38-F00D98ECADF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AE2F0F71-0DB5-469B-9A38-F00D98ECADF0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
