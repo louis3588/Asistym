@@ -15,13 +15,18 @@ public static partial class AccountEndpoints
     public static void MapAccountEndpoints(this WebApplication app)
     {
         var group = app.MapGroup("/api/auth");
+        group.MapGet("/session", (HttpContext context) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            return Results.Ok(new { authenticated = context.User.Identity?.IsAuthenticated == true });
+        }).AllowAnonymous();
         group.MapGet("/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         {
             context.Response.Headers.CacheControl = "no-store";
             return Results.Ok(new { token = antiforgery.GetAndStoreTokens(context).RequestToken });
         }).AllowAnonymous();
 
-        group.MapPost("/login", async (Credentials request, HttpContext context, IAntiforgery csrf,
+        group.MapPost("/login", async (Requests.AccountEndpoints.AccountEndpoints.Credentials request, HttpContext context, IAntiforgery csrf,
             AsistymDbContext db, IPasswordHasher<User> hasher) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
@@ -42,7 +47,7 @@ public static partial class AccountEndpoints
             return Results.Ok(new { passwordChangeRequired = false });
         }).AllowAnonymous().RequireRateLimiting("authentication");
 
-        group.MapPost("/bootstrap-password", async (BootstrapChange request, HttpContext context, IAntiforgery csrf,
+        group.MapPost("/bootstrap-password", async (Requests.AccountEndpoints.AccountEndpoints.BootstrapChange request, HttpContext context, IAntiforgery csrf,
             AsistymDbContext db, IPasswordHasher<User> hasher) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
@@ -63,7 +68,7 @@ public static partial class AccountEndpoints
             return changed == 1 ? Results.NoContent() : Results.Unauthorized();
         }).AllowAnonymous().RequireRateLimiting("authentication");
 
-        group.MapPost("/password", async (PasswordChange request, HttpContext context, IAntiforgery csrf,
+        group.MapPost("/password", async (Requests.AccountEndpoints.AccountEndpoints.PasswordChange request, HttpContext context, IAntiforgery csrf,
             AsistymDbContext db, IPasswordHasher<User> hasher) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();

@@ -9,8 +9,10 @@ using AsistymBackend.Data;
 using AsistymBackend.Models;
 using AsistymBackend.Security;
 using AsistymBackend.Service;
+using AsistymBackend.Service.Interface;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -254,6 +256,7 @@ public class FileFlowTests
             var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Testing" });
             builder.Configuration["R2:RecoveryScheduled"] = "true";
             builder.WebHost.UseTestServer();
+            builder.Logging.ClearProviders().AddConsole();
             var databaseName = Guid.NewGuid().ToString();
             builder.Services.AddDbContext<AsistymDbContext>(options => options.UseInMemoryDatabase(databaseName));
             var store = new MemoryStore();
@@ -267,6 +270,7 @@ public class FileFlowTests
             builder.Services.AddScoped<FileAccessService>();
             builder.Services.AddScoped<FileRecoveryService>();
             builder.Services.AddScoped<FileReconciliationService>();
+            builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
             builder.Services.AddAntiforgery(options => options.HeaderName = "X-CSRF-TOKEN");
             builder.Services.AddAuthentication("test").AddScheme<AuthenticationSchemeOptions, TestAuthentication>("test", _ => { });
             builder.Services.AddAuthorization(options =>

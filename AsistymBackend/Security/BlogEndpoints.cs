@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
 using System.Text.RegularExpressions;
+using AsistymBackend.Service.DTOs;
 
 namespace AsistymBackend.Security;
 
@@ -32,7 +33,7 @@ public static partial class BlogEndpoints
             context.Response.Headers.CacheControl = "no-store";
             return Results.Ok(await db.BlogLabels.AsNoTracking().OrderBy(label => label.Name).Select(label => new LabelResponse(label.Id, label.Name, label.Colour)).ToListAsync(token));
         });
-        admin.MapPost("/labels", async (LabelInput input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, CancellationToken token) =>
+        admin.MapPost("/labels", async (Requests.BlogEndpoints.BlogEndpoints.LabelInput input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, CancellationToken token) =>
         {
             if (!await ValidCsrf(context, csrf) || !ValidLabel(input)) return Results.BadRequest();
             var label = new BlogLabel { Name = input.Name!.Trim(), Colour = input.Colour!.ToUpperInvariant() };
@@ -40,7 +41,7 @@ public static partial class BlogEndpoints
             await db.SaveChangesAsync(token);
             return Results.Ok(new LabelResponse(label.Id, label.Name, label.Colour));
         });
-        admin.MapPut("/labels/{id:int}", async (int id, LabelInput input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, CancellationToken token) =>
+        admin.MapPut("/labels/{id:int}", async (int id, Requests.BlogEndpoints.BlogEndpoints.LabelInput input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, CancellationToken token) =>
         {
             if (!await ValidCsrf(context, csrf) || !ValidLabel(input)) return Results.BadRequest();
             var label = await db.BlogLabels.FindAsync([id], token);
@@ -80,8 +81,8 @@ public static partial class BlogEndpoints
         });
     }
 
-    private static bool ValidLabel(LabelInput input) => input.Name?.Trim().Length is >= 1 and <= 64 &&
-        input.Colour is not null && Regex.IsMatch(input.Colour, "^#[0-9a-fA-F]{6}$", RegexOptions.CultureInvariant);
+    private static bool ValidLabel(Requests.BlogEndpoints.BlogEndpoints.LabelInput input) => input.Name?.Trim().Length is >= 1 and <= 64 &&
+                                                                      input.Colour is not null && Regex.IsMatch(input.Colour, "^#[0-9a-fA-F]{6}$", RegexOptions.CultureInvariant);
 
     private static async Task<bool> ValidCsrf(HttpContext context, IAntiforgery csrf)
     {

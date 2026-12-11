@@ -2,6 +2,7 @@ using Amazon.S3.Model;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
 using AsistymBackend.Service;
+using AsistymBackend.Service.Interface;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Xunit;

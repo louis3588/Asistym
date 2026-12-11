@@ -14,7 +14,7 @@ public static partial class EnquiryEndpoints
 
     public static void MapEnquiryEndpoints(this WebApplication app)
     {
-        app.MapPost("/api/enquiries", async (SubmitRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        app.MapPost("/api/enquiries", async (Requests.EnquiryEndpoints.EnquiryEndpoints.SubmitRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
 
@@ -56,7 +56,7 @@ public static partial class EnquiryEndpoints
             return Results.Ok(items);
         });
 
-        admin.MapPatch("/{id:long}", async (long id, StatusRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPatch("/{id:long}", async (long id, Requests.EnquiryEndpoints.EnquiryEndpoints.StatusRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             if (request.Status == null || !Statuses.Contains(request.Status)) return Results.BadRequest();

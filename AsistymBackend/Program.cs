@@ -17,6 +17,7 @@ using System.Net;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Security.Cryptography.X509Certificates;
+using AsistymBackend.Service.Interface;
 
 DotNetEnv.Env.NoClobber().Load();
 var builder = WebApplication.CreateBuilder(args);
@@ -84,6 +85,7 @@ builder.Services.AddScoped<SessionValidation>();
 builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<AssessmentService>();
 builder.Services.AddScoped<CalendarService>();
+builder.Services.AddScoped<AboutMeService>();
 builder.Services.AddScoped<FileAccessService>();
 builder.Services.AddScoped<FileQuotaService>();
 builder.Services.AddScoped<IFileQuotaService>(services => services.GetRequiredService<FileQuotaService>());
@@ -196,6 +198,7 @@ app.MapBlogEndpoints();
 app.MapAssessmentEndpoints();
 app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
+app.MapAboutMeEndpoints();
 if (builder.Configuration.GetValue<bool>("R2:Enabled"))
 {
     app.MapFileEndpoints();

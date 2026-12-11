@@ -1,4 +1,4 @@
-namespace AsistymBackend.Security;
+namespace AsistymBackend.Security.Requests.BlogEndpoints;
 
 public static partial class BlogEndpoints
 {

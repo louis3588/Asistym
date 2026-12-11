@@ -1,4 +1,4 @@
-namespace AsistymBackend.Service;
+namespace AsistymBackend.Service.Interface;
 
 public interface ILegacyWordPreview
 {

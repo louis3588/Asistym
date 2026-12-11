@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import {
   BicepsFlexed,
   Brain,
@@ -9,6 +10,7 @@ import {
   Utensils,
 } from "lucide-react";
 import SectionHeading from "../../components/SectionHeading";
+import "../../styles/home.css";
 
 const pillars = [
   {
@@ -53,9 +55,26 @@ const pillars = [
 ];
 
 function Home() {
+  const page = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!page.current || !("IntersectionObserver" in window) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const items = page.current.querySelectorAll<HTMLElement>(".pillar-card, .discover-card, .journey-steps article, .book-copy, .book-art");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(item => { item.classList.add("scroll-reveal"); observer.observe(item); });
+    return () => { observer.disconnect(); items.forEach(item => item.classList.remove("scroll-reveal", "is-visible")); };
+  }, []);
+
   return (
-    <>
-      <section className="hero">
+    <div ref={page} className="home-page">
+      <section className="hero home-hero">
         <div className="hero-glow" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -81,34 +100,6 @@ function Home() {
             <div className="hero-caption">
               <span className="caption-line" /> For men ready to make meaningful
               change.
-            </div>
-          </div>
-          <div
-            className="hero-visual"
-            aria-label="The seven pillars of wellbeing"
-          >
-            <div className="visual-top">
-              <span>THE ASISTYM APPROACH</span>
-              <span>01 — 07</span>
-            </div>
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="visual-core">
-              <span>YOUR</span>
-              <strong>
-                whole
-                <br />
-                wellbeing<span>.</span>
-              </strong>
-              <small>ONE STEP AT A TIME</small>
-            </div>
-            <div className="visual-tag tag-one">01 / PHYSICAL</div>
-            <div className="visual-tag tag-two">04 / EMOTIONAL</div>
-            <div className="visual-tag tag-three">07 / FINANCIAL</div>
-            <div className="visual-bottom">
-              <span>GROW WITH INTENTION</span>
-              <span>●</span>
             </div>
           </div>
         </div>
@@ -183,7 +174,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="pillars-section section" id="pillars">
+      <section className="pillars-section section home-pillars" id="pillars">
         <div className="container">
           <div className="section-heading-row">
             <SectionHeading
@@ -289,7 +280,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="discover-section section">
+      <section className="discover-section section home-discover">
         <div className="container">
           <div className="section-heading-row">
             <SectionHeading
@@ -328,7 +319,7 @@ function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

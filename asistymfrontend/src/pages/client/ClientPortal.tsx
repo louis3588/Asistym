@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { sendRequest } from "../../api";
+import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
 import ClientFiles from "../../components/ClientFiles";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -112,6 +112,7 @@ export default function ClientPortal() {
         setFeedback("This account needs its initial password changed. Please use the administrator sign-in.");
         return;
       }
+      notifySessionChanged();
       await loadWork();
     } catch {
       setFeedback("Unable to sign in. Please check your connection and try again.");

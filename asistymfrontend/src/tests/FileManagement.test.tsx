@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import FilePreview from "../components/FilePreview";
 import AdminFiles from "../components/AdminFiles";
+import DashboardStorage from "../components/DashboardStorage";
 import StorageOverview from "../components/StorageOverview";
 import TransferProgressBar from "../components/TransferProgressBar";
 import { nextFileRecovery } from "../storageSchedule";
@@ -17,6 +18,26 @@ describe("File preview", () => {
 });
 
 describe("Storage overview", () => {
+  test("dashboard metrics show the actual storage usage when files are enabled", async () => {
+    const previous = process.env.REACT_APP_FILES_ENABLED;
+    process.env.REACT_APP_FILES_ENABLED = "true";
+    jest.spyOn(global, "fetch").mockImplementation(async input => ({
+      ok: true,
+      json: async () => String(input).endsWith("/recovery-schedule")
+        ? { enabled: true }
+        : [{ id: 1, displayName: "Guide", sizeBytes: 2_000_000, status: 1 }],
+    } as Response));
+    try {
+      render(<DashboardStorage />);
+      expect(screen.getByText("App metrics")).toBeInTheDocument();
+      expect(await screen.findByText("2.0 MB of 9.5 GB used")).toBeInTheDocument();
+      fireEvent.click(screen.getByText("File storage", { selector: "summary strong" }));
+      expect(screen.getByText("Guide")).toBeInTheDocument();
+    } finally {
+      process.env.REACT_APP_FILES_ENABLED = previous;
+    }
+  });
+
   test("shows the deletion schedule only when the backend reports it is configured", async () => {
     jest.spyOn(global, "fetch").mockImplementation(async input => ({
       ok: true,

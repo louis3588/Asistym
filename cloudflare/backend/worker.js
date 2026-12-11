@@ -1,4 +1,5 @@
 import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
+import { handleJenkinsWebhook } from "./jenkins-webhook.js";
 import { runScheduledRecovery } from "./recovery.js";
 import { prepareConverterRequest, routeDocumentConversion } from "./document-conversion.js";
 
@@ -95,8 +96,69 @@ export class DocumentConverter extends DurableObject {
   }
 }
 
+const deliveryLeaseMs = 5 * 60 * 1000;
+const deliveryRetentionMs = 7 * 24 * 60 * 60 * 1000;
+
+export class JenkinsDeliveryGuard extends DurableObject {
+  async fetch(request) {
+    if (request.method !== "POST") return new Response(null, { status: 405 });
+    let message;
+    try {
+      message = await request.json();
+    } catch {
+      return new Response(null, { status: 400 });
+    }
+    if (!message || typeof message.deliveryId !== "string" || !/^[\w.-]{1,200}$/.test(message.deliveryId)) {
+      return new Response(null, { status: 400 });
+    }
+
+    const key = `delivery:${message.deliveryId}`;
+    const existing = await this.ctx.storage.get(key);
+    if (message.operation === "claim") {
+      const now = Date.now();
+      if ((existing?.state === "complete" && now - existing.updatedAt < deliveryRetentionMs)
+        || (existing?.state === "pending" && now - existing.updatedAt < deliveryLeaseMs)) {
+        return Response.json({ claimed: false });
+      }
+      await this.ctx.storage.put(key, { state: "pending", updatedAt: now });
+      return Response.json({ claimed: true });
+    }
+    if (message.operation === "complete") {
+      await this.ctx.storage.put(key, { state: "complete", updatedAt: Date.now() });
+      return Response.json({ ok: true });
+    }
+    if (message.operation === "release") {
+      await this.ctx.storage.delete(key);
+      return Response.json({ ok: true });
+    }
+    return new Response(null, { status: 400 });
+  }
+}
+
+function deliveryGuard(ctx) {
+  const namespace = ctx.exports?.JenkinsDeliveryGuard;
+  if (!namespace) return undefined;
+  const stub = namespace.getByName("github-workflow");
+  const call = async (operation, deliveryId) => {
+    const response = await stub.fetch(new Request("https://delivery-guard.invalid", {
+      method: "POST",
+      body: JSON.stringify({ operation, deliveryId }),
+    }));
+    if (!response.ok) throw new Error("Delivery guard unavailable");
+    return response.json();
+  };
+  return {
+    claim: async deliveryId => (await call("claim", deliveryId)).claimed === true,
+    complete: deliveryId => call("complete", deliveryId),
+    release: deliveryId => call("release", deliveryId),
+  };
+}
+
 export default {
   fetch(request, env, ctx) {
+    if (new URL(request.url).pathname === "/internal/github-jenkins") {
+      return handleJenkinsWebhook(request, env, { deliveryGuard: deliveryGuard(ctx) });
+    }
     return ctx.exports.BackendContainer.getByName("backend").fetch(request);
   },
   async scheduled(controller, env, ctx) {
