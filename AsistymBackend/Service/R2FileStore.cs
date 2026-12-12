@@ -43,7 +43,14 @@ public sealed class R2FileStore : IFileStore, IFileReader, IDisposable
             InputStream = contents,
             ContentType = contentType,
             AutoCloseStream = false,
-            AutoResetStreamPosition = false
+            AutoResetStreamPosition = false,
+
+            // Cloudflare R2 does not implement the streaming SigV4 payload
+            // and trailing-checksum formats emitted by the AWS SDK defaults.
+            // The upload is still verified by FileTransferService using the
+            // persisted SHA-256 checksum and recovery reconciliation.
+            DisablePayloadSigning = true,
+            DisableDefaultChecksumValidation = true
         };
 
         await client.PutObjectAsync(request, cancellationToken);

@@ -21,16 +21,30 @@ public static partial class ClientWorkEndpoints
             context.Response.Headers.CacheControl = "no-store";
             var clients = await db.Users.AsNoTracking().Where(user => user.Role == "Client")
                 .OrderBy(user => user.FirstName).ThenBy(user => user.Id).Take(100)
-                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, IsActive = user.AccountState == AccountState.Activated, user.AccountState, PendingReviews = db.WeeklyReviews.Count(review => review.ClientData.UserId == user.Id && review.Status != "Completed"), PendingCalls = db.CallRequests.Count(request => request.ClientId == user.Id && request.Status == "Pending") })
+                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, user.PhoneNumber, user.City, user.DateOfBirth, IsActive = user.AccountState == AccountState.Activated, user.AccountState, PendingReviews = db.WeeklyReviews.Count(review => review.ClientData.UserId == user.Id && review.Status != "Completed"), PendingCalls = db.CallRequests.Count(request => request.ClientId == user.Id && request.Status == "Pending") })
                 .ToListAsync(context.RequestAborted);
-            return Results.Ok(clients);
+            return Results.Ok(clients.Select(client => new
+            {
+                client.Id,
+                client.FirstName,
+                client.LastName,
+                client.Email,
+                client.PhoneNumber,
+                client.City,
+                client.IsActive,
+                client.AccountState,
+                client.PendingReviews,
+                client.PendingCalls,
+                NotificationCount = client.PendingReviews + client.PendingCalls,
+                Age = CalculateAge(client.DateOfBirth, DateTime.UtcNow)
+            }));
         });
 
         admin.MapGet("/{id:int}", async (int id, AsistymDbContext db, HttpContext context) =>
         {
             context.Response.Headers.CacheControl = "no-store";
             var client = await db.Users.AsNoTracking().Where(user => user.Id == id && user.Role == "Client")
-                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, IsActive = user.AccountState == AccountState.Activated, user.AccountState })
+                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, user.PhoneNumber, user.City, user.DateOfBirth, IsActive = user.AccountState == AccountState.Activated, user.AccountState })
                 .SingleOrDefaultAsync(context.RequestAborted);
             if (client is null) return Results.NotFound();
 
@@ -45,7 +59,39 @@ public static partial class ClientWorkEndpoints
                 .Select(task => new { task.Id, task.Title, task.Description, task.Pillar, task.DueAt, task.CompletedAt, task.CreatedAt,
                     HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready) })
                 .ToListAsync(context.RequestAborted);
-            return Results.Ok(new { client, privateNotes, sharedNotes, tasks });
+            var latestReview = await db.WeeklyReviews.AsNoTracking().Where(review => review.ClientData.UserId == id)
+                .OrderByDescending(review => review.SubmittedAt).Select(review => new { review.ReviewDate, review.Status }).FirstOrDefaultAsync(context.RequestAborted);
+            var latestAssessment = await db.WellnessAssessments.AsNoTracking().Where(assessment => assessment.ClientData.UserId == id)
+                .OrderByDescending(assessment => assessment.AssessmentDate).Select(assessment => new { assessment.AssessmentDate, assessment.PREOS }).FirstOrDefaultAsync(context.RequestAborted);
+            var latestFile = await db.StoredFiles.AsNoTracking().Where(file => file.Status == StoredFileStatus.Ready && file.Access.Any(access => access.ClientId == id))
+                .OrderByDescending(file => file.CreatedAt).Select(file => new { file.DisplayName, file.CreatedAt }).FirstOrDefaultAsync(context.RequestAborted);
+            var latestCallRequest = await db.CallRequests.AsNoTracking().Where(request => request.ClientId == id)
+                .OrderByDescending(request => request.CreatedAt).Select(request => new { request.Message, request.Status, request.CreatedAt }).FirstOrDefaultAsync(context.RequestAborted);
+            var latestAppointment = await db.Set<TimedEvent>().AsNoTracking().Where(item => item.ClientId == id)
+                .OrderByDescending(item => item.StartsAt).Select(item => new { item.Title, item.StartsAt }).FirstOrDefaultAsync(context.RequestAborted);
+            return Results.Ok(new
+            {
+                client = new
+                {
+                    client.Id,
+                    client.FirstName,
+                    client.LastName,
+                    client.Email,
+                    client.PhoneNumber,
+                    client.City,
+                    client.IsActive,
+                    client.AccountState,
+                    Age = CalculateAge(client.DateOfBirth, DateTime.UtcNow)
+                },
+                privateNotes,
+                sharedNotes,
+                tasks,
+                latestReview,
+                latestAssessment,
+                latestFile,
+                latestCallRequest,
+                latestAppointment
+            });
         });
 
         admin.MapPatch("/{id:int}/access", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.AccessRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
@@ -147,6 +193,15 @@ public static partial class ClientWorkEndpoints
 
     private static Task<bool> IsClient(AsistymDbContext db, int id, CancellationToken cancellationToken) =>
         db.Users.AnyAsync(user => user.Id == id && user.Role == "Client", cancellationToken);
+
+    private static int? CalculateAge(DateTime? dateOfBirth, DateTime utcNow)
+    {
+        if (dateOfBirth is null) return null;
+        var birthDate = dateOfBirth.Value.Date;
+        var age = utcNow.Year - birthDate.Year;
+        if (birthDate > utcNow.Date.AddYears(-age)) age--;
+        return age >= 0 ? age : null;
+    }
 
     private static async Task<bool> ValidCsrf(HttpContext context, IAntiforgery csrf)
     {

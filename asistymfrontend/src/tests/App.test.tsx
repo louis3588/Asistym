@@ -153,7 +153,7 @@ test("an administrator can select a client and save a private note", async () =>
 
   renderApp();
   fireEvent.click(await screen.findByRole("button", { name: /view client/i }));
-  fireEvent.click(await screen.findByText("Private practitioner notes"));
+  fireEvent.click(await screen.findByRole("button", { name: /private notes/i }));
   fireEvent.change(await screen.findByLabelText(/^private note$/i), { target: { value: "Private observation" } });
   fireEvent.click(screen.getByRole("button", { name: /save private note/i }));
   expect(await screen.findByText(/private note saved/i)).toBeInTheDocument();

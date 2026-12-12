@@ -5,16 +5,22 @@ import ClientAssessments from "./ClientAssessments";
 import CalendarBooking from "../../components/CalendarBooking";
 import WeeklyReviews from "./WeeklyReviews";
 import AdminFiles from "../../components/AdminFiles";
+import { TransferProgress, uploadFile } from "../../fileTransfers";
+import TransferProgressBar from "../../components/TransferProgressBar";
 
 type Client = {
   id: number;
   firstName: string;
   lastName: string | null;
   email: string;
+  phoneNumber?: string;
+  city?: string;
+  age?: number | null;
   isActive: boolean;
   accountState: number;
   pendingReviews?: number;
   pendingCalls?: number;
+  notificationCount?: number;
 };
 type Note = {
   id: number;
@@ -37,7 +43,24 @@ type Detail = {
   privateNotes: Note[];
   sharedNotes: Note[];
   tasks: Task[];
+  latestReview?: { reviewDate: string; status: string } | null;
+  latestAssessment?: { assessmentDate: string; preos: number } | null;
+  latestFile?: { displayName: string; createdAt: string } | null;
+  latestCallRequest?: { message: string; status: string; createdAt: string } | null;
+  latestAppointment?: { title: string; startsAt: string } | null;
 };
+
+type OverviewTile = "reviews" | "assessments" | "files" | "calendar" | "private-notes" | "shared-notes" | "tasks";
+
+const overviewTiles: { key: OverviewTile; label: string; description: string; className?: string }[] = [
+  { key: "reviews", label: "Weekly reviews", description: "Latest check-in and follow-up status." },
+  { key: "assessments", label: "Wellness assessments", description: "Client progress across seven pillars." },
+  { key: "files", label: "Files", description: "Shared documents and access settings." },
+  { key: "calendar", label: "Client calendar", description: "Appointments and call requests." },
+  { key: "private-notes", label: "Private notes", description: "Practitioner-only notes." },
+  { key: "shared-notes", label: "Shared notes", description: "Notes visible to the client." },
+  { key: "tasks", label: "Tasks and homework", description: "Assign work and attach a file in one place.", className: "client-overview-tile-large" },
+];
 
 const pillars = [
   "Physical",
@@ -55,6 +78,23 @@ function accountStateLabel(client: Client): string {
   return client.isActive ? "Active" : "Inactive";
 }
 
+function NoteEditor({ notes, description, kind, busy, onSubmit }: {
+  notes: Note[];
+  description: string;
+  kind: "private-notes" | "shared-notes";
+  busy: boolean;
+  onSubmit: (event: FormEvent<HTMLFormElement>, kind: "private-notes" | "shared-notes" | "tasks") => void;
+}) {
+  return <div className="client-note-editor">
+    <p>{description}</p>
+    <div className="client-note-list">{notes.length === 0 ? <p>No notes yet.</p> : notes.map(note => <article className="client-note-card" key={note.id}><p>{note.content}</p><time>{new Date(note.createdAt || note.sharedAt || "").toLocaleDateString("en-GB", { timeZone: "Europe/London" })}</time></article>)}</div>
+    <form className="enquiry-form" onSubmit={event => onSubmit(event, kind)}>
+      <label>{kind === "private-notes" ? "Private note" : "Note to share"}<textarea name="content" rows={3} maxLength={4000} required /></label>
+      <button className="button book-button" disabled={busy}>{kind === "private-notes" ? "Save private note" : "Share note"}</button>
+    </form>
+  </div>;
+}
+
 export default function AdminClients() {
   const [clients, setClients] = useState<Client[]>([]);
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -66,11 +106,10 @@ export default function AdminClients() {
   const [invitationLink, setInvitationLink] = useState("");
   const deactivateDialog = useRef<HTMLDialogElement>(null);
   const [pendingDeactivation, setPendingDeactivation] = useState<Client | null>(null);
-  const [reviewsOpen, setReviewsOpen] = useState(false);
-  const [calendarOpen, setCalendarOpen] = useState(false);
-  const [filesOpen, setFilesOpen] = useState(false);
   const [assessmentVersion, setAssessmentVersion] = useState(0);
   const [availableFiles, setAvailableFiles] = useState<AvailableFile[]>([]);
+  const [activeTile, setActiveTile] = useState<OverviewTile | null>(null);
+  const [taskUploadProgress, setTaskUploadProgress] = useState<TransferProgress | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -105,7 +144,8 @@ export default function AdminClients() {
 
   const selectClient = useCallback(async (id: number) => {
     setDetail(null);
-    setFeedback("Loading client…");
+    setActiveTile(null);
+    setFeedback("Loading client...");
     try {
       const response = await fetch(`/api/admin/clients/${id}`, {
         credentials: "same-origin",
@@ -127,8 +167,19 @@ export default function AdminClients() {
     if (!detail || busy) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const body =
-      kind === "tasks"
+    setBusy(true);
+    setFeedback("");
+    try {
+      let uploadedFileId = data.get("fileId") ? Number(data.get("fileId")) : null;
+      if (kind === "tasks") {
+        const taskFile = data.get("taskFile");
+        if (taskFile instanceof File && taskFile.size > 0) {
+          setTaskUploadProgress({ loaded: 0, total: null });
+          const uploaded = await uploadFile(taskFile, String(data.get("title") || taskFile.name), setTaskUploadProgress);
+          uploadedFileId = uploaded.id;
+        }
+      }
+      const body = kind === "tasks"
         ? {
             title: data.get("title"),
             description: data.get("description"),
@@ -136,13 +187,10 @@ export default function AdminClients() {
             dueAt: data.get("dueAt")
               ? new Date(`${data.get("dueAt")}T00:00:00Z`).toISOString()
               : null,
-            fileId: data.get("fileId") ? Number(data.get("fileId")) : null,
+            fileId: uploadedFileId,
           }
         : { content: data.get("content") };
 
-    setBusy(true);
-    setFeedback("");
-    try {
       const response = await sendRequest(
         `/api/admin/clients/${detail.client.id}/${kind}`,
         "POST",
@@ -162,6 +210,7 @@ export default function AdminClients() {
       setFeedback("Unable to save. Please try again.");
     } finally {
       setBusy(false);
+      setTaskUploadProgress(null);
     }
   }
 
@@ -243,14 +292,25 @@ export default function AdminClients() {
     }
   }
 
+  function tileSummary(tile: OverviewTile): string {
+    if (!detail) return "";
+    if (tile === "reviews") return detail.latestReview ? `${detail.latestReview.status} - ${new Date(detail.latestReview.reviewDate).toLocaleDateString("en-GB", { timeZone: "UTC" })}` : "No reviews submitted yet.";
+    if (tile === "assessments") return detail.latestAssessment ? `Latest PREOS ${detail.latestAssessment.preos}/10 - ${new Date(detail.latestAssessment.assessmentDate).toLocaleDateString("en-GB", { timeZone: "UTC" })}` : "No assessment recorded yet.";
+    if (tile === "files") return detail.latestFile ? `Latest shared file: ${detail.latestFile.displayName}` : "No shared files yet.";
+    if (tile === "calendar") return detail.latestCallRequest ? `${detail.latestCallRequest.status} call request - ${new Date(detail.latestCallRequest.createdAt).toLocaleDateString("en-GB", { timeZone: "Europe/London" })}` : detail.latestAppointment ? `Next appointment: ${detail.latestAppointment.title}` : "No calendar activity yet.";
+    if (tile === "private-notes") return detail.privateNotes[0]?.content || "No private notes yet.";
+    if (tile === "shared-notes") return detail.sharedNotes[0]?.content || "No shared notes yet.";
+    return detail.tasks[0] ? `${detail.tasks.filter(task => !task.completedAt).length} active - Latest: ${detail.tasks[0].title}` : "No tasks assigned yet.";
+  }
+
   return (
     <section className="section admin-area">
       <div className="container">
         <Link className="text-link" to="/admin">
-          Back to enquiries
+          <span aria-hidden="true">&lt;- </span>Back to enquiries
         </Link>
-        <h1>Clients</h1>
-        {state === "loading" && <p>Loading clients…</p>}
+        <h1>Your Clients</h1>
+        {state === "loading" && <p>Loading clients...</p>}
         {state === "login" && (
           <p>
             Please <Link to="/admin">sign in as an administrator</Link> to view
@@ -327,14 +387,14 @@ export default function AdminClients() {
             {clients.length === 0 ? (
               <p>No client accounts yet.</p>
             ) : (
-              <div className="client-table-scroll"><table className="client-directory"><caption>Client directory</caption><thead><tr><th scope="col">Client</th><th scope="col">Account</th><th scope="col">Actions</th></tr></thead><tbody>
+              <div className="client-table-scroll"><table className="client-directory"><caption>Your Clients</caption><thead><tr><th scope="col">Client</th><th scope="col">Account</th><th scope="col">Actions</th></tr></thead><tbody>
                 {clients.map((client) => (
-                  <tr key={client.id}><td><strong>{client.firstName} {client.lastName}</strong><br /><a href={`mailto:${encodeURIComponent(client.email)}`}>{client.email}</a>{!!client.pendingReviews && <p>Review needs attention</p>}{!!client.pendingCalls && <p>{client.pendingCalls} call request(s) need attention</p>}</td><td>{accountStateLabel(client)}</td><td className="client-actions">
+                  <tr key={client.id}><td><strong>{client.firstName} {client.lastName}</strong>{!!client.notificationCount && <span className="client-notification-dot" title={`${client.notificationCount} updates need attention`}><span aria-hidden="true">*</span><span>{client.notificationCount}</span><span className="sr-only">{client.notificationCount} updates need attention</span></span>}<br /><a href={`mailto:${encodeURIComponent(client.email)}`}>{client.email}</a>{!!client.pendingReviews && <p>Review needs attention</p>}{!!client.pendingCalls && <p>{client.pendingCalls} call request(s) need attention</p>}</td><td>{accountStateLabel(client)}</td><td className="client-actions">
                     <button
                       type="button"
                       onClick={() => void selectClient(client.id)}
                     >
-                      View client
+                      View client{client.notificationCount ? ` (${client.notificationCount} new)` : ""}
                     </button>
                     <a href={`mailto:${encodeURIComponent(client.email)}`}>Email</a>
                     <button type="button" className={client.isActive ? "client-danger-button" : "client-access-button"} disabled={busy} onClick={() => { if (client.isActive) { setPendingDeactivation(client); deactivateDialog.current?.showModal(); } else { void changeAccess(client); } }}>{client.isActive ? "Deactivate access" : "Activate access"}</button></td></tr>
@@ -349,129 +409,66 @@ export default function AdminClients() {
               <div className="client-actions"><button type="button" onClick={() => deactivateDialog.current?.close()}>Cancel</button><button type="button" className="client-danger-button" onClick={() => { deactivateDialog.current?.close(); if (pendingDeactivation) void changeAccess(pendingDeactivation); }}>Deactivate access</button></div>
             </dialog>
             {detail && (
-              <div className="client-detail">
-                <h2 className="client-detail-heading">
-                  {detail.client.firstName} {detail.client.lastName}
-                </h2>
-                <p>{detail.client.email}</p>
-                <p>
-                  Account access:{" "}
-                  {accountStateLabel(detail.client)}
-                </p>
-                <details className="client-detail-panel" onToggle={event => setReviewsOpen(event.currentTarget.open)}><summary>Weekly reviews</summary>{reviewsOpen && <WeeklyReviews key={detail.client.id} clientId={detail.client.id} onCompleted={() => { setAssessmentVersion(value => value + 1); setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingReviews: 0 } : client)); }} />}</details>
-                <details className="client-detail-panel"><summary>Wellness assessments</summary><ClientAssessments key={`${detail.client.id}-${assessmentVersion}`} clientId={detail.client.id} /></details>
-                {process.env.REACT_APP_FILES_ENABLED === "true" && <details className="client-detail-panel" onToggle={event => setFilesOpen(event.currentTarget.open)}><summary>Files</summary>{filesOpen && <AdminFiles key={detail.client.id} clientId={detail.client.id} />}</details>}
-                <details className="client-detail-panel" onToggle={event => setCalendarOpen(event.currentTarget.open)}><summary>Client calendar and call requests</summary>{calendarOpen && <CalendarBooking key={detail.client.id} clientId={detail.client.id} tasks={detail.tasks} onPendingCallsChange={count => setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingCalls: count } : client))} />}</details>
-                <details className="enquiry-item client-detail-panel">
-                  <summary>Private practitioner notes</summary>
-                  <p>Only administrators can see these notes.</p>
-                  {detail.privateNotes.map((note) => (
-                    <p className="enquiry-message" key={note.id}>
-                      {note.content}
-                    </p>
-                  ))}
-                  <form
-                    className="enquiry-form"
-                    onSubmit={(event) => void submit(event, "private-notes")}
-                  >
-                    <label>
-                      Private note{" "}
-                      <textarea
-                        name="content"
-                        rows={3}
-                        maxLength={4000}
-                        required
-                      />
-                    </label>
-                    <button className="button book-button" disabled={busy}>
-                      Save private note
-                    </button>
-                  </form>
-                </details>
-                <details className="enquiry-item client-detail-panel">
-                  <summary>Shared notes</summary>
-                  <p>Sharing makes the note visible to this client.</p>
-                  {detail.sharedNotes.map((note) => (
-                    <p className="enquiry-message client-note-card" key={note.id}>
-                      {note.content}
-                    </p>
-                  ))}
-                  <form
-                    className="enquiry-form"
-                    onSubmit={(event) => void submit(event, "shared-notes")}
-                  >
-                    <label>
-                      Note to share{" "}
-                      <textarea
-                        name="content"
-                        rows={3}
-                        maxLength={4000}
-                        required
-                      />
-                    </label>
-                    <button className="button book-button" disabled={busy}>
-                      Share note
-                    </button>
-                  </form>
-                </details>
-                <details className="enquiry-item client-detail-panel">
-                  <summary>Tasks and homework</summary>
-                  {detail.tasks.map((task) => (
-                    <div className="client-note-card" key={task.id}>
-                      <strong>{task.title}{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"> 📎<span className="sr-only">Attached file</span></span>}</strong>
-                      <p>
-                        {task.pillar} ·{" "}
-                        {task.completedAt ? "Completed" : "Assigned"}
-                      </p>
-                      {task.dueAt && (
-                        <p>
-                          Due:{" "}
-                          {new Date(task.dueAt).toLocaleDateString("en-GB", {
-                            timeZone: "UTC",
-                          })}{" "}
-                        </p>
-                      )}
-                      <p className="enquiry-message">{task.description}</p>
+              <div className="client-overview-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) { setDetail(null); setActiveTile(null); } }}>
+                <section className="client-overview-modal" role="dialog" aria-modal="true" aria-labelledby="client-overview-heading">
+                  <header className="client-overview-header">
+                    <div>
+                      <span className="admin-eyebrow">CLIENT OVERVIEW</span>
+                      <h2 id="client-overview-heading">{detail.client.firstName} {detail.client.lastName}</h2>
                     </div>
-                  ))}
-                  <form
-                    className="enquiry-form"
-                    onSubmit={(event) => void submit(event, "tasks")}
-                  >
-                    <label>
-                      Title <input name="title" maxLength={160} required />
-                    </label>
-                    <label>
-                      Description{" "}
-                      <textarea name="description" rows={3} maxLength={4000} />
-                    </label>
-                    <label>
-                      Pillar{" "}
-                      <select name="pillar">
-                        {pillars.map((pillar) => (
-                          <option key={pillar}>{pillar}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label>
-                      Due date (optional){" "}
-                      <input name="dueAt" type="date" />
-                    </label>
-                    {process.env.REACT_APP_FILES_ENABLED === "true" && <label>
-                      Attach a shared file (optional){" "}
-                      <select name="fileId" defaultValue="">
-                        <option value="">No file attached</option>
-                        {availableFiles.filter(file => file.status === 1).map(file => <option key={file.id} value={file.id}>{file.displayName}</option>)}
-                      </select>
-                    </label>}
-                    <button className="button book-button" disabled={busy}>
-                      Assign task
-                    </button>
-                  </form>
-                </details>
+                    <button type="button" className="client-overview-close" aria-label="Close client overview" onClick={() => { setDetail(null); setActiveTile(null); }}>Close</button>
+                  </header>
+                  <div className="client-overview-banner" aria-label="Client details">
+                    <div><span>Name</span><strong>{detail.client.firstName} {detail.client.lastName || ""}</strong></div>
+                    <div><span>Age</span><strong>{detail.client.age ?? "Not provided"}</strong></div>
+                    <div><span>Location</span><strong>{detail.client.city || "Not provided"}</strong></div>
+                    <div><span>Email</span><strong>{detail.client.email}</strong></div>
+                    <div><span>Phone</span><strong>{detail.client.phoneNumber || "Not provided"}</strong></div>
+                  </div>
+                  <div className="client-overview-tiles">
+                    {overviewTiles.filter(tile => tile.key !== "files" || process.env.REACT_APP_FILES_ENABLED === "true").map(tile => (
+                      <button type="button" key={tile.key} className={`client-overview-tile ${tile.className || ""}`} onClick={() => setActiveTile(tile.key)}>
+                        <span className="client-overview-tile-icon" aria-hidden="true">{tile.key === "tasks" ? "T" : tile.key === "files" ? "+" : tile.key === "calendar" ? "@" : "*"}</span>
+                        <strong>{tile.label}</strong>
+                        <span>{tileSummary(tile.key)}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="client-overview-account">Account access: {accountStateLabel(detail.client)}</p>
+                </section>
+                {activeTile && (
+                  <section className="client-tile-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActiveTile(null); }}>
+                    <div className="client-tile-modal" role="dialog" aria-modal="true" aria-labelledby="client-tile-heading">
+                      <header className="client-tile-modal-heading"><div><span className="admin-eyebrow">CLIENT DETAILS</span><h3 id="client-tile-heading">{overviewTiles.find(tile => tile.key === activeTile)?.label}</h3></div><button type="button" className="client-overview-close" aria-label="Close tile" onClick={() => setActiveTile(null)}>Close</button></header>
+                      <div className="client-tile-modal-body">
+                        {activeTile === "reviews" && <WeeklyReviews key={detail.client.id} clientId={detail.client.id} onCompleted={() => { setAssessmentVersion(value => value + 1); setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingReviews: 0, notificationCount: Math.max(0, (client.notificationCount || 0) - 1) } : client)); }} />}
+                        {activeTile === "assessments" && <ClientAssessments key={`${detail.client.id}-${assessmentVersion}`} clientId={detail.client.id} />}
+                        {activeTile === "files" && <AdminFiles key={`files-${detail.client.id}`} clientId={detail.client.id} />}
+                        {activeTile === "calendar" && <CalendarBooking key={`calendar-${detail.client.id}`} clientId={detail.client.id} tasks={detail.tasks} onPendingCallsChange={count => setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingCalls: count } : client))} />}
+                        {activeTile === "private-notes" && <NoteEditor notes={detail.privateNotes} description="Only administrators can see these notes." kind="private-notes" busy={busy} onSubmit={submit} />}
+                        {activeTile === "shared-notes" && <NoteEditor notes={detail.sharedNotes} description="Sharing makes the note visible to this client." kind="shared-notes" busy={busy} onSubmit={submit} />}
+                        {activeTile === "tasks" && <>
+                          <div className="client-task-list">{detail.tasks.map(task => <div className="client-note-card" key={task.id}><strong>{task.title}{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"> [file]<span className="sr-only">Attached file</span></span>}</strong><p>{task.pillar} - {task.completedAt ? "Completed" : "Assigned"}{task.dueAt ? ` - Due ${new Date(task.dueAt).toLocaleDateString("en-GB", { timeZone: "UTC" })}` : ""}</p><p className="enquiry-message">{task.description}</p></div>)}</div>
+                          <form className="enquiry-form" onSubmit={event => void submit(event, "tasks")}>
+                            <h4>Assign task and attach file</h4>
+                            <label>Title <input name="title" maxLength={160} required /></label>
+                            <label>Description <textarea name="description" rows={3} maxLength={4000} /></label>
+                            <label>Pillar <select name="pillar">{pillars.map(pillar => <option key={pillar}>{pillar}</option>)}</select></label>
+                            <label>Due date (optional) <input name="dueAt" type="date" /></label>
+                            {process.env.REACT_APP_FILES_ENABLED === "true" && <>
+                              <label>Attach an existing shared file (optional) <select name="fileId" defaultValue=""><option value="">No file attached</option>{availableFiles.filter(file => file.status === 1).map(file => <option key={file.id} value={file.id}>{file.displayName}</option>)}</select></label>
+                              <label>Or upload and attach a new file <input name="taskFile" type="file" /></label>
+                              {taskUploadProgress && <TransferProgressBar label="Uploading task file" progress={taskUploadProgress} />}
+                            </>}
+                            <button className="button book-button" disabled={busy}>Assign task</button>
+                          </form>
+                        </>}
+                      </div>
+                    </div>
+                  </section>
+                )}
               </div>
-            )}
-          </>
+            )}           </>
         )}
       </div>
     </section>

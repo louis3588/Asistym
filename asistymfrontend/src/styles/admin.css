@@ -180,6 +180,47 @@
   .assessment-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.client-notification-dot { display: inline-flex; align-items: center; gap: .3rem; margin-left: .55rem; padding: .18rem .45rem; border-radius: 999px; color: #185c2c; background: #d9f0d5; font-size: .78rem; font-weight: 800; vertical-align: middle; }
+.client-notification-dot > span:first-child { color: #38a34b; font-size: .7rem; }
+.client-overview-backdrop, .client-tile-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgba(7, 29, 16, .68); backdrop-filter: blur(10px); }
+.client-overview-modal, .client-tile-modal { width: min(1100px, 100%); max-height: calc(100vh - 2rem); overflow: auto; border: 1px solid #c6ddc1; border-radius: 24px; background: #f7fbf5; color: #172519; box-shadow: 0 2rem 5rem rgba(5, 24, 12, .35); animation: client-modal-in .28s ease both; }
+.client-overview-header, .client-tile-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: clamp(1.25rem, 4vw, 2rem); border-bottom: 1px solid #d5e3d1; background: linear-gradient(135deg, #e7f3e2, #f7fbf5); }
+.client-overview-header h2, .client-tile-modal-heading h3 { margin: .35rem 0 0; letter-spacing: -.035em; }
+.client-overview-close { width: 2.5rem; height: 2.5rem; padding: 0 !important; border-radius: 50% !important; font-size: 1.55rem; line-height: 1; }
+.client-overview-banner { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; margin: 1.25rem; padding: .85rem; border: 1px solid #cfe2ca; border-radius: 15px; background: #e9f5e5; }
+.client-overview-banner div { min-width: 0; padding: .5rem .65rem; border-right: 1px solid #cfe2ca; }
+.client-overview-banner div:last-child { border-right: 0; }
+.client-overview-banner span { display: block; color: #5f7062; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.client-overview-banner strong { display: block; margin-top: .3rem; overflow: hidden; color: #173b22; font-size: .92rem; text-overflow: ellipsis; white-space: nowrap; }
+.client-overview-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; padding: 0 1.25rem 1.25rem; }
+.client-overview-tile { display: grid; align-content: start; min-height: 8rem; gap: .45rem; padding: 1rem; border: 1px solid #c7dfc2; border-radius: 17px; color: #183b23; background: #e8f4e5; text-align: left; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.client-overview-tile:hover, .client-overview-tile:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(37, 105, 57, .15); background: #dff0db; }
+.client-overview-tile:nth-child(2n) { background: #eef5df; border-color: #d5dfbb; }
+.client-overview-tile:nth-child(3n) { background: #e5f1ed; border-color: #c5ddd2; }
+.client-overview-tile strong { font-size: 1.02rem; }
+.client-overview-tile > span:last-child { color: #5b6d5f; font-size: .84rem; line-height: 1.4; }
+.client-overview-tile-icon { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; color: #fff; background: #34774b; font-weight: 800; }
+.client-overview-tile-large { grid-column: span 2; min-height: 10rem; background: linear-gradient(135deg, #cde8c7, #e7f4df) !important; }
+.client-overview-account { margin: 0; padding: 0 1.25rem 1.25rem; color: #657365; font-size: .86rem; }
+.client-tile-backdrop { z-index: 60; }
+.client-tile-modal { width: min(980px, 100%); }
+.client-tile-modal-body { display: grid; gap: 1rem; padding: clamp(1.2rem, 3vw, 2rem); }
+.client-task-list, .client-note-list { display: grid; gap: .7rem; }
+.client-note-card time { color: #69766b; font-size: .8rem; }
+.client-note-editor > p { color: #536157; }
+@keyframes client-modal-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 760px) {
+  .client-overview-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .client-overview-banner div { border-right: 0; border-bottom: 1px solid #cfe2ca; }
+  .client-overview-banner div:last-child { border-bottom: 0; }
+  .client-overview-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .client-overview-tile-large { grid-column: span 2; }
+}
+@media (max-width: 460px) {
+  .client-overview-tiles { grid-template-columns: 1fr; }
+  .client-overview-tile-large { grid-column: auto; }
+}
+
 .about-drafts-overlay {
   position: fixed;
   z-index: 30;
