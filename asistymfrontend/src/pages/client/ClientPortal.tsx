@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Paperclip } from "lucide-react";
 import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
-import ClientFiles from "../../components/ClientFiles";
+import ClientFiles, { ClientFile } from "../../components/ClientFiles";
+import TaskDetailsModal, { TaskDetails } from "../../components/TaskDetailsModal";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type SharedNote = {
@@ -50,6 +51,9 @@ export default function ClientPortal() {
   const [scoresError, setScoresError] = useState(false);
   const [taskView, setTaskView] = useState<TaskView>("active");
   const [filesOpen, setFilesOpen] = useState(false);
+  const [selectedTask, setSelectedTask] = useState<TaskDetails | null>(null);
+  const [taskFiles, setTaskFiles] = useState<ClientFile[]>([]);
+  const [taskFilesLoading, setTaskFilesLoading] = useState(false);
 
   const loadWork = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -145,6 +149,20 @@ export default function ClientPortal() {
 
   const visibleTasks = work?.tasks.filter(task => taskView === "completed" ? task.completedAt : !task.completedAt) ?? [];
 
+  async function openTask(task: ClientTask) {
+    setSelectedTask(task);
+    setTaskFilesLoading(true);
+    try {
+      const response = await fetch("/api/client/files/", { credentials: "same-origin", cache: "no-store" });
+      if (response.ok) setTaskFiles(await response.json() as ClientFile[]);
+      else setTaskFiles([]);
+    } catch {
+      setTaskFiles([]);
+    } finally {
+      setTaskFilesLoading(false);
+    }
+  }
+
   return (
     <section className="section client-portal">
       <div className="container">
@@ -200,12 +218,12 @@ export default function ClientPortal() {
                 {visibleTasks.length === 0 ? <p className="client-empty-card">{taskView === "active" ? "No tasks assigned yet." : "No completed tasks."}</p> : (
                   <div className="client-table-scroll">
                     <table className="client-data-table">
-                      <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th><th scope="col"><span className="sr-only">Files</span></th></tr></thead>
+                      <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th><th scope="col">Actions</th></tr></thead>
                       <tbody>{visibleTasks.map(task => (
                         <tr key={task.id}>
-                          <th scope="row"><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</th>
+                          <th scope="row"><button type="button" className="client-task-row-button" onClick={() => void openTask(task)}><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</button></th>
                           <td>{task.pillar}</td>
-                          <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td><td>{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"><Paperclip size={16} aria-hidden="true" /><span className="sr-only">Attached file</span></span>}</td>
+                          <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td><td className="client-task-actions">{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"><Paperclip size={16} aria-hidden="true" /><span className="sr-only">Attached file</span></span>}<button type="button" className="task-details-trigger" onClick={() => void openTask(task)}>View details</button></td>
                         </tr>
                       ))}</tbody>
                     </table>
@@ -227,6 +245,7 @@ export default function ClientPortal() {
               </section>
             </div>
             {process.env.REACT_APP_FILES_ENABLED === "true" && <ClientFiles isOpen={filesOpen} onClose={() => setFilesOpen(false)} />}
+            {selectedTask && <TaskDetailsModal task={selectedTask} files={taskFiles} filesLoading={taskFilesLoading} onClose={() => setSelectedTask(null)} />}
             <CalendarBooking tasks={work.nextReviewDate ? [...work.tasks, { id: -1, title: "Weekly review", dueAt: work.nextReviewDate, completedAt: null }] : work.tasks} />
           </>
         )}

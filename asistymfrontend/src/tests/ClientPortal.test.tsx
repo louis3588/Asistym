@@ -23,7 +23,7 @@ test("client signs in, sees assigned work, and uses the task and note views", as
     .mockResolvedValueOnce({ ok: true } as Response);
   const fetchMock = jest.spyOn(window, "fetch").mockImplementation((input, init) => {
     if (String(input).startsWith("/api/client/calendar")) return Promise.resolve({ ok: true, json: async () => [] } as Response);
-    if (String(input).startsWith("/api/client/files")) return Promise.resolve({ ok: true, json: async () => [] } as Response);
+    if (String(input).startsWith("/api/client/files")) return Promise.resolve({ ok: true, json: async () => [{ id: 11, displayName: "Plan.pdf", originalFileName: "plan.pdf", sizeBytes: 47_000, canDownload: false, taskTitles: ["Make a plan"] }] } as Response);
     return responses(input, init);
   });
 
@@ -37,6 +37,9 @@ test("client signs in, sees assigned work, and uses the task and note views", as
   expect(screen.getByRole("link", { name: /start weekly review/i })).toBeInTheDocument();
   expect(screen.getByText("Make a plan")).toBeInTheDocument();
   expect(screen.getByTitle("Attached file")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /make a plan/i }));
+  expect(await screen.findByRole("dialog", { name: /make a plan/i })).toBeInTheDocument();
+  expect(await screen.findByText("Plan.pdf")).toBeInTheDocument();
   expect(screen.queryByText("Finish plan")).not.toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/^show/i), { target: { value: "completed" } });
   expect(screen.getByText("Finish plan")).toBeInTheDocument();

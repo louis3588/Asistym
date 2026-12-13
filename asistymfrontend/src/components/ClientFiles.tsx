@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
+import { Download, Eye, X } from "lucide-react";
 import { downloadFile, TransferProgress } from "../fileTransfers";
 import FilePreview from "./FilePreview";
 import TransferProgressBar from "./TransferProgressBar";
 
-type ClientFile = {
+export type ClientFile = {
   id: number;
   displayName: string;
   originalFileName: string | null;
@@ -15,13 +16,16 @@ type ClientFile = {
 type Props = { isOpen?: boolean; onClose?: () => void };
 
 function formatSize(bytes: number) {
-  return bytes >= 1_000_000_000 ? `${(bytes / 1_000_000_000).toFixed(2)} GB` : `${(bytes / 1_000_000).toFixed(1)} MB`;
+  if (bytes < 1_000) return `${bytes} B`;
+  if (bytes < 1_000_000) return `${Math.round(bytes / 1_000)} KB`;
+  if (bytes < 1_000_000_000) return `${(bytes / 1_000_000).toFixed(bytes < 10_000_000 ? 1 : 0)} MB`;
+  return `${(bytes / 1_000_000_000).toFixed(2)} GB`;
 }
 
 export default function ClientFiles({ isOpen = true, onClose }: Props) {
   const [files, setFiles] = useState<ClientFile[]>([]);
   const [error, setError] = useState("");
-  const [preview, setPreview] = useState<number | null>(null);
+  const [preview, setPreview] = useState<ClientFile | null>(null);
   const [progress, setProgress] = useState<TransferProgress | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -64,7 +68,7 @@ export default function ClientFiles({ isOpen = true, onClose }: Props) {
       <section className="client-files-modal" role="dialog" aria-modal="true" aria-labelledby="client-files-heading">
         <header className="client-modal-heading">
           <div><span className="client-portal-eyebrow">Shared with you</span><h2 id="client-files-heading">Files from your practitioner</h2></div>
-          {onClose && <button type="button" className="client-modal-close" onClick={onClose} aria-label="Close shared files">×</button>}
+          {onClose && <button type="button" className="client-modal-close" onClick={onClose} aria-label="Close shared files"><X size={20} aria-hidden="true" /></button>}
         </header>
       {error && <p role="alert">{error}</p>}
       {progress && <TransferProgressBar label="Downloading" progress={progress} />}
@@ -74,10 +78,11 @@ export default function ClientFiles({ isOpen = true, onClose }: Props) {
           <th scope="row"><strong>{file.displayName}</strong><span>{file.originalFileName || "Shared document"}</span></th>
           <td>{file.taskTitles?.length ? file.taskTitles.join(", ") : "General"}</td>
           <td className="client-table-date">{formatSize(file.sizeBytes)}</td>
-          <td><div className="client-actions"><button type="button" onClick={() => setPreview(preview === file.id ? null : file.id)}>{preview === file.id ? "Close preview" : "View"}</button>{file.canDownload && <button type="button" disabled={busy} onClick={() => void download(file)}>Download</button>}</div>{preview === file.id && <FilePreview fileId={file.id} name={file.displayName} />}</td>
+          <td><div className="client-actions"><button type="button" className="client-icon-action" onClick={() => setPreview(file)}><Eye size={17} aria-hidden="true" /><span>View</span></button>{file.canDownload && <button type="button" className="client-icon-action" disabled={busy} onClick={() => void download(file)}><Download size={17} aria-hidden="true" /><span>Download</span></button>}</div></td>
         </tr>)}
       </tbody></table></div>}
       </section>
+      {preview && <FilePreview fileId={preview.id} name={preview.displayName} onClose={() => setPreview(null)} />}
     </div>
   );
 }

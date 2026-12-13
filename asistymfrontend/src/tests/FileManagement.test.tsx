@@ -32,6 +32,24 @@ describe("Client shared files", () => {
     expect(screen.getByRole("button", { name: "View" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Download" })).not.toBeInTheDocument();
   });
+
+  test("uses an appropriate byte unit and opens previews above the table", async () => {
+    Object.defineProperty(URL, "createObjectURL", { configurable: true, value: jest.fn(() => "blob:preview") });
+    jest.spyOn(global, "fetch").mockImplementation(async input => String(input).includes("/preview")
+      ? { ok: true, blob: async () => new Blob(["preview"], { type: "text/html" }) } as Response
+      : { ok: true, json: async () => [
+        { id: 5, displayName: "Letter.docx", originalFileName: "letter.docx", sizeBytes: 47_000, canDownload: true },
+        { id: 6, displayName: "Workbook.pdf", originalFileName: "workbook.pdf", sizeBytes: 20_000_000, canDownload: true },
+      ] } as Response);
+
+    render(<ClientFiles isOpen onClose={jest.fn()} />);
+
+    expect(await screen.findByText("47 KB")).toBeInTheDocument();
+    expect(screen.getByText("20 MB")).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: /view/i })[0]);
+    expect(await screen.findByRole("dialog", { name: /letter\.docx/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Close document preview" })).toBeInTheDocument();
+  });
 });
 
 describe("Storage overview", () => {

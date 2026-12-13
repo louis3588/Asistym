@@ -253,15 +253,15 @@ public static class FileEndpoints
 
             try
             {
-                var text = legacyWord
-                    ? await converter.ExtractAsync(document, context.RequestAborted)
-                    : DocxPreviewExtractor.Extract(document);
-                var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+                var html = legacyWord
+                    ? BuildLegacyWordHtml(await converter.ExtractAsync(document, context.RequestAborted), file.DisplayName)
+                    : DocxPreviewExtractor.ExtractHtml(document);
+                var bytes = System.Text.Encoding.UTF8.GetBytes(html);
                 context.Response.Headers.CacheControl = "no-store";
                 context.Response.Headers.XContentTypeOptions = "nosniff";
-                context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'";
+                context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'";
                 context.Response.Headers.ContentDisposition = "inline";
-                context.Response.ContentType = "text/plain; charset=utf-8";
+                context.Response.ContentType = "text/html; charset=utf-8";
                 context.Response.ContentLength = bytes.Length;
                 await context.Response.Body.WriteAsync(bytes, context.RequestAborted);
             }
@@ -308,6 +308,14 @@ public static class FileEndpoints
 
         await context.Response.Body.WriteAsync(prefix.AsMemory(0, bytesRead), context.RequestAborted);
         await remote.ResponseStream.CopyToAsync(context.Response.Body, context.RequestAborted);
+    }
+
+    private static string BuildLegacyWordHtml(string text, string title)
+    {
+        var encodedTitle = System.Net.WebUtility.HtmlEncode(title);
+        var paragraphs = string.Join("", text.Split('\n').Select(line =>
+            $"<p>{System.Net.WebUtility.HtmlEncode(line.TrimEnd('\r'))}</p>"));
+        return $"<!doctype html><html><head><meta charset=\"utf-8\"><style>body{{margin:0;background:#dfeade;color:#24382a;font:16px/1.65 Georgia,serif}}.page{{box-sizing:border-box;width:min(100%,780px);min-height:100vh;margin:0 auto;padding:clamp(2rem,7vw,5rem);background:#fff;box-shadow:0 8px 28px rgba(28,65,34,.16)}}h1{{margin:0 0 2rem;font-size:1.7rem}}p{{margin:0 0 1rem;white-space:pre-wrap}}</style></head><body><main class=\"page\"><h1>{encodedTitle}</h1>{paragraphs}</main></body></html>";
     }
 
     private static async Task<bool> ValidCsrfAsync(HttpContext context, IAntiforgery antiforgery)

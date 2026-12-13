@@ -149,7 +149,7 @@ public class FileFlowTests
     }
 
     [Fact]
-    public async Task DocxPreviewIsPrivatePlainTextAndInvalidArchivesAreRejected()
+    public async Task DocxPreviewIsPrivateHtmlAndInvalidArchivesAreRejected()
     {
         await using var fixture = await Fixture.CreateAsync();
         using var admin = fixture.Client("Admin", 99);
@@ -165,8 +165,10 @@ public class FileFlowTests
         Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsJsonAsync($"/api/admin/files/{id}/clients/1", new { canDownload = false })).StatusCode);
         var preview = await client.GetAsync($"/api/client/files/{id}/preview");
         Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
-        Assert.Equal("text/plain", preview.Content.Headers.ContentType!.MediaType);
-        Assert.Contains("Private notes", await preview.Content.ReadAsStringAsync());
+        Assert.Equal("text/html", preview.Content.Headers.ContentType!.MediaType);
+        var previewMarkup = await preview.Content.ReadAsStringAsync();
+        Assert.Contains("Private notes", previewMarkup);
+        Assert.Contains("class=\"page\"", previewMarkup);
         Assert.Contains("sandbox", preview.Headers.GetValues("Content-Security-Policy").Single());
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/api/client/files/{id}/download")).StatusCode);
 
@@ -190,8 +192,10 @@ public class FileFlowTests
         Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsJsonAsync($"/api/admin/files/{id}/clients/1", new { canDownload = false })).StatusCode);
         var preview = await client.GetAsync($"/api/client/files/{id}/preview");
         Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
-        Assert.Equal("Private document", await preview.Content.ReadAsStringAsync());
-        Assert.Equal("text/plain", preview.Content.Headers.ContentType!.MediaType);
+        var previewMarkup = await preview.Content.ReadAsStringAsync();
+        Assert.Contains("Private document", previewMarkup);
+        Assert.Contains("class=\"page\"", previewMarkup);
+        Assert.Equal("text/html", preview.Content.Headers.ContentType!.MediaType);
         Assert.Equal(1, fixture.Converter.Calls);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/api/client/files/{id}/download")).StatusCode);
         fixture.Converter.Unavailable = true;
