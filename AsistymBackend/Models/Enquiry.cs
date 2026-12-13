@@ -10,4 +10,6 @@ public class Enquiry
     public string Message { get; set; } = string.Empty;
     public string Status { get; set; } = "New";
     public DateTime CreatedAt { get; set; }
+
+    public ICollection<EnquiryReply> Replies { get; set; } = new List<EnquiryReply>();
 }

@@ -19,6 +19,7 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
     public DbSet<BlogLabel> BlogLabels => Set<BlogLabel>();
     public DbSet<Enquiry> Enquiries => Set<Enquiry>();
+    public DbSet<EnquiryReply> EnquiryReplies => Set<EnquiryReply>();
     public DbSet<PractitionerNote> PractitionerNotes => Set<PractitionerNote>();
     public DbSet<SharedClientNote> SharedClientNotes => Set<SharedClientNote>();
     public DbSet<ClientTask> ClientTasks => Set<ClientTask>();
@@ -159,6 +160,15 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.Property(e => e.Message).HasMaxLength(2000).IsRequired();
             entity.Property(e => e.Status).HasMaxLength(32).IsRequired();
             entity.HasIndex(e => e.CreatedAt);
+        });
+
+        modelBuilder.Entity<EnquiryReply>(entity =>
+        {
+            entity.HasKey(reply => reply.Id);
+            entity.Property(reply => reply.Content).HasMaxLength(4000).IsRequired();
+            entity.HasOne(reply => reply.Enquiry).WithMany(enquiry => enquiry.Replies)
+                .HasForeignKey(reply => reply.EnquiryId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(reply => new { reply.EnquiryId, reply.CreatedAt });
         });
 
         modelBuilder.Entity<User>(entity =>

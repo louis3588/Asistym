@@ -108,6 +108,19 @@
 .enquiry-details-body > div { padding: 1rem; border: 1px solid #d5e3d1; border-radius: 12px; background: #fff; }
 .enquiry-details-body > div p { margin: .45rem 0 0; white-space: pre-wrap; }
 .enquiry-details-actions { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0 !important; border: 0 !important; background: transparent !important; }
+.enquiry-conversation { display: grid; gap: .8rem; }
+.enquiry-chat { display: grid; gap: .75rem; padding: .85rem; border-radius: 14px; background: #edf6ea; }
+.enquiry-chat-bubble { max-width: 82%; padding: .8rem 1rem; border-radius: 14px; }
+.enquiry-chat-bubble span { display: block; margin-bottom: .35rem; font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.enquiry-chat-bubble p { margin: 0 !important; white-space: pre-wrap; }
+.enquiry-chat-bubble time { display: block; margin-top: .45rem; color: #68766b; font-size: .72rem; }
+.enquiry-chat-client { justify-self: start; border-top-left-radius: 4px; background: #fff; }
+.enquiry-chat-client span { color: #536157; }
+.enquiry-chat-admin { justify-self: end; border-top-right-radius: 4px; color: #fff; background: #34774b; }
+.enquiry-chat-admin span, .enquiry-chat-admin time { color: #dcebdd; }
+.enquiry-reply-form { display: grid; gap: .7rem; padding: 1rem; border: 1px solid #cfe1cd; border-radius: 14px; background: #edf6ea; }
+.enquiry-reply-form label { display: grid; gap: .4rem; color: #254d2c; font-weight: 700; }
+.enquiry-reply-form textarea { width: 100%; box-sizing: border-box; padding: .75rem; border: 1px solid #aac8a5; border-radius: 9px; background: #fff; font: inherit; resize: vertical; }
 .assessment-charts { grid-template-columns: 1fr; }
 .weekly-review-table { border-collapse: collapse; width: 100%; }
 .weekly-review-table th, .weekly-review-table td { padding: .65rem; text-align: left; border-bottom: 1px solid #d5e3d1; }
@@ -358,6 +371,29 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .admin-blog-workspace { transition: none; }
+}
+
+.admin-area .admin-clients-title { color: #28744a; }
+.client-directory-client-cell { display: flex; align-items: flex-start; gap: .75rem; }
+.client-directory-client-cell > div { min-width: 0; }
+.client-directory-avatar, .client-overview-avatar { display: block; width: 2.7rem; height: 2.7rem; flex: 0 0 auto; border: 2px solid #cfe2ca; border-radius: 50%; object-fit: cover; }
+.client-overview-name { display: flex; align-items: center; gap: .8rem; }
+.client-overview-name h2 { margin: .35rem 0 0; }
+.client-overview-close, .storage-modal-close, .enquiry-modal-close, .about-drafts-close { display: inline-grid; place-items: center; padding: 0 !important; border: 0 !important; border-radius: 10px !important; color: #183b23; background: transparent !important; line-height: 1; }
+.client-overview-close:hover, .client-overview-close:focus-visible, .storage-modal-close:hover, .storage-modal-close:focus-visible, .enquiry-modal-close:hover, .enquiry-modal-close:focus-visible, .about-drafts-close:hover, .about-drafts-close:focus-visible { color: #a3242a; background: #fbe6e4 !important; }
+.client-overview-tile-icon { width: 2.35rem; height: 2.35rem; }
+.about-drafts-body { grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr); }
+.about-drafts-body.about-drafts-empty { grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); }
+.about-drafts-table-scroll { overflow-x: auto; }
+.about-drafts-table { width: 100%; border-collapse: collapse; border: 1px solid #d5e3d1; background: #fff; }
+.about-drafts-table th, .about-drafts-table td { padding: .8rem; border-bottom: 1px solid #e0ebde; text-align: left; vertical-align: top; }
+.about-drafts-table thead th { color: #536157; background: #f1f7ef; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.about-drafts-table tbody tr:last-child th, .about-drafts-table tbody tr:last-child td { border-bottom: 0; }
+.about-drafts-table th[scope="row"] { min-width: 12rem; color: #172519; }
+.about-drafts-table td:last-child { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .about-drafts-body, .about-drafts-body.about-drafts-empty { grid-template-columns: 1fr; }
 }
 
 .wellness-loading { display: grid; justify-items: center; gap: .75rem; min-height: 16rem; padding: 3rem 1rem; color: #174f2c; text-align: center; }

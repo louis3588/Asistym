@@ -53,6 +53,8 @@ export default function FilePreview({ fileId, name, onClose }: Props) {
       ? <p role="alert">Unable to load this preview.</p>
       : !previewUrl
       ? <WellnessLoading label="document preview" />
+      : previewType.startsWith("image/")
+      ? <img src={previewUrl} alt={`Preview of ${name}`} className="file-preview-image" />
       : <iframe title={`Preview of ${name}`} src={previewUrl} sandbox={previewType === "text/html" ? "" : undefined} className="file-preview" />;
 
   if (!onClose) return content;

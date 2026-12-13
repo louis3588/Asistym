@@ -45,13 +45,15 @@ export async function downloadFile(fileId: number, fileName: string, onProgress:
   const length = Number(response.headers.get("content-length"));
   const total = Number.isSafeInteger(length) && length > 0 ? length : null;
   const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
+  const chunks: ArrayBuffer[] = [];
   let loaded = 0;
 
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    chunks.push(value);
+    const copy = new Uint8Array(value.byteLength);
+    copy.set(value);
+    chunks.push(copy.buffer as ArrayBuffer);
     loaded += value.byteLength;
     onProgress({ loaded, total });
   }

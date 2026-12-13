@@ -329,6 +329,32 @@ namespace AsistymBackend.Migrations
                     b.ToTable("Enquiries");
                 });
 
+            modelBuilder.Entity("AsistymBackend.Models.EnquiryReply", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("character varying(4000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("EnquiryId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EnquiryId", "CreatedAt");
+
+                    b.ToTable("EnquiryReplies");
+                });
+
             modelBuilder.Entity("AsistymBackend.Models.PractitionerNote", b =>
                 {
                     b.Property<long>("Id")
@@ -860,6 +886,17 @@ namespace AsistymBackend.Migrations
                     b.Navigation("IssuedBy");
                 });
 
+            modelBuilder.Entity("AsistymBackend.Models.EnquiryReply", b =>
+                {
+                    b.HasOne("AsistymBackend.Models.Enquiry", "Enquiry")
+                        .WithMany("Replies")
+                        .HasForeignKey("EnquiryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Enquiry");
+                });
+
             modelBuilder.Entity("AsistymBackend.Models.PractitionerNote", b =>
                 {
                     b.HasOne("AsistymBackend.Models.User", "Client")
@@ -904,7 +941,7 @@ namespace AsistymBackend.Migrations
             modelBuilder.Entity("AsistymBackend.Models.StoredFileTask", b =>
                 {
                     b.HasOne("AsistymBackend.Models.ClientTask", "ClientTask")
-                        .WithMany()
+                        .WithMany("FileLinks")
                         .HasForeignKey("ClientTaskId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -957,11 +994,21 @@ namespace AsistymBackend.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AsistymBackend.Models.Enquiry", b =>
+                {
+                    b.Navigation("Replies");
+                });
+
             modelBuilder.Entity("AsistymBackend.Models.StoredFile", b =>
                 {
                     b.Navigation("Access");
 
                     b.Navigation("TaskLinks");
+                });
+
+            modelBuilder.Entity("AsistymBackend.Models.ClientTask", b =>
+                {
+                    b.Navigation("FileLinks");
                 });
 #pragma warning restore 612, 618
         }

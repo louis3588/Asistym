@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { X } from "lucide-react";
 import { nextFileRecovery } from "../storageSchedule";
 
 export type StorageAccess = {
@@ -79,7 +80,7 @@ export default function StorageOverview({
       <section className="storage-management-modal" role="dialog" aria-modal="true" aria-labelledby="storage-management-heading">
         <header className="storage-modal-heading">
           <div><span className="admin-eyebrow">APP METRICS</span><h3 id="storage-management-heading">Manage your files</h3></div>
-          <button type="button" className="storage-modal-close" onClick={() => setManagementOpen(false)} aria-label="Close file management">&times;</button>
+          <button type="button" className="storage-modal-close" onClick={() => setManagementOpen(false)} aria-label="Close file management"><X size={20} aria-hidden="true" /></button>
         </header>
         <p className="storage-schedule">{scheduleEnabled ? `Files marked for deletion are scheduled for removal on ${next} (UK time).` : "Automatic deletion is not configured yet."}</p>
         <div className="storage-table-scroll"><table className="storage-management-table">

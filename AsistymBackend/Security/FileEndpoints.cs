@@ -206,7 +206,9 @@ public static class FileEndpoints
             return;
         }
 
-        var prefix = new byte[8];
+        // Keep enough of the header to identify container formats such as WebP
+        // and AVIF before streaming the remainder to the client.
+        var prefix = new byte[16];
         var bytesRead = 0;
 
         while (bytesRead < prefix.Length)

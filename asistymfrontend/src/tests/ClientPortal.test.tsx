@@ -49,7 +49,7 @@ test("client signs in, sees assigned work, and uses the task and note views", as
   expect(screen.queryByRole("button", { name: /sign out/i })).not.toBeInTheDocument();
 });
 
-test("shows empty states and handles a forbidden session", async () => {
+test("shows empty states and sends a non-client session to sign in", async () => {
   jest.spyOn(window, "fetch")
     .mockResolvedValueOnce({ ok: true, json: async () => ({ notes: [], tasks: [] }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
@@ -59,7 +59,10 @@ test("shows empty states and handles a forbidden session", async () => {
   unmount();
 
   jest.restoreAllMocks();
-  jest.spyOn(window, "fetch").mockResolvedValueOnce({ status: 403 } as Response);
+  jest.spyOn(window, "fetch")
+    .mockResolvedValueOnce({ status: 403 } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ authenticated: false }) } as Response);
   render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ClientPortal /></MemoryRouter>);
-  expect(await screen.findByText(/available to client accounts/i)).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: /your portal/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /sign in/i })).toBeInTheDocument();
 });

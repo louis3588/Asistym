@@ -2,14 +2,13 @@
   "name": "asistymfrontend",
   "version": "0.1.0",
   "private": true,
-  "proxy": "http://127.0.0.1:5031",
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^13.5.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.18.126",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "dotenv": "10.0.0",
@@ -17,32 +16,33 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^6.30.6",
-    "react-scripts": "5.0.1",
     "recharts": "^3.11.1",
-    "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "typescript": "^5.9.3",
+    "web-vitals": "^6.2.3"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "vite --host 127.0.0.1 --port 3000",
     "start:all": "concurrently --kill-others --names backend,frontend \"node scripts/start-backend.js\" \"npm start\"",
     "start:test-db": "concurrently --kill-others --names backend,frontend \"node scripts/start-test-backend.js\" \"npm start\"",
-    "build": "react-scripts build",
+    "build": "vite build",
     "test": "npm run test:unit",
-    "test:unit": "react-scripts test --testPathPattern=src/tests",
-    "test:integration:jest": "react-scripts test --testPathPattern=src/integration",
+    "test:unit": "jest --testPathPatterns=src/tests",
+    "test:integration:jest": "jest --testPathPatterns=src/integration",
     "test:integration": "node scripts/run-integration-tests.js",
-    "eject": "react-scripts eject"
+    "typecheck": "tsc --noEmit"
   },
   "jest": {
+    "testEnvironment": "jsdom",
+    "setupFilesAfterEnv": ["<rootDir>/src/setupTests.ts"],
+    "transform": {
+      "^.+\\.[jt]sx?$": "babel-jest"
+    },
+    "moduleNameMapper": {
+      "\\.(css)$": "<rootDir>/src/tests/styleMock.js"
+    },
     "testMatch": [
       "<rootDir>/src/tests/**/*.{test,spec}.{js,jsx,ts,tsx}",
       "<rootDir>/src/integration/**/*.{test,spec}.{js,jsx,ts,tsx}"
-    ]
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
     ]
   },
   "browserslist": {
@@ -58,8 +58,17 @@
     ]
   },
   "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.2",
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "babel-jest": "^30.5.2",
     "concurrently": "^9.2.1",
-    "jest-junit": "^16.0.0",
-    "tailwindcss": "^3.4.19"
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-junit": "^17.0.0",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.2"
   }
 }

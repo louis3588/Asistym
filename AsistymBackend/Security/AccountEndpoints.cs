@@ -18,11 +18,17 @@ public static partial class AccountEndpoints
         group.MapGet("/session", (HttpContext context) =>
         {
             context.Response.Headers.CacheControl = "no-store";
-            return Results.Ok(new { authenticated = context.User.Identity?.IsAuthenticated == true });
+            return Results.Ok(new
+            {
+                authenticated = context.User.Identity?.IsAuthenticated == true,
+                role = context.User.FindFirstValue(ClaimTypes.Role)
+            });
         }).AllowAnonymous();
         group.MapGet("/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         {
-            context.Response.Headers.CacheControl = "no-store";
+            // The antiforgery system applies its own no-cache headers when it
+            // issues a token. Setting Cache-Control here first only causes the
+            // framework to log that it had to overwrite the header.
             return Results.Ok(new { token = antiforgery.GetAndStoreTokens(context).RequestToken });
         }).AllowAnonymous();
 
