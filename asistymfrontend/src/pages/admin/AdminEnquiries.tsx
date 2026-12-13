@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import AdminCalendar from "./AdminCalendar";
 import DashboardStorage from "../../components/DashboardStorage";
 import AboutDraftsOverlay from "../../components/AboutDraftsOverlay";
+import WellnessLoading from "../../components/WellnessLoading";
 
 type Enquiry = { id: number; name: string; email: string; goals: string; message: string; status: string; createdAt: string };
 const statuses = ["New", "Under review", "Consultation requested", "Accepted", "Declined", "Converted to client", "Closed"];
@@ -98,7 +99,7 @@ export default function AdminEnquiries() {
   return (
     <section className="section admin-area"><div className="container">
       {view !== "ready" && <h1>Administrator portal</h1>}
-      {view === "loading" && <p>Loading enquiries...</p>}
+      {view === "loading" && <WellnessLoading label="enquiries" />}
       {view === "error" && <p role="alert">Unable to load enquiries. Check your connection and permissions.</p>}
       {view === "login" && !bootstrap && <form className="enquiry-form" onSubmit={login}>
         <h2>Administrator sign in</h2>
@@ -119,7 +120,7 @@ export default function AdminEnquiries() {
         <div className="admin-hero">
           <div>
             <span className="admin-eyebrow">ADMIN PORTAL</span>
-            <h1>Hello Daniel</h1>
+            <h1 className="admin-dashboard-title">Hello Daniel</h1>
             <p>Welcome back. Here's what needs your attention.</p>
           </div>
           <button className="button button-outline" type="button" onClick={() => void logout()}>Sign out</button>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { csrfToken, sendRequest } from "../api";
 import StorageOverview, { StorageFile } from "./StorageOverview";
+import WellnessLoading from "./WellnessLoading";
 
 export default function DashboardStorage() {
   const enabled = process.env.REACT_APP_FILES_ENABLED === "true";
@@ -85,7 +86,7 @@ export default function DashboardStorage() {
 
   return <div className="admin-summary-card admin-metrics-card">
     <span>App metrics</span>
-    {!enabled ? <><strong>Manage your files</strong><small>File storage is not enabled yet.</small></> : loading ? <><strong>Manage your files</strong><small>Loading storage usage...</small></> :
+    {!enabled ? <><strong>Manage your files</strong><small>File storage is not enabled yet.</small></> : loading ? <><strong>Manage your files</strong><WellnessLoading label="storage usage" /></> :
       error && files.length === 0 ? null : <StorageOverview files={files} busy={busy} scheduleEnabled={scheduleEnabled} onMarkForDeletion={id => void markForDeletion(id)} onRename={(id, name) => void renameFile(id, name)} onSetAccess={(id, clientId, canDownload) => void updateAccess(id, clientId, canDownload)} onRevokeAccess={(id, clientId) => void revokeAccess(id, clientId)} />}
     {error && <p role="alert">{error}</p>}
   </div>;

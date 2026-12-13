@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PageIntro from "../../components/PageIntro";
+import WellnessLoading from "../../components/WellnessLoading";
 import "../../styles/about.css";
 
 type AboutRecord = {
@@ -80,7 +81,7 @@ function About() {
               The approach
             </span>
             {record?.title?.trim() && <h2>{record.title.trim()}</h2>}
-            {!loaded && <p className="about-loading" role="status">Loading introduction…</p>}
+            {!loaded && <WellnessLoading label="introduction" />}
             <div className="prose">
               {record ? (
                 record.description

@@ -289,7 +289,10 @@ public static class FileEndpoints
 
         context.Response.Headers.CacheControl = "no-store";
         context.Response.Headers.XContentTypeOptions = "nosniff";
-        context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'; style-src 'unsafe-inline'";
+        context.Response.Headers.ContentSecurityPolicy = previewType == "text/html"
+            ? "sandbox; default-src 'none'; style-src 'unsafe-inline'"
+            : "frame-ancestors 'self'";
+        context.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
         context.Response.ContentType = download ? "application/octet-stream" : previewType;
         context.Response.ContentLength = file.SizeBytes;
 

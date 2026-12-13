@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import WellnessLoading from "../../components/WellnessLoading";
 
 const metrics = [
   { key: "physical", label: "Physical", colour: "#136b42" },
@@ -38,7 +39,7 @@ export default function ClientAssessments({ clientId }: { clientId: number }) {
   return <section className="assessment-section" aria-labelledby="assessments-title">
     <h3 id="assessments-title">Wellness assessments</h3>
     <p>Subjective coaching indicators, including the administrator-only PREOS rating.</p>
-    {state === "loading" && <p role="status">Loading assessments…</p>}
+    {state === "loading" && <WellnessLoading label="assessments" />}
     {state === "error" && <p role="alert">Unable to load assessments. <button type="button" onClick={() => { setState("loading"); void load(); }}>Try again</button></p>}
     {state === "ready" && data.length === 0 && <p>No assessments recorded yet.</p>}
     {state === "ready" && data.length > 0 && <>

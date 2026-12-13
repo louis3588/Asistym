@@ -53,7 +53,7 @@ public class FileFlowTests
         Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
         Assert.Equal(Pdf, await preview.Content.ReadAsByteArrayAsync());
         Assert.Equal("application/pdf", preview.Content.Headers.ContentType!.MediaType);
-        Assert.Contains("sandbox", preview.Headers.GetValues("Content-Security-Policy").Single());
+        Assert.Contains("frame-ancestors 'self'", preview.Headers.GetValues("Content-Security-Policy").Single());
         Assert.Contains("no-store", preview.Headers.CacheControl!.ToString());
         Assert.Equal("nosniff", preview.Headers.GetValues("X-Content-Type-Options").Single());
 

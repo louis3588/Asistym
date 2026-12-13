@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import WellnessLoading from "./WellnessLoading";
 
 type Props = {
   fileId: number;
@@ -9,12 +10,14 @@ type Props = {
 
 export default function FilePreview({ fileId, name, onClose }: Props) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewType, setPreviewType] = useState("");
   const [error, setError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
     let objectUrl: string | undefined;
     setPreviewUrl(null);
+    setPreviewType("");
     setError(false);
 
     async function loadPreview() {
@@ -31,6 +34,7 @@ export default function FilePreview({ fileId, name, onClose }: Props) {
         if (controller.signal.aborted) return;
 
         objectUrl = URL.createObjectURL(blob);
+        setPreviewType(blob.type || response.headers.get("content-type") || "");
         setPreviewUrl(objectUrl);
       } catch {
         if (!controller.signal.aborted) setError(true);
@@ -46,10 +50,10 @@ export default function FilePreview({ fileId, name, onClose }: Props) {
   }, [fileId]);
 
   const content = error
-    ? <p role="alert">Unable to load this preview.</p>
-    : !previewUrl
-      ? <p role="status">Loading preview?</p>
-      : <iframe title={`Preview of ${name}`} src={previewUrl} sandbox="" className="file-preview" />;
+      ? <p role="alert">Unable to load this preview.</p>
+      : !previewUrl
+      ? <WellnessLoading label="document preview" />
+      : <iframe title={`Preview of ${name}`} src={previewUrl} sandbox={previewType === "text/html" ? "" : undefined} className="file-preview" />;
 
   if (!onClose) return content;
 

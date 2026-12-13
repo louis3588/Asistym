@@ -4,6 +4,7 @@ import { downloadFile, TransferProgress } from "../fileTransfers";
 import { ClientFile } from "./ClientFiles";
 import FilePreview from "./FilePreview";
 import TransferProgressBar from "./TransferProgressBar";
+import WellnessLoading from "./WellnessLoading";
 
 export type TaskDetails = {
   id: number;
@@ -58,7 +59,7 @@ export default function TaskDetailsModal({ task, files, filesLoading, onClose }:
       <div className="task-detail-copy"><h3>What to work on</h3><p>{task.description || "Your practitioner has not added further instructions."}</p></div>
       <section className="task-detail-files" aria-labelledby="task-files-heading">
         <div className="task-detail-section-heading"><div><span className="client-portal-eyebrow">Resources</span><h3 id="task-files-heading">Linked files</h3></div></div>
-        {filesLoading && <p role="status">Loading linked files?</p>}
+        {filesLoading && <WellnessLoading label="linked files" />}
         {!filesLoading && !linkedFiles.length && <p className="task-detail-empty">{task.hasAttachedFile ? "The linked file is not available right now." : "No files are linked to this task."}</p>}
         {!filesLoading && linkedFiles.length > 0 && <ul className="task-detail-file-list">{linkedFiles.map(file => <li key={file.id}>
           <div><FileText size={19} aria-hidden="true" /><span><strong>{file.displayName}</strong><small>{file.originalFileName || "Shared document"}</small></span></div>

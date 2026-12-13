@@ -13,8 +13,21 @@ describe("File preview", () => {
   test("shows a loading state and then an error when the preview fails", async () => {
     jest.spyOn(global, "fetch").mockResolvedValue({ ok: false } as Response);
     render(<FilePreview fileId={3} name="Notes.docx" />);
-    expect(screen.getByRole("status")).toHaveTextContent("Loading preview");
+    expect(screen.getByRole("status")).toHaveTextContent("Loading document preview");
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Unable to load this preview"));
+  });
+
+  test("keeps the native PDF viewer unsandboxed so its document canvas can render", async () => {
+    Object.defineProperty(URL, "createObjectURL", { configurable: true, value: jest.fn(() => "blob:pdf-preview") });
+    jest.spyOn(global, "fetch").mockResolvedValue({
+      ok: true,
+      blob: async () => new Blob(["%PDF-1.7"], { type: "application/pdf" }),
+    } as Response);
+
+    render(<FilePreview fileId={7} name="Workbook.pdf" />);
+
+    const iframe = await screen.findByTitle("Preview of Workbook.pdf");
+    expect(iframe).not.toHaveAttribute("sandbox");
   });
 });
 

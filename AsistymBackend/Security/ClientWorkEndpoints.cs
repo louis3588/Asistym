@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
+using AsistymBackend.Service;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.EntityFrameworkCore;
 
@@ -170,11 +171,14 @@ public static partial class ClientWorkEndpoints
         });
 
         var clientArea = app.MapGroup("/api/client/work").RequireAuthorization("Client");
-        clientArea.MapGet("/", async (HttpContext context, AsistymDbContext db) =>
+        clientArea.MapGet("/", async (HttpContext context, AsistymDbContext db, ProfileService profileService) =>
         {
             context.Response.Headers.CacheControl = "no-store";
             if (!int.TryParse(context.User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0)
                 return Results.Unauthorized();
+
+            await profileService.EnsureProfileSetupTaskAsync(id, context.RequestAborted);
+
             var firstName = await db.Users.AsNoTracking().Where(user => user.Id == id)
                 .Select(user => user.FirstName).SingleOrDefaultAsync(context.RequestAborted);
             var nextReviewDate = await db.WeeklyReviews.AsNoTracking().Where(review => review.ClientData.UserId == id)
@@ -185,7 +189,8 @@ public static partial class ClientWorkEndpoints
             var tasks = await db.ClientTasks.AsNoTracking().Where(task => task.ClientId == id)
                 .OrderByDescending(task => task.CreatedAt).Take(100)
                 .Select(task => new { task.Id, task.Title, task.Description, task.Pillar, task.DueAt, task.CompletedAt, task.CreatedAt,
-                    HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready) })
+                    HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready),
+                    IsProfileSetupTask = task.Title == ProfileService.ProfileSetupTaskTitle })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(new { firstName, nextReviewDate, notes, tasks });
         });

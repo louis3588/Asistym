@@ -5,6 +5,7 @@ import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
 import ClientFiles, { ClientFile } from "../../components/ClientFiles";
 import TaskDetailsModal, { TaskDetails } from "../../components/TaskDetailsModal";
+import WellnessLoading from "../../components/WellnessLoading";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type SharedNote = {
@@ -21,6 +22,7 @@ type ClientTask = {
   dueAt: string | null;
   completedAt: string | null;
   hasAttachedFile?: boolean;
+  isProfileSetupTask?: boolean;
 };
 
 type ClientWork = {
@@ -170,7 +172,7 @@ export default function ClientPortal() {
         <h1>{view === "ready" && work ? `Welcome${work.firstName ? `, ${work.firstName}` : ""}` : "Client portal"}</h1>
         <p className="client-portal-intro">Your shared notes and next steps, all in one place.</p>
 
-        {view === "loading" && <p role="status">Loading your portal…</p>}
+        {view === "loading" && <WellnessLoading label="your portal" />}
         {view === "error" && (
           <div role="alert">
             <p>We couldn’t load your portal. Please check your connection and try again.</p>
@@ -197,7 +199,7 @@ export default function ClientPortal() {
         )}
         {view === "ready" && work && (
           <>
-            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><button type="button" onClick={() => setFilesOpen(true)}>Shared with you →</button></nav>
+            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><button type="button" onClick={() => setFilesOpen(true)}>Shared with you →</button><Link to="/client/settings">Profile settings →</Link></nav>
             <p role="status">{feedback}</p>
             {scoresError && <p role="alert">Unable to load your score history.</p>}
             {scores && <section className="client-score-section" aria-labelledby="score-history-heading">
@@ -221,7 +223,7 @@ export default function ClientPortal() {
                       <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th><th scope="col">Actions</th></tr></thead>
                       <tbody>{visibleTasks.map(task => (
                         <tr key={task.id}>
-                          <th scope="row"><button type="button" className="client-task-row-button" onClick={() => void openTask(task)}><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</button></th>
+                          <th scope="row">{task.isProfileSetupTask ? <Link className="client-task-row-button client-profile-task-link" to="/client/settings"><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</Link> : <button type="button" className="client-task-row-button" onClick={() => void openTask(task)}><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</button>}</th>
                           <td>{task.pillar}</td>
                           <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td><td className="client-task-actions">{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"><Paperclip size={16} aria-hidden="true" /><span className="sr-only">Attached file</span></span>}<button type="button" className="task-details-trigger" onClick={() => void openTask(task)}>View details</button></td>
                         </tr>

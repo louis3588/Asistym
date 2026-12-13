@@ -86,6 +86,7 @@ builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<AssessmentService>();
 builder.Services.AddScoped<CalendarService>();
 builder.Services.AddScoped<AboutMeService>();
+builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<FileAccessService>();
 builder.Services.AddScoped<FileQuotaService>();
 builder.Services.AddScoped<IFileQuotaService>(services => services.GetRequiredService<FileQuotaService>());
@@ -199,6 +200,7 @@ app.MapAssessmentEndpoints();
 app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
 app.MapAboutMeEndpoints();
+app.MapProfileEndpoints();
 if (builder.Configuration.GetValue<bool>("R2:Enabled"))
 {
     app.MapFileEndpoints();

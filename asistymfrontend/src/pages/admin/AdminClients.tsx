@@ -7,6 +7,7 @@ import WeeklyReviews from "./WeeklyReviews";
 import AdminFiles from "../../components/AdminFiles";
 import { TransferProgress, uploadFile } from "../../fileTransfers";
 import TransferProgressBar from "../../components/TransferProgressBar";
+import WellnessLoading from "../../components/WellnessLoading";
 
 type Client = {
   id: number;
@@ -102,6 +103,7 @@ export default function AdminClients() {
     "loading",
   );
   const [feedback, setFeedback] = useState("");
+  const [detailLoading, setDetailLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [invitationLink, setInvitationLink] = useState("");
   const deactivateDialog = useRef<HTMLDialogElement>(null);
@@ -145,7 +147,8 @@ export default function AdminClients() {
   const selectClient = useCallback(async (id: number) => {
     setDetail(null);
     setActiveTile(null);
-    setFeedback("Loading client...");
+    setDetailLoading(true);
+    setFeedback("");
     try {
       const response = await fetch(`/api/admin/clients/${id}`, {
         credentials: "same-origin",
@@ -156,6 +159,8 @@ export default function AdminClients() {
       setFeedback("");
     } catch {
       setFeedback("Unable to load this client.");
+    } finally {
+      setDetailLoading(false);
     }
   }, []);
 
@@ -310,7 +315,7 @@ export default function AdminClients() {
           <span aria-hidden="true">&lt;- </span>Back to enquiries
         </Link>
         <h1>Your Clients</h1>
-        {state === "loading" && <p>Loading clients...</p>}
+        {state === "loading" && <WellnessLoading label="clients" />}
         {state === "login" && (
           <p>
             Please <Link to="/admin">sign in as an administrator</Link> to view
@@ -402,6 +407,7 @@ export default function AdminClients() {
               </tbody></table></div>
             )}
             </div></div>
+            {detailLoading && <WellnessLoading label="client details" />}
             <p role="status">{feedback}</p>
             <dialog ref={deactivateDialog} className="client-confirm-dialog" aria-labelledby="deactivate-title">
               <h3 id="deactivate-title">Deactivate client access?</h3>
