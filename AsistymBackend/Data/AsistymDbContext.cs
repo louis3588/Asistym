@@ -155,7 +155,6 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.Property(e => e.Name).HasMaxLength(120).IsRequired();
             entity.Property(e => e.Email).HasMaxLength(254).IsRequired();
             entity.Property(e => e.ContactPreference).HasMaxLength(20).IsRequired();
-            entity.Property(e => e.Goals).HasMaxLength(1000).IsRequired();
             entity.Property(e => e.Message).HasMaxLength(2000).IsRequired();
             entity.Property(e => e.Status).HasMaxLength(32).IsRequired();
             entity.HasIndex(e => e.CreatedAt);

@@ -20,12 +20,13 @@ public static partial class EnquiryEndpoints
 
             var name = request.Name?.Trim() ?? "";
             var email = request.Email?.Trim() ?? "";
-            var goals = request.Goals?.Trim() ?? "";
+            
+            var service = request.Service ?? ServiceProduct.Other;
             var message = request.Message?.Trim() ?? "";
 
             if (name.Length is < 1 or > 120 || email.Length is < 1 or > 254 ||
                 !new EmailAddressAttribute().IsValid(email) || request.ContactPreference != "Email" ||
-                goals.Length > 1000 || message.Length is < 1 or > 2000 || !request.Consent ||
+                message.Length is < 1 or > 2000 || !request.Consent ||
                 !string.IsNullOrEmpty(request.Website))
             {
                 return Results.ValidationProblem(new Dictionary<string, string[]> { ["form"] = ["Please check the form and try again."] });
@@ -36,7 +37,7 @@ public static partial class EnquiryEndpoints
                 Name = name,
                 Email = email,
                 ContactPreference = "Email",
-                Goals = goals,
+                Service = service,
                 Message = message,
                 CreatedAt = DateTime.UtcNow,
             });
@@ -51,7 +52,7 @@ public static partial class EnquiryEndpoints
         {
             context.Response.Headers.CacheControl = "no-store";
             var items = await db.Enquiries.AsNoTracking().OrderByDescending(e => e.CreatedAt)
-                .Take(100).Select(e => new { e.Id, e.Name, e.Email, e.ContactPreference, e.Goals, e.Message, e.Status, e.CreatedAt })
+                .Take(100).Select(e => new { e.Id, e.Name, e.Email, e.ContactPreference, e.Service, e.Message, e.Status, e.CreatedAt })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(items);
         });
@@ -67,6 +68,7 @@ public static partial class EnquiryEndpoints
             return Results.NoContent();
         });
     }
+    
 
     private static async Task<bool> ValidCsrf(HttpContext context, IAntiforgery csrf)
     {
