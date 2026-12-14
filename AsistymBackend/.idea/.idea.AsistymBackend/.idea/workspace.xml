@@ -17,26 +17,13 @@
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/AsistymDbContext.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="TypeScript File" />
-      </list>
-    </option>
-  </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$/.." value="development" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -53,66 +40,66 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/../.npm-cache/_npx/33c29b387f246335/package-lock.json" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://D:/Code/JavaScript/Asistym/AsistymBackend/Security/FileEndpoints.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://D:/Code/JavaScript/Asistym/AsistymBackend/Models/Enquiry.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000296845528121" />
-      <entry key="S2" value="1.1312600688480448" />
-      <entry key="S5" value="1.4438990555369333" />
-      <entry key="S10" value="1.6767842935861639" />
-      <entry key="S30" value="2.8150312511679974" />
-      <entry key="S60" value="5.495903174324647" />
-      <entry key="M2" value="10.595149058847875" />
-      <entry key="M5" value="26.48368409962976" />
-      <entry key="M10" value="50.080693738281354" />
-      <entry key="M15" value="68.6002326196177" />
-      <entry key="M30" value="116.52132510244166" />
-      <entry key="H1" value="208.68022342433053" />
-      <entry key="H2" value="342.85869110548765" />
-      <entry key="H4" value="487.2933786064902" />
-      <entry key="D1" value="852.3591512952763" />
-      <entry key="W1" value="1079.1262004613661" />
+      <entry key="MS100" value="4.178052641335575E-15" />
+      <entry key="MS500" value="0.0022625865814102533" />
+      <entry key="S2" value="0.3865674140055529" />
+      <entry key="S5" value="1.8471444522378986" />
+      <entry key="S10" value="4.308411997752751" />
+      <entry key="S30" value="8.392982848429599" />
+      <entry key="S60" value="10.095859323399187" />
+      <entry key="M2" value="11.699975120550503" />
+      <entry key="M5" value="14.605957226325186" />
+      <entry key="M10" value="17.468873854996172" />
+      <entry key="M15" value="19.344825366668605" />
+      <entry key="M30" value="22.808724468736536" />
+      <entry key="H1" value="27.873239832247833" />
+      <entry key="H2" value="40.44005393826032" />
+      <entry key="H4" value="71.34519150640561" />
+      <entry key="D1" value="276.1744047323243" />
+      <entry key="W1" value="447.0617848285556" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5908702332436821E-86" />
-      <entry key="S2" value="3.5514744037034426E-22" />
-      <entry key="S5" value="2.631258254377129E-9" />
-      <entry key="S10" value="5.129579178039007E-5" />
-      <entry key="S30" value="0.037156376830804874" />
-      <entry key="S60" value="0.193908587295231" />
-      <entry key="M2" value="0.49614883640952806" />
-      <entry key="M5" value="1.3555662373567021" />
-      <entry key="M10" value="2.5526989664007407" />
-      <entry key="M15" value="3.8113849501558295" />
-      <entry key="M30" value="9.375931926959021" />
-      <entry key="H1" value="22.29918562033997" />
-      <entry key="H2" value="39.78328454858917" />
-      <entry key="H4" value="55.631495288884636" />
-      <entry key="D1" value="100.7153893014907" />
-      <entry key="W1" value="141.39244812493533" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000017615" />
+      <entry key="S30" value="1.0001207686261289" />
+      <entry key="S60" value="1.0109894779734483" />
+      <entry key="M2" value="1.1048307110223345" />
+      <entry key="M5" value="1.4056910367265263" />
+      <entry key="M10" value="1.6369388013981616" />
+      <entry key="M15" value="1.740284183963483" />
+      <entry key="M30" value="1.8603976894224454" />
+      <entry key="H1" value="1.927576277716453" />
+      <entry key="H2" value="1.9643861141751602" />
+      <entry key="H4" value="2.273794203440389" />
+      <entry key="D1" value="30.6407853140929" />
+      <entry key="W1" value="65.11124725700483" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.6454197694488636E-7" />
-      <entry key="MS500" value="0.048393485299575656" />
-      <entry key="S2" value="0.544206631405081" />
-      <entry key="S5" value="1.0940169577371162" />
-      <entry key="S10" value="1.4654672094416847" />
-      <entry key="S30" value="2.758425298984999" />
-      <entry key="S60" value="5.623646523255403" />
-      <entry key="M2" value="11.036004341423107" />
-      <entry key="M5" value="27.77380170409855" />
-      <entry key="M10" value="52.56411663787884" />
-      <entry key="M15" value="72.34563328488234" />
-      <entry key="M30" value="125.8317056631906" />
-      <entry key="H1" value="230.90890565602726" />
-      <entry key="H2" value="382.5779441122706" />
-      <entry key="H4" value="542.8783355363171" />
-      <entry key="D1" value="953.0620548726342" />
-      <entry key="W1" value="1220.5164741367366" />
+      <entry key="MS100" value="1.9257561794665954E-8" />
+      <entry key="MS500" value="0.03087277691183981" />
+      <entry key="S2" value="0.7967885276925358" />
+      <entry key="S5" value="2.545701444825262" />
+      <entry key="S10" value="5.142690756861562" />
+      <entry key="S30" value="9.33361863846336" />
+      <entry key="S60" value="11.076087196518323" />
+      <entry key="M2" value="12.78754223736512" />
+      <entry key="M5" value="16.00248044455946" />
+      <entry key="M10" value="19.100349678888396" />
+      <entry key="M15" value="21.081197891599693" />
+      <entry key="M30" value="24.666993240395783" />
+      <entry key="H1" value="29.799672753357846" />
+      <entry key="H2" value="42.40379588601224" />
+      <entry key="H4" value="73.61848597883309" />
+      <entry key="D1" value="306.81351493211787" />
+      <entry key="W1" value="512.1725245489238" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -134,7 +121,7 @@
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;fixStructure&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;viteRestructure&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -283,9 +270,8 @@
     <MESSAGE value="admin side object handling" />
     <MESSAGE value="client management modal redesign" />
     <MESSAGE value="document preview render stream" />
-    <MESSAGE value="services as a part of enquiries" />
-    <MESSAGE value="service enquiry fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="service enquiry fix" />
+    <MESSAGE value="component cleanup and client settings" />
+    <option name="LAST_COMMIT_MESSAGE" value="component cleanup and client settings" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
