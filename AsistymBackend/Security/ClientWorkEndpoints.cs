@@ -22,7 +22,7 @@ public static partial class ClientWorkEndpoints
             context.Response.Headers.CacheControl = "no-store";
             var clients = await db.Users.AsNoTracking().Where(user => user.Role == "Client")
                 .OrderBy(user => user.FirstName).ThenBy(user => user.Id).Take(100)
-                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, user.PhoneNumber, user.City, user.DateOfBirth, IsActive = user.AccountState == AccountState.Activated, user.AccountState, PendingReviews = db.WeeklyReviews.Count(review => review.ClientData.UserId == user.Id && review.Status != "Completed"), PendingCalls = db.CallRequests.Count(request => request.ClientId == user.Id && request.Status == "Pending") })
+                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, user.PhoneNumber, user.City, user.DateOfBirth, user.ProfileImageUrl, IsActive = user.AccountState == AccountState.Activated, user.AccountState, PendingReviews = db.WeeklyReviews.Count(review => review.ClientData.UserId == user.Id && review.Status != "Completed"), PendingCalls = db.CallRequests.Count(request => request.ClientId == user.Id && request.Status == "Pending") })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(clients.Select(client => new
             {
@@ -32,6 +32,7 @@ public static partial class ClientWorkEndpoints
                 client.Email,
                 client.PhoneNumber,
                 client.City,
+                client.ProfileImageUrl,
                 client.IsActive,
                 client.AccountState,
                 client.PendingReviews,
@@ -45,7 +46,7 @@ public static partial class ClientWorkEndpoints
         {
             context.Response.Headers.CacheControl = "no-store";
             var client = await db.Users.AsNoTracking().Where(user => user.Id == id && user.Role == "Client")
-                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, user.PhoneNumber, user.City, user.DateOfBirth, IsActive = user.AccountState == AccountState.Activated, user.AccountState })
+                .Select(user => new { user.Id, user.FirstName, user.LastName, user.Email, user.PhoneNumber, user.City, user.DateOfBirth, user.ProfileImageUrl, IsActive = user.AccountState == AccountState.Activated, user.AccountState })
                 .SingleOrDefaultAsync(context.RequestAborted);
             if (client is null) return Results.NotFound();
 
@@ -80,6 +81,7 @@ public static partial class ClientWorkEndpoints
                     client.Email,
                     client.PhoneNumber,
                     client.City,
+                    client.ProfileImageUrl,
                     client.IsActive,
                     client.AccountState,
                     Age = CalculateAge(client.DateOfBirth, DateTime.UtcNow)
@@ -179,8 +181,9 @@ public static partial class ClientWorkEndpoints
 
             await profileService.EnsureProfileSetupTaskAsync(id, context.RequestAborted);
 
-            var firstName = await db.Users.AsNoTracking().Where(user => user.Id == id)
-                .Select(user => user.FirstName).SingleOrDefaultAsync(context.RequestAborted);
+            var client = await db.Users.AsNoTracking().Where(user => user.Id == id)
+                .Select(user => new { user.FirstName, user.ProfileImageUrl })
+                .SingleOrDefaultAsync(context.RequestAborted);
             var nextReviewDate = await db.WeeklyReviews.AsNoTracking().Where(review => review.ClientData.UserId == id)
                 .OrderByDescending(review => review.SubmittedAt).Select(review => (DateOnly?)review.NextReviewDate).FirstOrDefaultAsync(context.RequestAborted);
             var notes = await db.SharedClientNotes.AsNoTracking().Where(note => note.ClientId == id)
@@ -192,7 +195,7 @@ public static partial class ClientWorkEndpoints
                     HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready),
                     IsProfileSetupTask = task.Title == ProfileService.ProfileSetupTaskTitle })
                 .ToListAsync(context.RequestAborted);
-            return Results.Ok(new { firstName, nextReviewDate, notes, tasks });
+            return Results.Ok(new { firstName = client?.FirstName, profileImageUrl = client?.ProfileImageUrl, nextReviewDate, notes, tasks });
         });
     }
 

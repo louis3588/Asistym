@@ -67,6 +67,37 @@ public static partial class EnquiryEndpoints
             await db.SaveChangesAsync(context.RequestAborted);
             return Results.NoContent();
         });
+
+        admin.MapGet("/{id:long}/messages", async (long id, HttpContext context, AsistymDbContext db) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            var enquiry = await db.Enquiries.AsNoTracking()
+                .Where(item => item.Id == id)
+                .Select(item => new { item.Id, item.Name, item.Email, item.Message, item.CreatedAt })
+                .SingleOrDefaultAsync(context.RequestAborted);
+            if (enquiry is null) return Results.NotFound();
+
+            var replies = await db.EnquiryReplies.AsNoTracking()
+                .Where(reply => reply.EnquiryId == id)
+                .OrderBy(reply => reply.CreatedAt)
+                .Select(reply => new { reply.Id, reply.Content, reply.CreatedAt })
+                .ToListAsync(context.RequestAborted);
+            return Results.Ok(new { enquiry, replies });
+        });
+
+        admin.MapPost("/{id:long}/replies", async (long id, Requests.EnquiryEndpoints.EnquiryEndpoints.ReplyRequest request,
+            HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        {
+            if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
+            var content = request.Content?.Trim() ?? string.Empty;
+            if (content.Length is < 1 or > 4000) return Results.BadRequest();
+            if (!await db.Enquiries.AnyAsync(item => item.Id == id, context.RequestAborted)) return Results.NotFound();
+
+            var reply = new EnquiryReply { EnquiryId = id, Content = content, CreatedAt = DateTime.UtcNow };
+            db.EnquiryReplies.Add(reply);
+            await db.SaveChangesAsync(context.RequestAborted);
+            return Results.Created($"/api/admin/enquiries/{id}/messages", new { reply.Id, reply.Content, reply.CreatedAt });
+        });
     }
     
 

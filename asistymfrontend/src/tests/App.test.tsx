@@ -123,14 +123,16 @@ test("an administrator can see new enquiries and sign out", async () => {
     .mockResolvedValueOnce({ ok: true } as Response);
   window.fetch = jest.fn((input, init) => String(input) === "/api/admin/calendar"
     ? Promise.resolve({ ok: true, json: async () => ({ clients: [], tasks: [], appointments: [] }) } as Response)
-    : responses(input, init));
+    : String(input) === "/api/admin/enquiries/1/messages"
+      ? Promise.resolve({ ok: true, json: async () => ({ enquiry: { id: 1, name: "Test Visitor", email: "visitor@example.com", message: "A message", createdAt: "2026-01-01T12:00:00Z" }, replies: [] }) } as Response)
+      : responses(input, init));
 
   renderApp();
   expect(await screen.findByRole("heading", { name: /hello daniel/i })).toBeInTheDocument();
   expect(screen.getByText("1")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /view reply/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
   fireEvent.click(screen.getByRole("button", { name: /see details/i }));
-  expect(screen.getByRole("dialog")).toHaveTextContent("A message");
+  expect(await screen.findByText("A message")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /close enquiry details/i }));
   fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
   expect(await screen.findByRole("heading", { name: /administrator sign in/i })).toBeInTheDocument();

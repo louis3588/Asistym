@@ -19,6 +19,27 @@ public enum UploadObjectOutcome
 public class FileRecoveryService(AsistymDbContext db, IFileStore store, TimeProvider? timeProvider = null, ILogger<FileRecoveryService>? logger = null)
 {
     private const long RecoveryLock = 4_713_940_022;
+    private static readonly TimeSpan PendingUploadMaximumAge = TimeSpan.FromDays(1);
+
+    public async Task<int> MarkStalePendingUploadsForDeletionAsync(DateTime utcNow, CancellationToken cancellationToken)
+    {
+        if (utcNow.Kind != DateTimeKind.Utc) throw new ArgumentException("The recovery time must be UTC.");
+
+        var cutoff = utcNow.Subtract(PendingUploadMaximumAge);
+        var staleUploads = await db.StoredFiles
+            .Where(file => file.Status == StoredFileStatus.Pending && file.CreatedAt <= cutoff)
+            .ToListAsync(cancellationToken);
+
+        foreach (var file in staleUploads)
+        {
+            file.Status = StoredFileStatus.Deleting;
+            file.UploadLeaseId = null;
+            file.UploadLeaseExpiresAt = null;
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+        return staleUploads.Count;
+    }
 
     public async Task<bool> TryFinaliseConfirmedUploadAsync(int fileId, Guid leaseId, CancellationToken cancellationToken)
     {
@@ -117,6 +138,7 @@ public class FileRecoveryService(AsistymDbContext db, IFileStore store, TimeProv
         }
 
         var utcNow = (timeProvider ?? TimeProvider.System).GetUtcNow().UtcDateTime;
+        var stalePendingUploads = await MarkStalePendingUploadsForDeletionAsync(utcNow, cancellationToken);
         var expiredIds = await db.StoredFiles.AsNoTracking()
             .Where(file => (file.Status == StoredFileStatus.Pending || file.Status == StoredFileStatus.Recovering) &&
                 file.UploadLeaseExpiresAt != null && file.UploadLeaseExpiresAt <= utcNow)
@@ -146,7 +168,8 @@ public class FileRecoveryService(AsistymDbContext db, IFileStore store, TimeProv
 
         await db.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
-        logger?.LogInformation("File recovery claimed {Claimed} expired uploads and finalised {Finalised} confirmed uploads.", claimedUploads, finalisedUploads);
+        logger?.LogInformation("File recovery marked {StalePending} stale pending uploads for deletion, claimed {Claimed} expired uploads and finalised {Finalised} confirmed uploads.",
+            stalePendingUploads, claimedUploads, finalisedUploads);
         return files.Count;
     }
 

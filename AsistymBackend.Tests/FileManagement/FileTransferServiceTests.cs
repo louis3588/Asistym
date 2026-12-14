@@ -135,6 +135,51 @@ public class FileTransferServiceTests
         await Assert.ThrowsAsync<ArgumentException>(() => recovery.TryRenewUploadLeaseAsync(1, Guid.Empty, DateTime.UtcNow, default));
     }
 
+    [Fact]
+    public async Task PendingUploadsOlderThanOneDayAreMarkedForDeletionAndReleasedFromTheirLease()
+    {
+        await using var db = CreateDatabase();
+        var now = new DateTime(2026, 12, 13, 12, 0, 0, DateTimeKind.Utc);
+        var staleLease = Guid.NewGuid();
+        db.StoredFiles.AddRange(
+            new StoredFile
+            {
+                Id = 1,
+                ObjectKey = "files/stale",
+                DisplayName = "Stale",
+                ContentType = "application/octet-stream",
+                SizeBytes = 3,
+                Status = StoredFileStatus.Pending,
+                CreatedAt = now.AddDays(-1),
+                UploadLeaseId = staleLease,
+                UploadLeaseExpiresAt = now.AddMinutes(10)
+            },
+            new StoredFile
+            {
+                Id = 2,
+                ObjectKey = "files/recent",
+                DisplayName = "Recent",
+                ContentType = "application/octet-stream",
+                SizeBytes = 3,
+                Status = StoredFileStatus.Pending,
+                CreatedAt = now.AddDays(-1).AddTicks(1),
+                UploadLeaseId = Guid.NewGuid(),
+                UploadLeaseExpiresAt = now.AddMinutes(10)
+            });
+        await db.SaveChangesAsync();
+
+        var marked = await new FileRecoveryService(db, new FakeStore())
+            .MarkStalePendingUploadsForDeletionAsync(now, default);
+
+        Assert.Equal(1, marked);
+        var files = await db.StoredFiles.OrderBy(file => file.Id).ToListAsync();
+        Assert.Equal(StoredFileStatus.Deleting, files[0].Status);
+        Assert.Null(files[0].UploadLeaseId);
+        Assert.Null(files[0].UploadLeaseExpiresAt);
+        Assert.Equal(StoredFileStatus.Pending, files[1].Status);
+        Assert.NotNull(files[1].UploadLeaseId);
+    }
+
     private sealed class FakeQuota(AsistymDbContext db, bool expired = false) : IFileQuotaService
     {
         public async Task<StoredFile?> ReserveAsync(string displayName, string contentType, long sizeBytes, CancellationToken cancellationToken)
