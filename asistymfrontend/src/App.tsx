@@ -14,6 +14,7 @@ import Onboarding from "./pages/client/Onboarding";
 import ClientPortal from "./pages/client/ClientPortal";
 import AdminBlog from "./pages/admin/AdminBlog";
 import WeeklyReview from "./pages/client/WeeklyReview";
+import ClientSettings from "./pages/client/ClientSettings";
 import "./App.css";
 import "./styles/admin.css";
 import "./styles/client.css";
@@ -51,6 +52,8 @@ function App() {
           <Route path="/admin/blog" element={<AdminBlog />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/client" element={<ClientPortal />} />
+          <Route path="/client/settings" element={<ClientSettings />} />
+          <Route path="/client/profile" element={<ClientSettings />} />
           <Route path="/client/weekly-review" element={<WeeklyReview />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

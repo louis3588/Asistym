@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import PageIntro from "../../components/PageIntro";
 import BlogLabels, { BlogLabel } from "../../components/BlogLabels";
 import BlogCard from "../../components/BlogCard";
+import WellnessLoading from "../../components/WellnessLoading";
 
 type Post = { id: number; title: string; content: string; releaseTime: string; labels: BlogLabel[] };
 
@@ -31,7 +32,7 @@ export default function Blog() {
     <section className="section"><div className="container">
       {id && <Link to="/blog">← All blog posts</Link>}
       {error && <p role="alert">{error}</p>}
-      {!error && !posts && <p role="status">Loading blog posts…</p>}
+      {!error && !posts && <WellnessLoading label="blog posts" />}
       {!id && posts && posts.length > 0 && <label className="blog-filter">Filter by label <select value={selectedLabel} onChange={event => setSelectedLabel(event.target.value)}><option value="">All labels</option>{Array.from(new Map(posts.flatMap(post => post.labels || []).map(label => [label.id, label])).values()).sort((a, b) => a.name.localeCompare(b.name)).map(label => <option key={label.id} value={label.id}>{label.name}</option>)}</select></label>}
       {posts?.length === 0 && <p>No posts have been published yet.</p>}
       {posts && selectedLabel && !posts.some(post => (post.labels || []).some(label => String(label.id) === selectedLabel)) && <p>No posts match this label.</p>}

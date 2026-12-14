@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Blog from "../pages/static/Blog";
 import AdminBlog from "../pages/admin/AdminBlog";
@@ -32,6 +32,30 @@ test("admin can create a scheduled post", async () => {
   expect(fetchMock.mock.calls.some(([url, options]) => url === "/api/admin/blog/" && options?.method === "POST")).toBe(true);
   const saved = fetchMock.mock.calls.find(([url, options]) => url === "/api/admin/blog/" && options?.method === "POST");
   expect(JSON.parse(String(saved?.[1]?.body)).labelIds).toEqual([1]);
+});
+
+test("admin blog uses the centred seven-pillar loading state", () => {
+  jest.spyOn(window, "fetch").mockImplementation(() => new Promise(() => undefined));
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><AdminBlog /></MemoryRouter>);
+  expect(screen.getByRole("status")).toHaveTextContent("Loading blog content");
+  expect(document.querySelectorAll(".wellness-loading-icon")).toHaveLength(7);
+});
+
+test("admin can manage labels from the modal and confirms deletion", async () => {
+  const fetchMock = jest.spyOn(window, "fetch")
+    .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => [{ id: 1, name: "Habits", colour: "#123456" }] } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
+    .mockResolvedValueOnce({ ok: true } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
+  jest.spyOn(window, "confirm").mockReturnValue(true);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><AdminBlog /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole("button", { name: /add a label/i }));
+  expect(screen.getByRole("dialog", { name: /manage labels/i })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /delete habits/i }));
+  await waitFor(() => expect(screen.getByText(/label deleted/i)).toBeInTheDocument());
+  expect(fetchMock.mock.calls.some(([url, options]) => url === "/api/admin/blog/labels/1" && options?.method === "DELETE")).toBe(true);
 });
 
 test("filters public posts by label", async () => {

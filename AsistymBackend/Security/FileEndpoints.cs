@@ -27,7 +27,14 @@ public static class FileEndpoints
             context.Response.Headers.CacheControl = "no-store";
             var files = await db.StoredFiles.AsNoTracking().OrderByDescending(file => file.CreatedAt)
                 .Select(file => new { file.Id, file.DisplayName, file.SizeBytes, file.ContentType, file.CreatedAt, file.Status,
-                    Access = file.Access.Select(access => new { access.ClientId, access.CanDownload }) })
+                    Access = file.Access.Select(access => new
+                    {
+                        access.ClientId,
+                        ClientName = (access.Client.FirstName + " " + (access.Client.LastName ?? "")).Trim(),
+                        access.CanDownload
+                    }),
+                    Tasks = file.TaskLinks.Where(link => link.ClientTask.ClientId != 0)
+                        .Select(link => new { link.ClientTaskId, link.ClientTask.Title }) })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(files);
         });
@@ -66,6 +73,23 @@ public static class FileEndpoints
                 ? Results.NoContent() : Results.NotFound();
         });
 
+        admin.MapPatch("/{fileId:int}", async (int fileId, FileRenameRequest request,
+            AsistymDbContext db, HttpContext context, IAntiforgery antiforgery) =>
+        {
+            if (!await ValidCsrfAsync(context, antiforgery)) return Results.BadRequest();
+
+            var displayName = request.DisplayName?.Trim() ?? "";
+            if (displayName.Length is < 1 or > 255 || displayName.Any(char.IsControl))
+                return Results.BadRequest();
+
+            var file = await db.StoredFiles.SingleOrDefaultAsync(entry => entry.Id == fileId, context.RequestAborted);
+            if (file is null) return Results.NotFound();
+
+            file.DisplayName = displayName;
+            await db.SaveChangesAsync(context.RequestAborted);
+            return Results.NoContent();
+        });
+
         admin.MapPost("/{fileId:int}/retry-deletion", async (int fileId, FileRecoveryService recovery,
             HttpContext context, IAntiforgery antiforgery) =>
         {
@@ -96,6 +120,41 @@ public static class FileEndpoints
             return Results.NoContent();
         });
 
+        admin.MapPut("/{fileId:int}/tasks/{taskId:long}", async (int fileId, long taskId,
+            AsistymDbContext db, HttpContext context, IAntiforgery antiforgery) =>
+        {
+            if (!await ValidCsrfAsync(context, antiforgery)) return Results.BadRequest();
+
+            var file = await db.StoredFiles.Include(entry => entry.Access)
+                .SingleOrDefaultAsync(entry => entry.Id == fileId && entry.Status == StoredFileStatus.Ready, context.RequestAborted);
+            var task = await db.ClientTasks.AsNoTracking().SingleOrDefaultAsync(entry => entry.Id == taskId, context.RequestAborted);
+            if (file is null || task is null) return Results.NotFound();
+
+            var linkExists = await db.StoredFileTasks.AnyAsync(link => link.StoredFileId == fileId && link.ClientTaskId == taskId, context.RequestAborted);
+            if (!linkExists)
+            {
+                db.StoredFileTasks.Add(new StoredFileTask { StoredFileId = fileId, ClientTaskId = taskId });
+                if (file.Access.All(access => access.ClientId != task.ClientId))
+                    file.Access.Add(new StoredFileAccess { ClientId = task.ClientId, CanDownload = false });
+                await db.SaveChangesAsync(context.RequestAborted);
+            }
+
+            return Results.NoContent();
+        });
+
+        admin.MapDelete("/{fileId:int}/tasks/{taskId:long}", async (int fileId, long taskId,
+            AsistymDbContext db, HttpContext context, IAntiforgery antiforgery) =>
+        {
+            if (!await ValidCsrfAsync(context, antiforgery)) return Results.BadRequest();
+
+            var link = await db.StoredFileTasks.SingleOrDefaultAsync(item => item.StoredFileId == fileId && item.ClientTaskId == taskId, context.RequestAborted);
+            if (link is null) return Results.NotFound();
+
+            db.StoredFileTasks.Remove(link);
+            await db.SaveChangesAsync(context.RequestAborted);
+            return Results.NoContent();
+        });
+
         var client = app.MapGroup("/api/client/files").RequireAuthorization("Client");
 
         client.MapGet("/", async (FileAccessService accessService, HttpContext context) =>
@@ -108,7 +167,8 @@ public static class FileEndpoints
             return Results.Ok(files.Select(access => new
             {
                 access.StoredFile.Id, access.StoredFile.DisplayName, access.StoredFile.OriginalFileName, access.StoredFile.SizeBytes,
-                access.StoredFile.ContentType, access.StoredFile.CreatedAt, access.CanDownload
+                access.StoredFile.ContentType, access.StoredFile.CreatedAt, access.CanDownload,
+                TaskTitles = access.StoredFile.TaskLinks.Select(link => link.ClientTask.Title)
             }));
         });
 
@@ -193,15 +253,15 @@ public static class FileEndpoints
 
             try
             {
-                var text = legacyWord
-                    ? await converter.ExtractAsync(document, context.RequestAborted)
-                    : DocxPreviewExtractor.Extract(document);
-                var bytes = System.Text.Encoding.UTF8.GetBytes(text);
+                var html = legacyWord
+                    ? BuildLegacyWordHtml(await converter.ExtractAsync(document, context.RequestAborted), file.DisplayName)
+                    : DocxPreviewExtractor.ExtractHtml(document);
+                var bytes = System.Text.Encoding.UTF8.GetBytes(html);
                 context.Response.Headers.CacheControl = "no-store";
                 context.Response.Headers.XContentTypeOptions = "nosniff";
-                context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'";
+                context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'";
                 context.Response.Headers.ContentDisposition = "inline";
-                context.Response.ContentType = "text/plain; charset=utf-8";
+                context.Response.ContentType = "text/html; charset=utf-8";
                 context.Response.ContentLength = bytes.Length;
                 await context.Response.Body.WriteAsync(bytes, context.RequestAborted);
             }
@@ -229,7 +289,10 @@ public static class FileEndpoints
 
         context.Response.Headers.CacheControl = "no-store";
         context.Response.Headers.XContentTypeOptions = "nosniff";
-        context.Response.Headers.ContentSecurityPolicy = "sandbox; default-src 'none'; style-src 'unsafe-inline'";
+        context.Response.Headers.ContentSecurityPolicy = previewType == "text/html"
+            ? "sandbox; default-src 'none'; style-src 'unsafe-inline'"
+            : "frame-ancestors 'self'";
+        context.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
         context.Response.ContentType = download ? "application/octet-stream" : previewType;
         context.Response.ContentLength = file.SizeBytes;
 
@@ -250,6 +313,14 @@ public static class FileEndpoints
         await remote.ResponseStream.CopyToAsync(context.Response.Body, context.RequestAborted);
     }
 
+    private static string BuildLegacyWordHtml(string text, string title)
+    {
+        var encodedTitle = System.Net.WebUtility.HtmlEncode(title);
+        var paragraphs = string.Join("", text.Split('\n').Select(line =>
+            $"<p>{System.Net.WebUtility.HtmlEncode(line.TrimEnd('\r'))}</p>"));
+        return $"<!doctype html><html><head><meta charset=\"utf-8\"><style>body{{margin:0;background:#dfeade;color:#24382a;font:16px/1.65 Georgia,serif}}.page{{box-sizing:border-box;width:min(100%,780px);min-height:100vh;margin:0 auto;padding:clamp(2rem,7vw,5rem);background:#fff;box-shadow:0 8px 28px rgba(28,65,34,.16)}}h1{{margin:0 0 2rem;font-size:1.7rem}}p{{margin:0 0 1rem;white-space:pre-wrap}}</style></head><body><main class=\"page\"><h1>{encodedTitle}</h1>{paragraphs}</main></body></html>";
+    }
+
     private static async Task<bool> ValidCsrfAsync(HttpContext context, IAntiforgery antiforgery)
     {
         try
@@ -264,4 +335,6 @@ public static class FileEndpoints
     }
 
     public sealed record FilePermissionRequest(bool CanDownload);
+
+    public sealed record FileRenameRequest(string? DisplayName);
 }

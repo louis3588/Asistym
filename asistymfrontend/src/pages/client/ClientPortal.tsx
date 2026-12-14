@@ -1,8 +1,11 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Paperclip } from "lucide-react";
 import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
-import ClientFiles from "../../components/ClientFiles";
+import ClientFiles, { ClientFile } from "../../components/ClientFiles";
+import TaskDetailsModal, { TaskDetails } from "../../components/TaskDetailsModal";
+import WellnessLoading from "../../components/WellnessLoading";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type SharedNote = {
@@ -18,6 +21,8 @@ type ClientTask = {
   pillar: string;
   dueAt: string | null;
   completedAt: string | null;
+  hasAttachedFile?: boolean;
+  isProfileSetupTask?: boolean;
 };
 
 type ClientWork = {
@@ -28,6 +33,7 @@ type ClientWork = {
 };
 
 type View = "loading" | "login" | "ready" | "forbidden" | "error";
+type TaskView = "active" | "completed";
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("en-GB", {
@@ -45,6 +51,11 @@ export default function ClientPortal() {
   const [busy, setBusy] = useState(false);
   const [scores, setScores] = useState<{ assessmentDate: string; score: number }[] | null>(null);
   const [scoresError, setScoresError] = useState(false);
+  const [taskView, setTaskView] = useState<TaskView>("active");
+  const [filesOpen, setFilesOpen] = useState(false);
+  const [selectedTask, setSelectedTask] = useState<TaskDetails | null>(null);
+  const [taskFiles, setTaskFiles] = useState<ClientFile[]>([]);
+  const [taskFilesLoading, setTaskFilesLoading] = useState(false);
 
   const loadWork = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -138,6 +149,22 @@ export default function ClientPortal() {
     }
   }
 
+  const visibleTasks = work?.tasks.filter(task => taskView === "completed" ? task.completedAt : !task.completedAt) ?? [];
+
+  async function openTask(task: ClientTask) {
+    setSelectedTask(task);
+    setTaskFilesLoading(true);
+    try {
+      const response = await fetch("/api/client/files/", { credentials: "same-origin", cache: "no-store" });
+      if (response.ok) setTaskFiles(await response.json() as ClientFile[]);
+      else setTaskFiles([]);
+    } catch {
+      setTaskFiles([]);
+    } finally {
+      setTaskFilesLoading(false);
+    }
+  }
+
   return (
     <section className="section client-portal">
       <div className="container">
@@ -145,7 +172,7 @@ export default function ClientPortal() {
         <h1>{view === "ready" && work ? `Welcome${work.firstName ? `, ${work.firstName}` : ""}` : "Client portal"}</h1>
         <p className="client-portal-intro">Your shared notes and next steps, all in one place.</p>
 
-        {view === "loading" && <p role="status">Loading your portal…</p>}
+        {view === "loading" && <WellnessLoading label="your portal" />}
         {view === "error" && (
           <div role="alert">
             <p>We couldn’t load your portal. Please check your connection and try again.</p>
@@ -172,11 +199,7 @@ export default function ClientPortal() {
         )}
         {view === "ready" && work && (
           <>
-            <div className="client-portal-toolbar">
-              <p>Keep your focus on the steps you’ve agreed with your practitioner.</p>
-              <button type="button" onClick={() => void signOut()} disabled={busy}>Sign out</button>
-            </div>
-            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a></nav>
+            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><button type="button" onClick={() => setFilesOpen(true)}>Shared with you →</button><Link to="/client/settings">Profile settings →</Link></nav>
             <p role="status">{feedback}</p>
             {scoresError && <p role="alert">Unable to load your score history.</p>}
             {scores && <section className="client-score-section" aria-labelledby="score-history-heading">
@@ -187,34 +210,44 @@ export default function ClientPortal() {
             <div className="client-portal-grid">
               <section aria-labelledby="client-tasks-heading">
                 <h2 id="client-tasks-heading">Your tasks</h2>
-                {work.tasks.length === 0 ? <p className="client-portal-card">No tasks assigned yet.</p> : (
-                  <ul className="client-portal-list">
-                    {work.tasks.map((task) => (
-                      <li className="client-portal-card" key={task.id}>
-                        <p className="client-portal-meta">{task.pillar} · {task.completedAt ? "Completed" : "Assigned"}</p>
-                        <h3>{task.title}</h3>
-                        {task.description && <p className="client-portal-content">{task.description}</p>}
-                        {task.dueAt && <p className="client-portal-meta">Due {formatDate(task.dueAt)}</p>}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="client-section-controls">
+                  <label htmlFor="task-view">Show</label>
+                  <select id="task-view" value={taskView} onChange={event => setTaskView(event.target.value as TaskView)}>
+                    <option value="active">Active tasks</option>
+                    <option value="completed">Completed tasks</option>
+                  </select>
+                </div>
+                {visibleTasks.length === 0 ? <p className="client-empty-card">{taskView === "active" ? "No tasks assigned yet." : "No completed tasks."}</p> : (
+                  <div className="client-table-scroll">
+                    <table className="client-data-table">
+                      <thead><tr><th scope="col">Task</th><th scope="col">Pillar</th><th scope="col" className="client-table-date">Due</th><th scope="col">Actions</th></tr></thead>
+                      <tbody>{visibleTasks.map(task => (
+                        <tr key={task.id}>
+                          <th scope="row">{task.isProfileSetupTask ? <Link className="client-task-row-button client-profile-task-link" to="/client/settings"><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</Link> : <button type="button" className="client-task-row-button" onClick={() => void openTask(task)}><strong>{task.title}</strong>{task.description && <span>{task.description}</span>}</button>}</th>
+                          <td>{task.pillar}</td>
+                          <td className="client-table-date">{task.dueAt ? formatDate(task.dueAt) : "No date"}</td><td className="client-task-actions">{task.hasAttachedFile && <span className="task-file-indicator" title="Attached file"><Paperclip size={16} aria-hidden="true" /><span className="sr-only">Attached file</span></span>}<button type="button" className="task-details-trigger" onClick={() => void openTask(task)}>View details</button></td>
+                        </tr>
+                      ))}</tbody>
+                    </table>
+                  </div>
                 )}
               </section>
               <section aria-labelledby="client-notes-heading">
                 <h2 id="client-notes-heading">Shared notes</h2>
-                {work.notes.length === 0 ? <p className="client-portal-card">No notes shared with you yet.</p> : (
-                  <ul className="client-portal-list">
-                    {work.notes.map((note) => (
-                      <li className="client-portal-card" key={note.id}>
-                        <p className="client-portal-meta">Shared {formatDate(note.sharedAt)}</p>
+                {work.notes.length === 0 ? <p className="client-empty-card">No notes shared with you yet.</p> : (
+                  <div className="shared-notes-list">
+                    {work.notes.map(note => (
+                      <article className="shared-note-card" key={note.id}>
+                        <header><strong>Shared note</strong><time dateTime={note.sharedAt}>{formatDate(note.sharedAt)}</time></header>
                         <p className="client-portal-content">{note.content}</p>
-                      </li>
+                      </article>
                     ))}
-                  </ul>
+                  </div>
                 )}
               </section>
             </div>
-            {process.env.REACT_APP_FILES_ENABLED === "true" && <ClientFiles />}
+            {process.env.REACT_APP_FILES_ENABLED === "true" && <ClientFiles isOpen={filesOpen} onClose={() => setFilesOpen(false)} />}
+            {selectedTask && <TaskDetailsModal task={selectedTask} files={taskFiles} filesLoading={taskFilesLoading} onClose={() => setSelectedTask(null)} />}
             <CalendarBooking tasks={work.nextReviewDate ? [...work.tasks, { id: -1, title: "Weekly review", dueAt: work.nextReviewDate, completedAt: null }] : work.tasks} />
           </>
         )}

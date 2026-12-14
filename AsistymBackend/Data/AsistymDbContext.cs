@@ -14,6 +14,7 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     public DbSet<User> Users => Set<User>();
     public DbSet<StoredFile> StoredFiles => Set<StoredFile>();
     public DbSet<StoredFileAccess> StoredFileAccess => Set<StoredFileAccess>();
+    public DbSet<StoredFileTask> StoredFileTasks => Set<StoredFileTask>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
     public DbSet<BlogLabel> BlogLabels => Set<BlogLabel>();
@@ -61,6 +62,15 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.HasKey(access => new { access.StoredFileId, access.ClientId });
             entity.HasOne(access => access.StoredFile).WithMany(file => file.Access).HasForeignKey(access => access.StoredFileId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(access => access.Client).WithMany().HasForeignKey(access => access.ClientId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<StoredFileTask>(entity =>
+        {
+            entity.HasKey(link => new { link.StoredFileId, link.ClientTaskId });
+            entity.HasOne(link => link.StoredFile).WithMany(file => file.TaskLinks)
+                .HasForeignKey(link => link.StoredFileId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(link => link.ClientTask).WithMany(task => task.FileLinks)
+                .HasForeignKey(link => link.ClientTaskId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(link => link.ClientTaskId);
         });
         modelBuilder.Entity<WeeklyReview>(entity =>
         {

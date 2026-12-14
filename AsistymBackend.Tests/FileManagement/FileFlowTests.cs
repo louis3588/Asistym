@@ -53,7 +53,7 @@ public class FileFlowTests
         Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
         Assert.Equal(Pdf, await preview.Content.ReadAsByteArrayAsync());
         Assert.Equal("application/pdf", preview.Content.Headers.ContentType!.MediaType);
-        Assert.Contains("sandbox", preview.Headers.GetValues("Content-Security-Policy").Single());
+        Assert.Contains("frame-ancestors 'self'", preview.Headers.GetValues("Content-Security-Policy").Single());
         Assert.Contains("no-store", preview.Headers.CacheControl!.ToString());
         Assert.Equal("nosniff", preview.Headers.GetValues("X-Content-Type-Options").Single());
 
@@ -106,6 +106,34 @@ public class FileFlowTests
     }
 
     [Fact]
+    public async Task TaskAttachmentGrantsViewAccessAndAppearsInSharedFileList()
+    {
+        await using var fixture = await Fixture.CreateAsync();
+        using var admin = fixture.Client("Admin", 99);
+        using var client = fixture.Client("Client", 1);
+        await fixture.AuthoriseWritesAsync(admin);
+
+        using var upload = Upload("guide.pdf", Pdf);
+        var fileId = (await (await admin.PostAsync("/api/admin/files/", upload)).Content.ReadFromJsonAsync<CreatedFile>())!.Id;
+        long taskId;
+        await using (var scope = fixture.App.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AsistymDbContext>();
+            var task = new ClientTask { ClientId = 1, Title = "Read the guide", Description = "Review the shared guide", Pillar = "Physical", CreatedAt = DateTime.UtcNow };
+            db.ClientTasks.Add(task);
+            await db.SaveChangesAsync();
+            taskId = task.Id;
+        }
+
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsync($"/api/admin/files/{fileId}/tasks/{taskId}", null)).StatusCode);
+        var sharedFiles = await client.GetFromJsonAsync<List<ClientFileSummary>>("/api/client/files/");
+        Assert.NotNull(sharedFiles);
+        var shared = Assert.Single(sharedFiles!);
+        Assert.False(shared.CanDownload);
+        Assert.Contains("Read the guide", shared.TaskTitles);
+    }
+
+    [Fact]
     public async Task UnsupportedPreviewAndIncorrectRemoteLengthAreRejected()
     {
         await using var fixture = await Fixture.CreateAsync();
@@ -121,7 +149,7 @@ public class FileFlowTests
     }
 
     [Fact]
-    public async Task DocxPreviewIsPrivatePlainTextAndInvalidArchivesAreRejected()
+    public async Task DocxPreviewIsPrivateHtmlAndInvalidArchivesAreRejected()
     {
         await using var fixture = await Fixture.CreateAsync();
         using var admin = fixture.Client("Admin", 99);
@@ -137,8 +165,10 @@ public class FileFlowTests
         Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsJsonAsync($"/api/admin/files/{id}/clients/1", new { canDownload = false })).StatusCode);
         var preview = await client.GetAsync($"/api/client/files/{id}/preview");
         Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
-        Assert.Equal("text/plain", preview.Content.Headers.ContentType!.MediaType);
-        Assert.Contains("Private notes", await preview.Content.ReadAsStringAsync());
+        Assert.Equal("text/html", preview.Content.Headers.ContentType!.MediaType);
+        var previewMarkup = await preview.Content.ReadAsStringAsync();
+        Assert.Contains("Private notes", previewMarkup);
+        Assert.Contains("class=\"page\"", previewMarkup);
         Assert.Contains("sandbox", preview.Headers.GetValues("Content-Security-Policy").Single());
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/api/client/files/{id}/download")).StatusCode);
 
@@ -162,8 +192,10 @@ public class FileFlowTests
         Assert.Equal(HttpStatusCode.NoContent, (await admin.PutAsJsonAsync($"/api/admin/files/{id}/clients/1", new { canDownload = false })).StatusCode);
         var preview = await client.GetAsync($"/api/client/files/{id}/preview");
         Assert.Equal(HttpStatusCode.OK, preview.StatusCode);
-        Assert.Equal("Private document", await preview.Content.ReadAsStringAsync());
-        Assert.Equal("text/plain", preview.Content.Headers.ContentType!.MediaType);
+        var previewMarkup = await preview.Content.ReadAsStringAsync();
+        Assert.Contains("Private document", previewMarkup);
+        Assert.Contains("class=\"page\"", previewMarkup);
+        Assert.Equal("text/html", preview.Content.Headers.ContentType!.MediaType);
         Assert.Equal(1, fixture.Converter.Calls);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/api/client/files/{id}/download")).StatusCode);
         fixture.Converter.Unavailable = true;
@@ -243,6 +275,7 @@ public class FileFlowTests
     }
 
     private sealed record CreatedFile(int Id);
+    private sealed record ClientFileSummary(int Id, string DisplayName, string? OriginalFileName, long SizeBytes, string ContentType, DateTime CreatedAt, bool CanDownload, List<string> TaskTitles);
     private sealed record ScheduleStatus(bool Enabled);
 
     private sealed class Fixture(WebApplication app, MemoryStore store, FakeLegacyWordPreview converter) : IAsyncDisposable

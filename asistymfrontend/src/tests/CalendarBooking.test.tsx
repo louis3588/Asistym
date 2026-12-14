@@ -19,6 +19,29 @@ test("a client can request a call without creating a booking", async () => {
   }));
 });
 
+test("a client can filter scheduled appointments by type", async () => {
+  jest.spyOn(window, "fetch").mockImplementation(async input => {
+    const path = String(input);
+    if (path === "/api/client/calendar/") {
+      return {
+        ok: true,
+        json: async () => [
+          { id: 7, type: "Call", title: "Progress call", description: "A check-in", startsAt: "2099-01-01T10:00:00Z", endsAt: "2099-01-01T11:00:00Z" },
+          { id: 8, type: "Meeting", title: "Planning meeting", description: "Plan the next step", startsAt: "2099-01-02T10:00:00Z", endsAt: "2099-01-02T11:00:00Z" },
+        ],
+      } as Response;
+    }
+    return { ok: true, json: async () => [] } as Response;
+  });
+
+  render(<CalendarBooking tasks={[]} />);
+  expect(await screen.findByText("Progress call")).toBeInTheDocument();
+  expect(screen.getByText("Planning meeting")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText(/^filter/i), { target: { value: "Call" } });
+  expect(screen.getByText("Progress call")).toBeInTheDocument();
+  expect(screen.queryByText("Planning meeting")).not.toBeInTheDocument();
+});
+
 test("an administrator can schedule an appointment against a pending request", async () => {
   const fetchMock = jest.spyOn(window, "fetch").mockImplementation(async (input, init) => {
     const path = String(input);

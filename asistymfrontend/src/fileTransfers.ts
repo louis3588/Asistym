@@ -5,13 +5,15 @@ export type TransferProgress = {
   total: number | null;
 };
 
-export async function uploadFile(file: File, displayName: string, onProgress: (progress: TransferProgress) => void): Promise<void> {
+export type UploadedFile = { id: number; displayName: string; sizeBytes: number };
+
+export async function uploadFile(file: File, displayName: string, onProgress: (progress: TransferProgress) => void): Promise<UploadedFile> {
   const token = await csrfToken();
   const form = new FormData();
   form.append("file", file);
   form.append("displayName", displayName);
 
-  await new Promise<void>((resolve, reject) => {
+  return new Promise<UploadedFile>((resolve, reject) => {
     const request = new XMLHttpRequest();
     request.open("POST", "/api/admin/files/");
     request.withCredentials = true;
@@ -23,7 +25,13 @@ export async function uploadFile(file: File, displayName: string, onProgress: (p
     request.onerror = () => reject(new Error("Upload failed."));
     request.onabort = () => reject(new Error("Upload cancelled."));
     request.onload = () => {
-      if (request.status >= 200 && request.status < 300) resolve();
+      if (request.status >= 200 && request.status < 300) {
+        try {
+          resolve(JSON.parse(request.responseText) as UploadedFile);
+        } catch {
+          reject(new Error("Upload failed."));
+        }
+      }
       else reject(new Error(request.status === 409 ? "The file storage limit has been reached." : "Upload failed."));
     };
     request.send(form);

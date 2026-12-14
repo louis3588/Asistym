@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { sendRequest } from "../api";
 import { CloudinaryConfig, getBuildCloudinaryConfig, uploadCloudinaryImage } from "../cloudinary";
+import WellnessLoading from "./WellnessLoading";
 
 type AboutDraft = {
   id: number;
@@ -221,7 +222,7 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
 
         <div className={`about-drafts-body${drafts.length === 0 ? " about-drafts-empty" : ""}`}>
           <div className="about-drafts-list" aria-live="polite">
-            {loading && <p>Loading drafts…</p>}
+            {loading && <WellnessLoading label="About drafts" />}
             {error && <p role="alert">{feedback}</p>}
             {!loading && !error && drafts.length === 0 && <p>No drafts saved yet.</p>}
             {!loading && drafts.map(draft => (
