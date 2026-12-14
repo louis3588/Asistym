@@ -302,11 +302,6 @@ namespace AsistymBackend.Migrations
                         .HasMaxLength(254)
                         .HasColumnType("character varying(254)");
 
-                    b.Property<string>("Goals")
-                        .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasMaxLength(2000)
@@ -316,6 +311,9 @@ namespace AsistymBackend.Migrations
                         .IsRequired()
                         .HasMaxLength(120)
                         .HasColumnType("character varying(120)");
+
+                    b.Property<int>("Service")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Status")
                         .IsRequired()

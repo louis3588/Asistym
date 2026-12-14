@@ -59,10 +59,12 @@ function About() {
   return (
     <>
       <PageIntro
-        eyebrow="About Asistym"
-        title="Progress starts with a conversation."
+        eyebrow="Our Approach"
+        title="Simple. Effective. Tried. Tested."
         description="A practical, personal approach to building a life that feels more balanced and intentional."
+        isAboutPage={true}
       />
+      {/* make header fit the size of the page no matter device */}
       <section className="section about-section">
         <div className={`container about-content-grid${hasImage ? " about-content-grid-with-image" : ""}`}>
           {hasImage && (
