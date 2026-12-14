@@ -135,8 +135,6 @@ jobs:
         working-directory: asistymfrontend
       - run: npm run test:integration
         working-directory: asistymfrontend
-        env:
-          CI: true
 
   backend-image:
     name: Publish backend PR image
