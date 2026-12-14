@@ -15,7 +15,10 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="" />
+    <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/integration/ClientFeatures.integration.test.tsx" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -42,61 +45,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.014477938467037" />
-      <entry key="MS500" value="1.428688018317191" />
-      <entry key="S2" value="1.8104442394954297" />
-      <entry key="S5" value="2.0848347861878977" />
-      <entry key="S10" value="2.8489708875389255" />
-      <entry key="S30" value="4.782582564949785" />
-      <entry key="S60" value="5.729428953126441" />
-      <entry key="M2" value="6.3179211006586575" />
-      <entry key="M5" value="6.715011594127749" />
-      <entry key="M10" value="6.85790529117297" />
-      <entry key="M15" value="6.946533189170968" />
-      <entry key="M30" value="7.779742568052614" />
-      <entry key="H1" value="11.365388621734526" />
-      <entry key="H2" value="21.93637359515122" />
-      <entry key="H4" value="50.011678872205536" />
-      <entry key="D1" value="257.3748984220222" />
-      <entry key="W1" value="438.74005123742756" />
+      <entry key="MS100" value="1.0051543723565919" />
+      <entry key="MS500" value="1.406752936923588" />
+      <entry key="S2" value="3.3394473557044595" />
+      <entry key="S5" value="5.34749908667908" />
+      <entry key="S10" value="6.482952506110861" />
+      <entry key="S30" value="7.51413194483767" />
+      <entry key="S60" value="8.252643564129901" />
+      <entry key="M2" value="9.548945364490335" />
+      <entry key="M5" value="12.420338084638527" />
+      <entry key="M10" value="14.798121578386148" />
+      <entry key="M15" value="15.962586602245011" />
+      <entry key="M30" value="17.981780574165608" />
+      <entry key="H1" value="22.051302507696573" />
+      <entry key="H2" value="32.700559477736306" />
+      <entry key="H4" value="60.62897449341874" />
+      <entry key="D1" value="268.19974699754545" />
+      <entry key="W1" value="450.4539018802802" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="8.472057059195905E-214" />
-      <entry key="S30" value="9.462290795920371E-72" />
-      <entry key="S60" value="3.076083678302715E-36" />
-      <entry key="M2" value="1.753876756873959E-18" />
-      <entry key="M5" value="7.899500466394694E-8" />
-      <entry key="M10" value="2.8106050000657675E-4" />
-      <entry key="M15" value="0.004290749985500151" />
-      <entry key="M30" value="0.06550381657201473" />
-      <entry key="H1" value="0.2559371431791246" />
-      <entry key="H2" value="0.5065738776175831" />
-      <entry key="H4" value="0.9231987109654631" />
-      <entry key="D1" value="28.092411800402168" />
-      <entry key="W1" value="63.621742185908595" />
+      <entry key="S10" value="6.93833701886556E-231" />
+      <entry key="S30" value="1.907297606315885E-77" />
+      <entry key="S60" value="4.3672618496214316E-39" />
+      <entry key="M2" value="6.608526196983287E-20" />
+      <entry key="M5" value="2.1283441123485923E-8" />
+      <entry key="M10" value="1.4588845438719933E-4" />
+      <entry key="M15" value="0.002771281326835877" />
+      <entry key="M30" value="0.05264296084792229" />
+      <entry key="H1" value="0.22944054701475253" />
+      <entry key="H2" value="0.47963538609656764" />
+      <entry key="H4" value="0.8983165528263297" />
+      <entry key="D1" value="27.964779211894392" />
+      <entry key="W1" value="63.580368209995065" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5471497216606954" />
-      <entry key="MS500" value="0.964294273837147" />
-      <entry key="S2" value="1.4998605387656472" />
-      <entry key="S5" value="1.926916172588397" />
-      <entry key="S10" value="2.760120572746786" />
-      <entry key="S30" value="4.748667167293984" />
-      <entry key="S60" value="5.711628995823762" />
-      <entry key="M2" value="6.308774801268767" />
-      <entry key="M5" value="6.71128868089379" />
-      <entry key="M10" value="6.856312583473822" />
-      <entry key="M15" value="6.949562228063789" />
-      <entry key="M30" value="7.844536237707801" />
-      <entry key="H1" value="11.620839272473726" />
-      <entry key="H2" value="22.4425880209463" />
-      <entry key="H4" value="50.934530639740125" />
-      <entry key="D1" value="285.4657299586072" />
-      <entry key="W1" value="502.3612909486145" />
+      <entry key="MS100" value="0.8752282555322088" />
+      <entry key="MS500" value="1.3715676505271752" />
+      <entry key="S2" value="3.310281563450598" />
+      <entry key="S5" value="5.323194947038805" />
+      <entry key="S10" value="6.46683221072442" />
+      <entry key="S30" value="7.50756974169932" />
+      <entry key="S60" value="8.249099083055787" />
+      <entry key="M2" value="9.546726492495027" />
+      <entry key="M5" value="12.418537406269815" />
+      <entry key="M10" value="14.79688507730551" />
+      <entry key="M15" value="15.964267058776604" />
+      <entry key="M30" value="18.03371341040215" />
+      <entry key="H1" value="22.28023684684752" />
+      <entry key="H2" value="33.17981938987498" />
+      <entry key="H4" value="61.526935860768994" />
+      <entry key="D1" value="296.1629501896906" />
+      <entry key="W1" value="514.033767522869" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -108,32 +111,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;development&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;npm.start:all.executor&quot;: &quot;Run&quot;,
-    &quot;npm.test.executor&quot;: &quot;Run&quot;,
-    &quot;npm.test:integration.executor&quot;: &quot;Run&quot;,
-    &quot;npm.test:integration:jest.executor&quot;: &quot;Run&quot;,
-    &quot;rider.unittesting.toolwindow.stripe.button.shown&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Jest.Neon-backed client journeys.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "#49 on development",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs.jest.jest_package": "D:/Code/JavaScript/Asistym/asistymfrontend/node_modules/jest",
+    "nodejs_package_manager_path": "npm",
+    "npm.start.executor": "Run",
+    "npm.start:all.executor": "Run",
+    "npm.test.executor": "Run",
+    "npm.test:integration.executor": "Run",
+    "npm.test:integration:jest.executor": "Run",
+    "rider.unittesting.toolwindow.stripe.button.shown": "true",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
   }
-}</component>
-  <component name="RunManager" selected="Jest.Neon-backed client journeys">
+}]]></component>
+  <component name="RunManager" selected="npm.start">
     <configuration name="Neon-backed client journeys" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <jest-package value="$PROJECT_DIR$/../asistymfrontend/node_modules/jest" />
@@ -196,6 +202,16 @@
       <EXTENSION ID="com.jetbrains.rider.docker.debug" isFastModeEnabled="true" isSslEnabled="false" />
       <method v="2" />
     </configuration>
+    <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/../asistymfrontend/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
     <configuration name="start:all" type="js.build_tools.npm" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/../asistymfrontend/package.json" />
       <command value="run" />
@@ -238,6 +254,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="npm.start" />
         <item itemvalue="Jest.Neon-backed client journeys" />
         <item itemvalue="npm.test:integration" />
         <item itemvalue="npm.test:integration:jest" />
@@ -283,7 +300,9 @@
     <MESSAGE value="component cleanup and client settings" />
     <MESSAGE value="vite reconfigure" />
     <MESSAGE value="client settings" />
-    <option name="LAST_COMMIT_MESSAGE" value="client settings" />
+    <MESSAGE value="domratised intergration" />
+    <MESSAGE value="client feature dormatised" />
+    <option name="LAST_COMMIT_MESSAGE" value="client feature dormatised" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
