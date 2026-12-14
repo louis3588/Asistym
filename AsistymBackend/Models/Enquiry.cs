@@ -6,7 +6,7 @@ public class Enquiry
     public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public string ContactPreference { get; set; } = string.Empty;
-    public string Goals { get; set; } = string.Empty;
+    public ServiceProduct Service{ get; set; } = ServiceProduct.Other;
     public string Message { get; set; } = string.Empty;
     public string Status { get; set; } = "New";
     public DateTime CreatedAt { get; set; }
