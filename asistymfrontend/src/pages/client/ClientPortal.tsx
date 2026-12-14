@@ -199,7 +199,7 @@ export default function ClientPortal() {
         )}
         {view === "ready" && work && (
           <>
-            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><button type="button" onClick={() => setFilesOpen(true)}>Shared with you →</button><Link to="/client/settings">Profile settings →</Link></nav>
+            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><Link to="/client/settings">Profile settings →</Link></nav>
             <p role="status">{feedback}</p>
             {scoresError && <p role="alert">Unable to load your score history.</p>}
             {scores && <section className="client-score-section" aria-labelledby="score-history-heading">
