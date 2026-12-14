@@ -4,19 +4,20 @@ import { sendRequest } from "../../api";
 
 function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [isEnterpriseEnquiry, setIsEnterpriseEnquiry] = useState<boolean>(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     setState("sending");
-
+    
     try {
       const response = await sendRequest("/api/enquiries", "POST", {
         name: data.get("name"),
         email: data.get("email"),
         contactPreference: "Email",
-        goals: "",
+        service: data.get( "service"),
         message: data.get("message"),
         consent: data.has("consent"),
         website: data.get("website"),
@@ -30,6 +31,7 @@ function Contact() {
     }
   }
 
+  let nameLabel = isEnterpriseEnquiry ? "Business Name" : "Name";
   return (
     <>
       <PageIntro eyebrow="Get in touch" title="Let’s start a conversation." description="Tell us a little about what you would like to work towards." />
@@ -40,10 +42,17 @@ function Contact() {
             <p className="muted">Your enquiry will be reviewed by the practitioner, who can contact you by email. Please avoid sharing sensitive personal or medical details at this stage.</p>
           </div>
           <form className="enquiry-form" onSubmit={submit}>
-            <label>Name <input name="name" autoComplete="name" maxLength={120} required /></label>
+            <label>{nameLabel} <input name="name" autoComplete="name" maxLength={120} required /></label>
             <label>Email address <input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
             <p>Preferred contact method: Email</p>
             <label>Message <textarea name="message" maxLength={2000} rows={5} required /></label>
+            <label> What service are you interested in?</label>
+              <select name="service" required>
+                <option value="single" onSelect={() => setIsEnterpriseEnquiry(false)}>Single Consultation</option>
+                <option value="1-month" onSelect={() => setIsEnterpriseEnquiry(false)}>1 Month Rolling</option>
+                <option value="3-month" onSelect={() => setIsEnterpriseEnquiry(false)}>3 Month Rolling</option>
+                <option value="enterprise" onSelect={() => setIsEnterpriseEnquiry(true)}>Asistym for Enterprise</option>
+              </select>
             <div className="honeypot" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <label className="check-label"><input type="checkbox" name="consent" required /> I agree to Asistym using these details to respond to my enquiry.</label>
             <button className="button book-button" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"}</button>

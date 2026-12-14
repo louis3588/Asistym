@@ -2,6 +2,27 @@
   background: radial-gradient(ellipse at 85% 15%, #d9ecd2 0, transparent 48%),
     linear-gradient(135deg, #f8fbf6, #edf5e9);
 }
+.about-page-buttons{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.brand-emphasis {
+  padding-top: 5%;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 2em;
+}
+
+.button-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.enterprise-button {
+  padding-top: 2%;
+}
 
 .home-hero .hero-glow {
   right: -8%;
@@ -81,6 +102,13 @@
 .home-pillars .pillar-final:focus-within {
   outline: 3px solid #287f43;
   outline-offset: 4px;
+}
+
+.slogan {
+  color: #287f43;
+  font-weight: bold;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 6rem;
 }
 
 @media (max-width: 900px) {

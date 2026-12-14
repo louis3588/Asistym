@@ -33,7 +33,7 @@ public static partial class AccountEndpoints
         }).AllowAnonymous();
 
         group.MapPost("/login", async (Requests.AccountEndpoints.AccountEndpoints.Credentials request, HttpContext context, IAntiforgery csrf,
-            AsistymDbContext db, IPasswordHasher<User> hasher) =>
+            AsistymDbContext db, IPasswordHasher<User> hasher, TimeProvider clock) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var account = await FindAsync(db, request.Email);
@@ -46,6 +46,10 @@ public static partial class AccountEndpoints
             }
             if (account.SessionVersion == Guid.Empty || (account.Role != "Admin" && account.Role != "Client"))
                 return Results.Unauthorized();
+
+            account.LastLogin = clock.GetUtcNow().UtcDateTime;
+            await db.SaveChangesAsync(context.RequestAborted);
+
             var claims = new[] { new Claim(ClaimTypes.NameIdentifier, account.Id.ToString()),
                 new Claim(ClaimTypes.Role, account.Role), new Claim("session_version", account.SessionVersion.ToString()) };
             await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,

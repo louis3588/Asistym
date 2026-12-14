@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import PageIntro from "../../components/PageIntro";
+import {useState} from "react";
 
 function Services() {
+  const [selectedService, setSelectedService] = useState("");
   const services = [
     {
       name: "Single consultation",
@@ -16,6 +18,7 @@ function Services() {
       text: "A longer commitment with space to build momentum and review your progress.",
     },
   ];
+  
   return (
     <>
       <PageIntro
