@@ -17,7 +17,7 @@ function Contact() {
         name: data.get("name"),
         email: data.get("email"),
         contactPreference: "Email",
-        service: data.get( "service"),
+        service: Number(data.get("service")),
         message: data.get("message"),
         consent: data.has("consent"),
         website: data.get("website"),
@@ -46,13 +46,21 @@ function Contact() {
             <label>Email address <input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
             <p>Preferred contact method: Email</p>
             <label>Message <textarea name="message" maxLength={2000} rows={5} required /></label>
-            <label> What service are you interested in?</label>
-              <select name="service" required>
-                <option value="single" onSelect={() => setIsEnterpriseEnquiry(false)}>Single Consultation</option>
-                <option value="1-month" onSelect={() => setIsEnterpriseEnquiry(false)}>1 Month Rolling</option>
-                <option value="3-month" onSelect={() => setIsEnterpriseEnquiry(false)}>3 Month Rolling</option>
-                <option value="enterprise" onSelect={() => setIsEnterpriseEnquiry(true)}>Asistym for Enterprise</option>
-              </select>
+            <label htmlFor="service-product">What service are you interested in?</label>
+            <select
+              id="service-product"
+              name="service"
+              required
+              defaultValue=""
+              onChange={event => setIsEnterpriseEnquiry(event.target.value === "3")}
+            >
+              <option value="" disabled>Select a service</option>
+              <option value="4">Single consultation</option>
+              <option value="0">1 Month Rolling</option>
+              <option value="1">3 Month Rolling</option>
+              <option value="2">6 Month Commitment</option>
+              <option value="3">Asistym for Enterprise</option>
+            </select>
             <div className="honeypot" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <label className="check-label"><input type="checkbox" name="consent" required /> I agree to Asistym using these details to respond to my enquiry.</label>
             <button className="button book-button" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"}</button>

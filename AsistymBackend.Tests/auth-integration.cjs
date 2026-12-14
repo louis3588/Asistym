@@ -159,7 +159,7 @@ function client() {
         await waitForOutput(server, 'Application started');
         const first = client();
         let token = await first.token();
-        const enquiry = { name: 'Test Visitor', email: 'visitor@example.invalid', contactPreference: 'Email', goals: '', message: 'A test enquiry', consent: true, website: '' };
+        const enquiry = { name: 'Test Visitor', email: 'visitor@example.invalid', contactPreference: 'Email', service: 4, message: 'A test enquiry', consent: true, website: '' };
         assert.equal((await first.request('POST', '/api/enquiries', enquiry)).status, 400);
         assert.equal((await first.request('POST', '/api/enquiries', { ...enquiry, consent: false }, token)).status, 400);
         assert.equal((await first.request('POST', '/api/enquiries', enquiry, token)).status, 201);

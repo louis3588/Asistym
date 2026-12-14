@@ -16,11 +16,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../AsistymBackend.Tests/auth-integration.cjs" beforeDir="false" afterPath="$PROJECT_DIR$/../AsistymBackend.Tests/auth-integration.cjs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/AsistymDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Models/Enquiry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/Enquiry.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Security/EnquiryEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Security/EnquiryEndpoints.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Security/Requests/EnquiryEndpoints/SubmitRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Security/Requests/EnquiryEndpoints/SubmitRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Contact.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Contact.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,7 +133,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "#49 on development",
+    "git-widget-placeholder": "#52 on development",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",

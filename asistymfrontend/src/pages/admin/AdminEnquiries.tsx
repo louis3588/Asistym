@@ -7,9 +7,16 @@ import DashboardStorage from "../../components/DashboardStorage";
 import AboutDraftsOverlay from "../../components/AboutDraftsOverlay";
 import WellnessLoading from "../../components/WellnessLoading";
 
-type Enquiry = { id: number; name: string; email: string; goals: string; message: string; status: string; createdAt: string };
+type Enquiry = { id: number; name: string; email: string; service: number; message: string; status: string; createdAt: string };
 type EnquiryThread = { enquiry: { id: number; name: string; email: string; message: string; createdAt: string }; replies: { id: number; content: string; createdAt: string }[] };
 const statuses = ["New", "Under review", "Consultation requested", "Accepted", "Declined", "Converted to client", "Closed"];
+const serviceProducts: Record<number, string> = {
+  0: "1 Month Rolling",
+  1: "3 Month Rolling",
+  2: "6 Month Commitment",
+  3: "Asistym for Enterprise",
+  4: "Single consultation",
+};
 
 export default function AdminEnquiries() {
   const [items, setItems] = useState<Enquiry[]>([]);
@@ -208,7 +215,7 @@ export default function AdminEnquiries() {
             </header>
             <div className="enquiry-details-body">
               <p className="enquiry-date">Received {new Date(enquiry.createdAt).toLocaleString()}</p>
-              {enquiry.goals && <div><strong>Goals</strong><p>{enquiry.goals}</p></div>}
+              <div><strong>Service product</strong><p>{serviceProducts[enquiry.service] ?? "Other"}</p></div>
               <div className="enquiry-conversation"><strong>Conversation</strong>{threadLoading && <WellnessLoading label="conversation" />}{!threadLoading && thread && <div className="enquiry-chat" aria-live="polite"><article className="enquiry-chat-bubble enquiry-chat-client"><span>{thread.enquiry.name}</span><p>{thread.enquiry.message}</p><time>{new Date(thread.enquiry.createdAt).toLocaleString()}</time></article>{thread.replies.map(reply => <article className="enquiry-chat-bubble enquiry-chat-admin" key={reply.id}><span>Daniel</span><p>{reply.content}</p><time>{new Date(reply.createdAt).toLocaleString()}</time></article>)}</div>}</div>
               <div className="enquiry-details-actions">
                 <a className="button" href={`mailto:${encodeURIComponent(enquiry.email)}?subject=${encodeURIComponent("Your Asistym enquiry")}`}>Reply via email</a>

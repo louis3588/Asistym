@@ -12,6 +12,7 @@ test("a failed CSRF request preserves the enquiry and a retry can succeed", asyn
   fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Test Visitor" } });
   fireEvent.change(screen.getByLabelText(/^email address/i), { target: { value: "visitor@example.invalid" } });
   fireEvent.change(screen.getByLabelText(/^message/i), { target: { value: "A test enquiry" } });
+  fireEvent.change(screen.getByLabelText(/what service are you interested in/i), { target: { value: "4" } });
   fireEvent.click(screen.getByLabelText(/i agree/i));
   fireEvent.click(screen.getByRole("button", { name: /send enquiry/i }));
 
@@ -35,6 +36,7 @@ test("a rejected enquiry keeps the visitor's entered details", async () => {
   fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Test Visitor" } });
   fireEvent.change(screen.getByLabelText(/^email address/i), { target: { value: "visitor@example.invalid" } });
   fireEvent.change(screen.getByLabelText(/^message/i), { target: { value: "Please contact me" } });
+  fireEvent.change(screen.getByLabelText(/what service are you interested in/i), { target: { value: "4" } });
   fireEvent.click(screen.getByLabelText(/i agree/i));
   fireEvent.click(screen.getByRole("button", { name: /send enquiry/i }));
 

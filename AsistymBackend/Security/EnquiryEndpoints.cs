@@ -23,7 +23,7 @@ public static partial class EnquiryEndpoints
             var service = request.Service;
             var message = request.Message?.Trim() ?? "";
 
-            if (name.Length is < 1 or > 120 || email.Length is < 1 or > 254 ||
+            if (!Enum.IsDefined(service) || name.Length is < 1 or > 120 || email.Length is < 1 or > 254 ||
                 !new EmailAddressAttribute().IsValid(email) || request.ContactPreference != "Email" ||
                 message.Length is < 1 or > 2000 || !request.Consent ||
                 !string.IsNullOrEmpty(request.Website))
