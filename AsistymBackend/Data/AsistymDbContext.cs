@@ -160,6 +160,7 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.Property(e => e.Status).HasMaxLength(32).IsRequired();
             entity.HasIndex(e => e.CreatedAt);
         });
+        //TODO//
 
         modelBuilder.Entity<EnquiryReply>(entity =>
         {
