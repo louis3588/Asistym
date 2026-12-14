@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import ClientPortal from "../pages/client/ClientPortal";
 
-jest.setTimeout(60000);
+// jest.setTimeout(60000);
 //
 // describe("Neon-backed client journeys", () => {
 //   const client = createIntegrationClient();
