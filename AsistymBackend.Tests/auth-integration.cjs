@@ -178,6 +178,12 @@ function client() {
         response = await first.request('POST', '/api/auth/login', { email, password: newPassword }, token);
         assert.equal(response.status, 200);
         assert.equal(JSON.parse(response.body).passwordChangeRequired, false);
+        const lastLogin = run(pg('psql'), [
+            '-h', '127.0.0.1', '-p', String(dbPort), '-U', 'catalystic_test',
+            '-d', 'catalystic_auth_test', '-tAc',
+            `SELECT "LastLogin" IS NOT NULL FROM "Users" WHERE "Email" = '${email}'`,
+        ]).trim();
+        assert.equal(lastLogin, 't', 'successful login must persist LastLogin');
         const received = await first.request('GET', '/api/admin/enquiries/');
         assert.equal(received.status, 200);
         const enquiries = JSON.parse(received.body);

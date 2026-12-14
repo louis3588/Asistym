@@ -27,5 +27,5 @@ public class User
     public bool IsPhoneNumberVerified {get; set;}
     public string? ConfirmationTokenHash { get; set; }= string.Empty;
     public DateTime? ConformationTokenExpiry { get; set; }
-    public DateTime? LastLogin { get; set; }= DateTime.MinValue;
+    public DateTime? LastLogin { get; set; }
 }
