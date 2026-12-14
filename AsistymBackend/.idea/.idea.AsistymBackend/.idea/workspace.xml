@@ -16,8 +16,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../.github/workflows/main.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../.github/workflows/main.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/integration/ClientFeatures.integration.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/integration/ClientFeatures.integration.test.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,23 +49,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000002087929399" />
-      <entry key="MS500" value="1.150828259455775" />
-      <entry key="S2" value="3.532314486134354" />
-      <entry key="S5" value="9.538762551169484" />
-      <entry key="S10" value="16.55542703464227" />
-      <entry key="S30" value="28.202347267693256" />
-      <entry key="S60" value="34.253462554900494" />
-      <entry key="M2" value="38.6948393461678" />
-      <entry key="M5" value="42.17769751583145" />
-      <entry key="M10" value="43.53017926855685" />
-      <entry key="M15" value="44.00633792700878" />
-      <entry key="M30" value="44.49608152979476" />
-      <entry key="H1" value="44.74902339839595" />
-      <entry key="H2" value="45.179017859553795" />
-      <entry key="H4" value="52.6844362737477" />
-      <entry key="D1" value="207.01884820274034" />
-      <entry key="W1" value="322.014106396827" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0003705649956187" />
+      <entry key="S2" value="1.2706068827674653" />
+      <entry key="S5" value="2.4312840478238478" />
+      <entry key="S10" value="3.7831202770029115" />
+      <entry key="S30" value="5.584426925794341" />
+      <entry key="S60" value="6.604530527762432" />
+      <entry key="M2" value="10.715657370490652" />
+      <entry key="M5" value="24.684586483234778" />
+      <entry key="M10" value="36.153110300306835" />
+      <entry key="M15" value="41.42538004719707" />
+      <entry key="M30" value="47.649427234991606" />
+      <entry key="H1" value="51.174355099170405" />
+      <entry key="H2" value="53.34061282664976" />
+      <entry key="H4" value="61.61079522541034" />
+      <entry key="D1" value="216.33555494486217" />
+      <entry key="W1" value="331.86275093768273" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -75,35 +75,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="5.446997298192149E-169" />
-      <entry key="M5" value="1.480777120975363E-67" />
-      <entry key="M10" value="1.0113217981214252E-33" />
-      <entry key="M15" value="1.9453835172280284E-22" />
-      <entry key="M30" value="3.986701655933465E-11" />
-      <entry key="H1" value="2.7083242157853643E-5" />
-      <entry key="H2" value="0.03652562683528494" />
-      <entry key="H4" value="1.5629440933944967" />
-      <entry key="D1" value="37.87534703476273" />
-      <entry key="W1" value="65.68132137325532" />
+      <entry key="M2" value="5.194845754156664E-170" />
+      <entry key="M5" value="5.78436772865024E-68" />
+      <entry key="M10" value="6.32080609528013E-34" />
+      <entry key="M15" value="1.422090706132613E-22" />
+      <entry key="M30" value="3.4085900324053763E-11" />
+      <entry key="H1" value="2.5042701070472416E-5" />
+      <entry key="H2" value="0.03512270338981051" />
+      <entry key="H4" value="1.5326344127889568" />
+      <entry key="D1" value="37.75192854264679" />
+      <entry key="W1" value="65.65070351850014" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460596237606449" />
-      <entry key="MS500" value="1.1381662092650633" />
-      <entry key="S2" value="3.5227987257195332" />
-      <entry key="S5" value="9.528493687770384" />
-      <entry key="S10" value="16.54633075721274" />
-      <entry key="S30" value="28.19552409254059" />
-      <entry key="S60" value="34.24681911327184" />
-      <entry key="M2" value="38.689349918221914" />
-      <entry key="M5" value="42.174576323212484" />
-      <entry key="M10" value="43.52841194963807" />
-      <entry key="M15" value="44.00510894737103" />
-      <entry key="M30" value="44.495440341391856" />
-      <entry key="H1" value="44.748722879533794" />
-      <entry key="H2" value="45.21534938842958" />
-      <entry key="H4" value="54.24674989048858" />
-      <entry key="D1" value="244.8920996378589" />
-      <entry key="W1" value="387.6949142177145" />
+      <entry key="MS100" value="3.588787907149952E-7" />
+      <entry key="MS500" value="0.0514609005979769" />
+      <entry key="S2" value="0.6453043980443159" />
+      <entry key="S5" value="1.9328040562097115" />
+      <entry key="S10" value="3.4073960357976083" />
+      <entry key="S30" value="5.407108531389157" />
+      <entry key="S60" value="6.506738209324459" />
+      <entry key="M2" value="10.66370892950044" />
+      <entry key="M5" value="24.662115676740637" />
+      <entry key="M10" value="36.14125582150204" />
+      <entry key="M15" value="41.41728632125959" />
+      <entry key="M30" value="47.645266648720195" />
+      <entry key="H1" value="51.17226728597109" />
+      <entry key="H2" value="53.37464297260885" />
+      <entry key="H4" value="63.14235819304265" />
+      <entry key="D1" value="254.08531915081073" />
+      <entry key="W1" value="397.51293034730446" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -130,6 +130,7 @@
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs.jest.jest_package": "",
     "nodejs_package_manager_path": "npm",
     "npm.start:all.executor": "Run",
     "npm.test.executor": "Run",
@@ -140,7 +141,18 @@
     "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
   }
 }]]></component>
-  <component name="RunManager" selected="npm.start:all">
+  <component name="RunManager" selected="npm.test:integration">
+    <configuration name="Neon-backed client journeys" type="JavaScriptTestRunnerJest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <working-dir value="$PROJECT_DIR$/../asistymfrontend" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/../asistymfrontend/src/integration/ClientFeatures.integration.test.tsx" />
+      <test-names>
+        <test-name value="Neon-backed client journeys" />
+      </test-names>
+      <method v="2" />
+    </configuration>
     <configuration name="AsistymBackend: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/AsistymBackend.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net10.0" />
@@ -234,6 +246,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="npm.test:integration" />
+        <item itemvalue="Jest.Neon-backed client journeys" />
         <item itemvalue="npm.test:integration:jest" />
         <item itemvalue="npm.test" />
       </list>
@@ -270,7 +283,8 @@
     <MESSAGE value="about practitioner and restructure" />
     <MESSAGE value="resolved backend api mismatch" />
     <MESSAGE value="about practitioner drafts" />
-    <option name="LAST_COMMIT_MESSAGE" value="about practitioner drafts" />
+    <MESSAGE value="removed ci" />
+    <option name="LAST_COMMIT_MESSAGE" value="removed ci" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
