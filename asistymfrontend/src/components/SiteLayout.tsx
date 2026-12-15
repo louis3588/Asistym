@@ -117,8 +117,8 @@ function Footer() {
         <div className="footer-intro">
           <Brand />
           <p>
-            A more intentional approach to men’s wellbeing, built around the
-            life you want to lead.
+            A more intentional approach to wellbeing, built around the life you
+            want to lead.
           </p>
         </div>
         <div className="footer-links">

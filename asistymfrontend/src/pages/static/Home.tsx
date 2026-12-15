@@ -1,20 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
-import {
-  BicepsFlexed,
-  Brain,
-  HeartHandshake,
-  PoundSterling,
-  Repeat2,
-  UsersRound,
-  Utensils,
-} from "lucide-react";
 import SectionHeading from "../../components/SectionHeading";
 import "../../styles/home.css";
-
-const navToServices = () => {
-  window.location.assign("/services")
-}
 
 function Home() {
   const page = useRef<HTMLDivElement>(null);
@@ -47,22 +34,23 @@ function Home() {
               {/*todo: finish off styling for foundations that last */}
               <img className="hero-wordmark" src={`${process.env.PUBLIC_URL}/brand/svg/asistym-header-black.svg`} alt="Asistym" />
             </h1>
-            <h2 className="slogan">Foundations That Last</h2>
+            <h2 className="slogan">Build foundations that last</h2>
             <div className="button-area">
               <div className="hero-actions">
                 <Link className="button" to="/service">
                   Our Services
                 </Link>
-                <Link className="text-link" to="/contact">
-                  Book a Discovery call
-                </Link>
+                <div className="discovery-slot">
+                  <Link className="text-link" to="/contact">
+                    Book a Discovery call
+                  </Link>
+                  <div className="enterprise-button">
+                    <Link className="button" to="/contact">Discover Asistym for Enterprise</Link>
+                  </div>
+                </div>
                 <Link className="button" to="/client">
                   Client Portal
                 </Link>
-              </div>
-              {/* edit positioning for button*/}
-              <div className="enterprise-button">
-                <Link className="button" to="/contact">Discover Asistym for Enterprise</Link>
               </div>
             </div>
             <div className="hero-caption">
@@ -85,7 +73,7 @@ function Home() {
           </div>
           <div className="intro-copy">
             <p className="brand-emphasis">
-              We teach you how to get REALLY good at it
+              We teach you how to get <em>really good at it.</em>
             </p>
             <Link className="button" to="/about">
               Get to know Asistym
@@ -99,38 +87,42 @@ function Home() {
           <div>
             <SectionHeading
               eyebrow="Our Approach"
-              title="A little structure. A lot of possibility."
+              title={<>A little structure. A lot of <em>possibility.</em></>}
             />
             <Link className="button button-outline" to="/about">
               Discover our approach
             </Link>
           </div>
           <div className="journey-steps">
-            <p>
-              Your wellness consists of more than your physical and mental health. </p>
-            <p>
-              Our work is built on the idea that there are 7 different pillars of wellbeing that contribute to your overall wellness.
-              When even one area is neglected it can affect everything else.
-              We help people become self sufficient in developing and maintaining all 7 pillars with one simple framework.
-            </p>
+            <article className="journey-card">
+              <p>Your wellness consists of more than your physical and mental health.</p>
+            </article>
+            <article className="journey-card">
+              <p>Our work is built on the idea that there are 7 different pillars of wellbeing that contribute to your overall wellness.</p>
+            </article>
+            <article className="journey-card">
+              <p>When even one area is neglected it can affect everything else. We help people become self sufficient in developing and maintaining all 7 pillars with one simple framework.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="statement-section">
-        <div className="container statement-inner">
-          <span className="eyebrow">
-            <span aria-hidden="true" />
-            Progress with purpose
-          </span>
-          <p>
-            It’s not about becoming someone else.
-            <br />
-            <em>It’s about becoming more yourself.</em>
-          </p>
-          <Link className="button" to="/contact">
-            Start a conversation
-          </Link>
+      <section className="statement-section-wrap">
+        <div className="statement-section">
+          <div className="container statement-inner">
+            <span className="eyebrow">
+              <span aria-hidden="true" />
+              Progress with purpose
+            </span>
+            <p>
+              It’s not about becoming someone else.
+              <br />
+              <em>It’s about becoming more yourself.</em>
+            </p>
+            <Link className="button" to="/contact">
+              Start a conversation
+            </Link>
+          </div>
         </div>
       </section>
 
