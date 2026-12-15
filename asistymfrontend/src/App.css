@@ -1109,6 +1109,11 @@ body {
   color: #10200d;
 }
 
+.main-nav .button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 #main-content :focus-visible {
   outline-color: #176b18;
 }
@@ -1431,9 +1436,7 @@ body {
   50% { opacity: 1; }
 }
 
-.main-nav > .button + .button {
-  margin-left: -20px;
-}
+.main-nav > .button + .button { margin-left: 0; }
 
 .contact-grid {
   grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
