@@ -17,29 +17,11 @@
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/AsistymDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Models/Enquiry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/Enquiry.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Security/EnquiryEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Security/EnquiryEndpoints.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Security/Requests/EnquiryEndpoints/SubmitRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Security/Requests/EnquiryEndpoints/SubmitRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/App.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Contact.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Contact.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Services.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Services.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/Contact.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/Contact.test.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="TypeScript File" />
-      </list>
-    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -50,39 +32,36 @@
     &quot;assignee&quot;: &quot;louis3588&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/louis3588/Asistym.git",
-    "accountId": "4a470276-c5f7-4d6e-b1d4-2568744cf583"
-  },
-  "editorReviewEnabled": false
-}]]></component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/louis3588/Asistym.git&quot;,
+    &quot;accountId&quot;: &quot;4a470276-c5f7-4d6e-b1d4-2568744cf583&quot;
+  }
+}</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/bin/Debug/net10.0/CatalyticBackend.deps.json" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/bin/coverage-source-check/sources/CatalysticBackend/Data/CatalysticDbContext.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/bin/coverage-source-check/sources/CatalysticBackend/Security/EnquiryEndpoints.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://D:/Code/JavaScript/Asistym/AsistymBackend/Security/EnquiryEndpoints.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../.npm-cache/_npx/33c29b387f246335/package-lock.json" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://D:/Code/JavaScript/Asistym/AsistymBackend/Security/FileEndpoints.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000004656613" />
-      <entry key="MS500" value="1.0136023525515019" />
-      <entry key="S2" value="1.3415100641885989" />
-      <entry key="S5" value="1.650670927720967" />
-      <entry key="S10" value="1.8066417592221264" />
-      <entry key="S30" value="1.930879716097877" />
-      <entry key="S60" value="1.964821079837022" />
-      <entry key="M2" value="1.9822530630326503" />
-      <entry key="M5" value="1.9928643547504206" />
-      <entry key="M10" value="1.9993279137995312" />
-      <entry key="M15" value="2.039954688919559" />
-      <entry key="M30" value="2.7536353873909225" />
-      <entry key="H1" value="11.20556217936592" />
-      <entry key="H2" value="69.85211921951094" />
-      <entry key="H4" value="223.41192193987487" />
-      <entry key="D1" value="783.6877928762194" />
-      <entry key="W1" value="1113.788982372654" />
+      <entry key="MS100" value="1.000936781366696" />
+      <entry key="MS500" value="1.2518760935912696" />
+      <entry key="S2" value="2.139621192455131" />
+      <entry key="S5" value="3.409998481274349" />
+      <entry key="S10" value="4.827296618985068" />
+      <entry key="S30" value="6.9763780818734755" />
+      <entry key="S60" value="7.864366044289831" />
+      <entry key="M2" value="8.395910419720877" />
+      <entry key="M5" value="8.748851062810784" />
+      <entry key="M10" value="8.872766513460832" />
+      <entry key="M15" value="8.914822193161909" />
+      <entry key="M30" value="9.001120175029294" />
+      <entry key="H1" value="11.279334874606056" />
+      <entry key="H2" value="26.582466349741853" />
+      <entry key="H4" value="60.7452205109259" />
+      <entry key="D1" value="259.459218191074" />
+      <entry key="W1" value="416.3203502725605" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -90,37 +69,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="2.4315805095880304E-185" />
-      <entry key="S60" value="1.0609959854935243E-92" />
-      <entry key="M2" value="3.103002378701946E-46" />
-      <entry key="M5" value="2.889603545896709E-18" />
-      <entry key="M10" value="6.694680765908633E-9" />
-      <entry key="M15" value="9.376167778224553E-6" />
-      <entry key="M30" value="0.0161928644629383" />
-      <entry key="H1" value="0.9333558902231198" />
-      <entry key="H2" value="8.54086559113034" />
-      <entry key="H4" value="27.57609438142355" />
-      <entry key="D1" value="97.65949338247577" />
-      <entry key="W1" value="151.06940046861675" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="2.3249703522420666E-234" />
+      <entry key="M5" value="1.0534011772614678E-93" />
+      <entry key="M10" value="8.529850510579155E-47" />
+      <entry key="M15" value="3.741449891049611E-31" />
+      <entry key="M30" value="1.7483609068648353E-15" />
+      <entry key="H1" value="1.7935328196797797E-7" />
+      <entry key="H2" value="0.002972364156065518" />
+      <entry key="H4" value="0.44585702349529743" />
+      <entry key="D1" value="30.73019496288807" />
+      <entry key="W1" value="63.74875314287783" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.23815949951098433" />
-      <entry key="MS500" value="0.7505892623535644" />
-      <entry key="S2" value="1.014741146975165" />
-      <entry key="S5" value="1.3429453412408476" />
-      <entry key="S10" value="1.5950438889277234" />
-      <entry key="S30" value="1.842991953654641" />
-      <entry key="S60" value="1.9183520980179383" />
-      <entry key="M2" value="1.9583573264491667" />
-      <entry key="M5" value="1.9831433695082943" />
-      <entry key="M10" value="1.9944379234944998" />
-      <entry key="M15" value="2.0366848481040773" />
-      <entry key="M30" value="2.7680495454941605" />
-      <entry key="H1" value="12.135745478676066" />
-      <entry key="H2" value="78.38095022960363" />
-      <entry key="H4" value="250.96757595626102" />
-      <entry key="D1" value="881.3359799904048" />
-      <entry key="W1" value="1264.856160804722" />
+      <entry key="MS100" value="0.9403967971349971" />
+      <entry key="MS500" value="1.2360115047399134" />
+      <entry key="S2" value="2.132562197258682" />
+      <entry key="S5" value="3.4052400613048257" />
+      <entry key="S10" value="4.823730068857365" />
+      <entry key="S30" value="6.9745389056016265" />
+      <entry key="S60" value="7.863304725503785" />
+      <entry key="M2" value="8.395336478205659" />
+      <entry key="M5" value="8.748609861154623" />
+      <entry key="M10" value="8.872643860305152" />
+      <entry key="M15" value="8.91473995854238" />
+      <entry key="M30" value="9.001077891332736" />
+      <entry key="H1" value="11.279290466516471" />
+      <entry key="H2" value="26.58533697346011" />
+      <entry key="H4" value="61.19079254650653" />
+      <entry key="D1" value="290.1876745140944" />
+      <entry key="W1" value="480.06859869097525" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -132,31 +111,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "development",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "npm.start:all.executor": "Run",
-    "npm.test.executor": "Run",
-    "npm.test:integration.executor": "Run",
-    "npm.test:integration:jest.executor": "Run",
-    "rider.unittesting.toolwindow.stripe.button.shown": "true",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.start:all.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test:integration.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test:integration:jest.executor&quot;: &quot;Run&quot;,
+    &quot;rider.unittesting.toolwindow.stripe.button.shown&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="npm.start:all">
     <configuration name="AsistymBackend: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/AsistymBackend.csproj" />
@@ -291,11 +270,7 @@
     <MESSAGE value="admin side object handling" />
     <MESSAGE value="client management modal redesign" />
     <MESSAGE value="document preview render stream" />
-    <MESSAGE value="services as a part of enquiries" />
-    <MESSAGE value="intergration error fix" />
-    <MESSAGE value="restyled homepage" />
-    <MESSAGE value="about page cards and anchors" />
-    <option name="LAST_COMMIT_MESSAGE" value="about page cards and anchors" />
+    <option name="LAST_COMMIT_MESSAGE" value="document preview render stream" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

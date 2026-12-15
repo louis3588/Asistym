@@ -1,0 +1,56 @@
+name: Deploy Cloudflare production
+
+on:
+  workflow_run:
+    workflows: ["Build, test and coverage"]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-api:
+    name: Deploy API Worker and container
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Confirm the workflow built current master
+        run: |
+          git fetch --no-tags origin master
+          test "$(git rev-parse FETCH_HEAD)" = "$RUN_SHA"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Cloudflare tooling
+        working-directory: cloudflare/backend
+        run: npm ci
+
+      - name: Build backend image
+        run: docker build --tag "asistym-backend:$RUN_SHA" ./AsistymBackend
+
+      - name: Push backend image to Cloudflare registry
+        run: ./cloudflare/backend/node_modules/.bin/cf containers push --tag "asistym-backend:$RUN_SHA"
+
+      - name: Deploy API Worker
+        working-directory: cloudflare/backend
+        env:
+          ASISTYM_IMAGE: registry.cloudflare.com/${{ vars.CLOUDFLARE_ACCOUNT_ID }}/asistym-backend:${{ github.event.workflow_run.head_sha }}
+        run: ./node_modules/.bin/cf deploy --tag "$RUN_SHA" --message "Deploy $RUN_SHA" --force
