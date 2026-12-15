@@ -7,8 +7,8 @@ import DashboardStorage from "../../components/DashboardStorage";
 import AboutDraftsOverlay from "../../components/AboutDraftsOverlay";
 import WellnessLoading from "../../components/WellnessLoading";
 
-type Enquiry = { id: number; name: string; email: string; service: number; message: string; status: string; createdAt: string };
-type EnquiryThread = { enquiry: { id: number; name: string; email: string; message: string; createdAt: string }; replies: { id: number; content: string; createdAt: string }[] };
+type Enquiry = { id: number; name: string; email: string; phoneNumber?: string | null; service: number; message: string; status: string; createdAt: string };
+type EnquiryThread = { enquiry: { id: number; name: string; email: string; phoneNumber?: string | null; message: string; createdAt: string }; replies: { id: number; content: string; createdAt: string }[] };
 const statuses = ["New", "Under review", "Consultation requested", "Accepted", "Declined", "Converted to client", "Closed"];
 const serviceProducts: Record<number, string> = {
   0: "1 Month Rolling",
@@ -191,7 +191,7 @@ export default function AdminEnquiries() {
           <caption className="sr-only">Enquiries</caption>
           <thead><tr><th scope="col">Enquirer</th><th scope="col">Received</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
           <tbody>{items.map(item => <tr key={item.id}>
-            <th scope="row"><strong>{item.name}</strong><span className="enquiry-contact">{item.email}</span></th>
+            <th scope="row"><strong>{item.name}</strong><span className="enquiry-contact">{item.email}</span>{item.phoneNumber && <span className="enquiry-contact">{item.phoneNumber}</span>}</th>
             <td className="enquiry-date">{new Date(item.createdAt).toLocaleString()}</td>
             <td>
               <label className="sr-only" htmlFor={`enquiry-status-${item.id}`}>Change status for {item.name}</label>
@@ -210,7 +210,7 @@ export default function AdminEnquiries() {
         return <div className="enquiry-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedEnquiryId(null); }}>
           <section className="enquiry-details-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-details-heading">
             <header className="enquiry-details-heading">
-              <div><span className="admin-eyebrow">ENQUIRY DETAILS</span><h2 id="enquiry-details-heading">{enquiry.name}</h2><p>{enquiry.email}</p></div>
+              <div><span className="admin-eyebrow">ENQUIRY DETAILS</span><h2 id="enquiry-details-heading">{enquiry.name}</h2><p>{enquiry.email}{enquiry.phoneNumber && ` · ${enquiry.phoneNumber}`}</p></div>
               <button type="button" className="enquiry-modal-close" onClick={() => { setSelectedEnquiryId(null); setThread(null); }} aria-label="Close enquiry details"><X size={20} aria-hidden="true" /></button>
             </header>
             <div className="enquiry-details-body">
