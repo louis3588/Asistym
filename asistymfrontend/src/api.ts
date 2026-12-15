@@ -18,7 +18,7 @@ export async function sendRequest(path: string, method: string, body: unknown): 
     headers: { "Content-Type": "application/json", "X-CSRF-TOKEN": token },
     body: JSON.stringify(body),
   });
-  if (response.ok && path === "/api/auth/logout") notifySessionChanged();
+  if (response.ok && (path === "/api/auth/login" || path === "/api/auth/logout")) notifySessionChanged();
   return response;
 }
 
