@@ -5,6 +5,7 @@ const frontendDirectory = path.resolve(__dirname, "..");
 const viteBinary = path.join(frontendDirectory, "node_modules", "vite", "bin", "vite.js");
 const jestBinary = path.join(frontendDirectory, "node_modules", "jest", "bin", "jest.js");
 const children = [];
+let shuttingDown = false;
 
 function start(command, argumentsList, environment) {
   const child = spawn(command, argumentsList, {
@@ -39,6 +40,7 @@ async function waitFor(url, name, child, timeoutMs = 120000) {
 }
 
 function stopChildren() {
+  shuttingDown = true;
   for (const child of children) {
     if (!child.killed) child.kill("SIGTERM");
   }
@@ -57,7 +59,10 @@ async function run() {
     ASISTYM_BACKEND_PROFILE: "https",
   });
   backend.on("exit", code => {
-    if (code && !process.exitCode) process.exitCode = code;
+    // A non-zero exit during normal cleanup is expected: the wrapper receives
+    // SIGTERM after Jest has completed and reports that signal as its exit
+    // status. It must not overwrite a successful Jest result 
+    if (!shuttingDown && code && !process.exitCode) process.exitCode = code;
   });
 
   const frontend = start(process.execPath, [viteBinary, "--host", "127.0.0.1", "--port", "3000"], {
@@ -67,7 +72,7 @@ async function run() {
     ASISTYM_FRONTEND_API_TARGET: "https://localhost:7216",
   });
   frontend.on("exit", code => {
-    if (code && !process.exitCode) process.exitCode = code;
+    if (!shuttingDown && code && !process.exitCode) process.exitCode = code;
   });
 
   await waitFor("http://127.0.0.1:5031/api/about", "the test backend", backend);
