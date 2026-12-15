@@ -3,9 +3,10 @@
 public class AboutAdminRecord
 {
     public int Id { get; set; }
-    public string? Title { get; set; }
-    public string Description { get; set; } = string.Empty;
-    public string? ImageUrl { get; set; }
-    public DateTime Created { get; set; }
-    public bool IsPinned { get; set; } = false;
+    public string Subheader { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public int Position { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+    public bool IsPublic { get; set; }
 }

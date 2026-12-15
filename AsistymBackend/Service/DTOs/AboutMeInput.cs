@@ -1,7 +1,9 @@
 ﻿namespace AsistymBackend.Service.DTOs;
 
 public sealed record AboutMeInput(
-    string? Title,
+    string? Subheader,
     string? Description,
-    string? ImageUrl,
-    bool IsPinned);
+    int Position,
+    bool IsPublic);
+
+public sealed record AboutMeReorderInput(IReadOnlyList<int> Ids);

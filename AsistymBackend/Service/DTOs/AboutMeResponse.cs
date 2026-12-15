@@ -2,8 +2,9 @@
 
 public sealed record AboutMeResponse(
     int Id,
-    string? Title,
-    string Description,
-    string? ImageUrl,
-    bool IsPinned,
-    DateTime CreatedAt);
+    string Subheader,
+    string? Description,
+    int Position,
+    DateTime CreatedAt,
+    DateTime UpdatedAt,
+    bool IsPublic);

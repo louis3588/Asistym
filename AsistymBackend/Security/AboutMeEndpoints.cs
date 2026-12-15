@@ -1,4 +1,4 @@
-﻿using AsistymBackend.Service;
+using AsistymBackend.Service;
 using AsistymBackend.Service.DTOs;
 using Microsoft.AspNetCore.Antiforgery;
 
@@ -11,23 +11,10 @@ public static class AboutMeEndpoints
         app.MapGet("/api/about", async (AboutMeService service, HttpContext context, CancellationToken cancellationToken) =>
         {
             context.Response.Headers.CacheControl = "no-store";
-            var record = await service.GetPinnedRecordAsync(cancellationToken);
-            return record is null ? Results.NotFound() : Results.Ok(record);
+            return Results.Ok(await service.ListPublicAsync(cancellationToken));
         }).AllowAnonymous();
 
         var admin = app.MapGroup("/api/admin/about").RequireAuthorization("Admin");
-
-        admin.MapGet("/cloudinary-config", (IConfiguration configuration) =>
-        {
-            var cloudName = configuration["CLOUDINARY_CLOUDNAME"];
-            var uploadPreset = configuration["CLOUDINARY_UPLOADPRESET"];
-            return Results.Ok(new
-            {
-                cloudName,
-                uploadPreset,
-                configured = !string.IsNullOrWhiteSpace(cloudName) && !string.IsNullOrWhiteSpace(uploadPreset)
-            });
-        });
 
         admin.MapGet("/", async (AboutMeService service, HttpContext context, CancellationToken cancellationToken) =>
         {
@@ -49,17 +36,9 @@ public static class AboutMeEndpoints
                 var record = await service.CreateAsync(input, cancellationToken);
                 return Results.Created($"/api/admin/about/{record.Id}", record);
             }
-            catch (InvalidOperationException exception)
-            {
-                if (exception.Message.StartsWith("You can save up to four", StringComparison.Ordinal))
-                    return Results.Conflict(new { error = exception.Message });
-
-                logger.LogWarning(exception, "The About draft could not be saved because the database was unavailable.");
-                return Results.Json(new { error = "busy" }, statusCode: StatusCodes.Status503ServiceUnavailable);
-            }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
-                logger.LogError(exception, "Unexpected failure while saving an About draft.");
+                logger.LogWarning(exception, "The About page passage could not be saved.");
                 return Results.Json(new { error = "busy" }, statusCode: StatusCodes.Status503ServiceUnavailable);
             }
         });
@@ -74,9 +53,16 @@ public static class AboutMeEndpoints
             }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
-                logger.LogWarning(exception, "The About draft could not be updated because the database was unavailable.");
+                logger.LogWarning(exception, "The About page passage could not be updated.");
                 return Results.Json(new { error = "busy" }, statusCode: StatusCodes.Status503ServiceUnavailable);
             }
+        });
+
+        admin.MapPut("/reorder", async (AboutMeReorderInput input, AboutMeService service, HttpContext context, IAntiforgery csrf, CancellationToken cancellationToken) =>
+        {
+            if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
+            var records = await service.ReorderAsync(input, cancellationToken);
+            return records is null ? Results.BadRequest(new { error = "The passage order did not include every saved passage." }) : Results.Ok(records);
         });
 
         admin.MapDelete("/{id:int}", async (int id, AboutMeService service, HttpContext context, IAntiforgery csrf, CancellationToken cancellationToken) =>

@@ -287,6 +287,22 @@
 .about-draft-feedback { margin: 0; color: #1d512b; font-size: .9rem; }
 .about-draft-editor progress { width: 100%; accent-color: #34792d; }
 
+.about-passage-sorter { display: grid; gap: .8rem; }
+.about-passage-sort-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; padding: .9rem; border: 1px solid #d5e3d1; border-radius: 15px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.about-passage-sort-card:hover, .about-passage-sort-card:focus-within { border-color: #8fbd86; box-shadow: 0 .5rem 1.5rem rgba(24, 70, 35, .08); }
+.about-passage-sort-card.is-public { border-color: #82b77c; background: #f8fcf6; }
+.about-passage-sort-card[draggable="true"] { cursor: grab; }
+.about-passage-sort-card[draggable="true"]:active { cursor: grabbing; transform: scale(.995); }
+.about-passage-drag-handle { align-self: start; display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 8px; color: #64816a; background: #edf6ea; cursor: grab; }
+.about-passage-drag-handle:hover { color: #1c5a2c; background: #dff0db; }
+.about-passage-sort-content { min-width: 0; }
+.about-passage-sort-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.about-passage-sort-heading > span:first-child { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: #1c5a2c; background: #dff0db; font-size: .76rem; font-weight: 800; }
+.about-passage-sort-heading h3 { margin: 0; color: #172519; font-size: 1.05rem; }
+.about-passage-sort-card p { margin: .55rem 0 .8rem; color: #536157; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.about-passage-sort-card p.about-passage-empty { color: #7b8c7d; font-style: italic; }
+.about-field-hint { color: #68806c; font-size: .78rem; font-weight: 500; }
+
 @media (max-width: 760px) {
   .about-drafts-body { grid-template-columns: 1fr; }
   .about-draft-editor { order: -1; }

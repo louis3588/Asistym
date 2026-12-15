@@ -180,7 +180,7 @@ export default function AdminEnquiries() {
             <span>Page content</span>
             <strong>Blog posts &amp; About</strong>
             <button type="button" className="admin-summary-link" aria-haspopup="false" onClick={() => {window.location.assign("/admin/blog")}}>Manage blog</button>
-            <button type="button" className="admin-summary-link" aria-haspopup="dialog" onClick={() => setAboutOverlayOpen(true)}>Manage About drafts</button>
+            <button type="button" className="admin-summary-link" aria-haspopup="dialog" onClick={() => setAboutOverlayOpen(true)}>Edit About page</button>
           </div>
           <DashboardStorage />
         </div>

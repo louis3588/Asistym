@@ -16,13 +16,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../AsistymBackend.Tests/About/AboutMeServiceTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../AsistymBackend.Tests/About/AboutMeServiceTests.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/components/SectionHeading.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/components/SectionHeading.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/components/SiteLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/components/SiteLayout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/AsistymDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/AsistymDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/AsistymDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/AsistymDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Models/AboutAdminRecord.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Models/AboutAdminRecord.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Security/AboutMeEndpoints.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Security/AboutMeEndpoints.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service/AboutMeService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Service/AboutMeService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service/DTOs/AboutMeInput.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Service/DTOs/AboutMeInput.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Service/DTOs/AboutMeResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Service/DTOs/AboutMeResponse.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/scripts/seed-integration-data.js" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/scripts/seed-integration-data.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/components/AboutDraftsOverlay.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/components/AboutDraftsOverlay.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/components/PageIntro.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/components/PageIntro.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/integration/PublicContent.integration.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/integration/PublicContent.integration.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminEnquiries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminEnquiries.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/About.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/About.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Home.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/styles/home.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/styles/home.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/styles/about.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/styles/about.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/styles/admin.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/About.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/About.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/AboutDraftsOverlay.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/AboutDraftsOverlay.test.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,12 +58,13 @@
     &quot;assignee&quot;: &quot;louis3588&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/louis3588/Asistym.git&quot;,
-    &quot;accountId&quot;: &quot;4a470276-c5f7-4d6e-b1d4-2568744cf583&quot;
-  }
-}</component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/louis3588/Asistym.git",
+    "accountId": "4a470276-c5f7-4d6e-b1d4-2568744cf583"
+  },
+  "editorReviewEnabled": false
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/bin/Debug/net10.0/CatalyticBackend.deps.json" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/bin/coverage-source-check/sources/CatalysticBackend/Data/CatalysticDbContext.cs" root0="SKIP_HIGHLIGHTING" />
@@ -60,61 +74,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0004187189154952" />
-      <entry key="MS500" value="1.3300500154353312" />
-      <entry key="S2" value="3.1495408200210675" />
-      <entry key="S5" value="4.882868267134715" />
-      <entry key="S10" value="7.158753016749487" />
-      <entry key="S30" value="13.73301377913739" />
-      <entry key="S60" value="19.37125082800571" />
-      <entry key="M2" value="25.947430866994768" />
-      <entry key="M5" value="39.79005461302582" />
-      <entry key="M10" value="62.18150165951684" />
-      <entry key="M15" value="81.83266037460338" />
-      <entry key="M30" value="132.5795239762256" />
-      <entry key="H1" value="226.74384990932018" />
-      <entry key="H2" value="364.61393674080614" />
-      <entry key="H4" value="514.2382751261783" />
-      <entry key="D1" value="888.5352555757953" />
-      <entry key="W1" value="1118.4345085886982" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000038305951815" />
+      <entry key="S2" value="1.0442823297020332" />
+      <entry key="S5" value="1.3051675089570836" />
+      <entry key="S10" value="1.7042954127110441" />
+      <entry key="S30" value="4.908284497470341" />
+      <entry key="S60" value="11.53322533771335" />
+      <entry key="M2" value="21.288774951253462" />
+      <entry key="M5" value="39.022068221400936" />
+      <entry key="M10" value="63.05072039645009" />
+      <entry key="M15" value="83.45523763576152" />
+      <entry key="M30" value="135.2403122131162" />
+      <entry key="H1" value="230.05349077324092" />
+      <entry key="H2" value="368.656362316206" />
+      <entry key="H4" value="519.1557151196085" />
+      <entry key="D1" value="894.9366686647116" />
+      <entry key="W1" value="1125.3269489759573" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="5.498674038073911E-124" />
-      <entry key="MS500" value="2.228759133222417E-25" />
-      <entry key="S2" value="7.56830736330975E-7" />
-      <entry key="S5" value="0.0054631801361985635" />
-      <entry key="S10" value="0.1228759250992854" />
-      <entry key="S30" value="1.2012741229643158" />
-      <entry key="S60" value="2.7389962138996022" />
-      <entry key="M2" value="5.078258396208346" />
-      <entry key="M5" value="8.583955066098454" />
-      <entry key="M10" value="11.210889323002428" />
-      <entry key="M15" value="13.003362441735145" />
-      <entry key="M30" value="18.797627509062714" />
-      <entry key="H1" value="31.64212379845217" />
-      <entry key="H2" value="49.51156674375761" />
-      <entry key="H4" value="66.062924500009" />
-      <entry key="D1" value="112.2505992682722" />
-      <entry key="W1" value="153.30002628777964" />
+      <entry key="MS100" value="2.1271964858471232E-98" />
+      <entry key="MS500" value="2.921201543039956E-20" />
+      <entry key="S2" value="1.3073455120370217E-5" />
+      <entry key="S5" value="0.011131613791103804" />
+      <entry key="S10" value="0.1058805467415457" />
+      <entry key="S30" value="0.6466678563384172" />
+      <entry key="S60" value="1.7302547530672905" />
+      <entry key="M2" value="3.962600259533352" />
+      <entry key="M5" value="8.004192477785626" />
+      <entry key="M10" value="11.142162900891325" />
+      <entry key="M15" value="13.167958750397565" />
+      <entry key="M30" value="19.18979010213166" />
+      <entry key="H1" value="32.13072642717328" />
+      <entry key="H2" value="50.11162929026407" />
+      <entry key="H4" value="66.79609516301012" />
+      <entry key="D1" value="113.17509125287928" />
+      <entry key="W1" value="154.28530410646917" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.90788853208044" />
-      <entry key="MS500" value="1.300128225269449" />
-      <entry key="S2" value="3.1117136746609835" />
-      <entry key="S5" value="4.848813988534288" />
-      <entry key="S10" value="7.220699673255081" />
-      <entry key="S30" value="14.83188180855698" />
-      <entry key="S60" value="21.984099925418345" />
-      <entry key="M2" value="30.894572961673454" />
-      <entry key="M5" value="48.266504229125324" />
-      <entry key="M10" value="73.30110493710471" />
-      <entry key="M15" value="94.75379207735593" />
-      <entry key="M30" value="151.30316303501957" />
-      <entry key="H1" value="258.31170349014593" />
-      <entry key="H2" value="414.0592467382116" />
-      <entry key="H4" value="580.2530837384796" />
-      <entry key="D1" value="1000.7729534308544" />
-      <entry key="W1" value="1271.7322944046775" />
+      <entry key="MS100" value="3.232785113128792E-17" />
+      <entry key="MS500" value="5.034031189873838E-4" />
+      <entry key="S2" value="0.1547950199378522" />
+      <entry key="S5" value="0.6061292587373217" />
+      <entry key="S10" value="1.2543561314845004" />
+      <entry key="S30" value="5.236075658874739" />
+      <entry key="S60" value="13.035742005989475" />
+      <entry key="M2" value="25.071924615784184" />
+      <entry key="M5" value="46.89584317545276" />
+      <entry key="M10" value="74.08868077493548" />
+      <entry key="M15" value="96.53178361174704" />
+      <entry key="M30" value="154.3512544047626" />
+      <entry key="H1" value="262.10751892131543" />
+      <entry key="H2" value="418.7004559114795" />
+      <entry key="H4" value="585.9029818408653" />
+      <entry key="D1" value="1008.0987160859333" />
+      <entry key="W1" value="1279.6099912416223" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -287,7 +301,8 @@
     <MESSAGE value="document preview render stream" />
     <MESSAGE value="services as a part of enquiries" />
     <MESSAGE value="intergration error fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="intergration error fix" />
+    <MESSAGE value="restyled homepage" />
+    <option name="LAST_COMMIT_MESSAGE" value="restyled homepage" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
