@@ -18,16 +18,22 @@ public static partial class AccountEndpoints
         group.MapGet("/session", (HttpContext context) =>
         {
             context.Response.Headers.CacheControl = "no-store";
-            return Results.Ok(new { authenticated = context.User.Identity?.IsAuthenticated == true });
+            return Results.Ok(new
+            {
+                authenticated = context.User.Identity?.IsAuthenticated == true,
+                role = context.User.FindFirstValue(ClaimTypes.Role)
+            });
         }).AllowAnonymous();
         group.MapGet("/csrf", (HttpContext context, IAntiforgery antiforgery) =>
         {
-            context.Response.Headers.CacheControl = "no-store";
+            // The antiforgery system applies its own no-cache headers when it
+            // issues a token. Setting Cache-Control here first only causes the
+            // framework to log that it had to overwrite the header.
             return Results.Ok(new { token = antiforgery.GetAndStoreTokens(context).RequestToken });
         }).AllowAnonymous();
 
         group.MapPost("/login", async (Requests.AccountEndpoints.AccountEndpoints.Credentials request, HttpContext context, IAntiforgery csrf,
-            AsistymDbContext db, IPasswordHasher<User> hasher) =>
+            AsistymDbContext db, IPasswordHasher<User> hasher, TimeProvider clock) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var account = await FindAsync(db, request.Email);
@@ -40,6 +46,10 @@ public static partial class AccountEndpoints
             }
             if (account.SessionVersion == Guid.Empty || (account.Role != "Admin" && account.Role != "Client"))
                 return Results.Unauthorized();
+
+            account.LastLogin = clock.GetUtcNow().UtcDateTime;
+            await db.SaveChangesAsync(context.RequestAborted);
+
             var claims = new[] { new Claim(ClaimTypes.NameIdentifier, account.Id.ToString()),
                 new Claim(ClaimTypes.Role, account.Role), new Claim("session_version", account.SessionVersion.ToString()) };
             await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,

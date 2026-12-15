@@ -28,7 +28,7 @@ export default function WeeklyReview() {
     finally { setBusy(false); }
   }
   const dates = Array.from({ length: 7 }, (_, index) => { const date = new Date(); date.setUTCHours(12, 0, 0, 0); date.setUTCDate(date.getUTCDate() + index + 1); return date; });
-  return <section className="section weekly-review-page"><div className="container"><Link to="/client">← Client portal</Link><h1>Weekly review</h1><p>Your answers help you reflect on your week and give your practitioner a starting point for your next conversation.</p>
+  return <section className="section weekly-review-page"><div className="container"><Link to="/client">← Your portal</Link><h1>Weekly review</h1><p>Your answers help you reflect on your week and give your practitioner a starting point for your next conversation.</p>
     <form className="enquiry-form" onSubmit={event => void submit(event)}><div className="review-grid">{metrics.map((metric, index) => { const Icon = icons[index]; return <label key={metric} className="review-card review-label"><Icon aria-hidden="true" /><span>{metric}</span><input name={metric} type="number" min="0" max="10" step="0.01" placeholder="0–10" required /></label>; })}</div>
       <fieldset className="review-dates"><legend>Pick your next review date, ensuring it is within the next 7 days</legend>{dates.map(date => { const value = date.toISOString().slice(0, 10); return <label key={value}><input type="radio" name="nextReviewDate" value={value} required /><span>{date.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", timeZone: "UTC" })}</span></label>; })}</fieldset>
       <button className="button book-button" disabled={busy}>{busy ? "Submitting…" : "Submit weekly review"}</button><p role="status">{message}</p>

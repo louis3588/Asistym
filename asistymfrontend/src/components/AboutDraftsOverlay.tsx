@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { sendRequest } from "../api";
 import { CloudinaryConfig, getBuildCloudinaryConfig, uploadCloudinaryImage } from "../cloudinary";
 import WellnessLoading from "./WellnessLoading";
@@ -217,32 +218,10 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
             <h2 id="about-drafts-title">About page drafts</h2>
             <p>Choose which saved introduction is shown publicly.</p>
           </div>
-          <button type="button" className="about-drafts-close" onClick={onClose} aria-label="Close About drafts">×</button>
+          <button type="button" className="about-drafts-close" onClick={onClose} aria-label="Close About drafts"><X size={20} aria-hidden="true" /></button>
         </div>
 
         <div className={`about-drafts-body${drafts.length === 0 ? " about-drafts-empty" : ""}`}>
-          <div className="about-drafts-list" aria-live="polite">
-            {loading && <WellnessLoading label="About drafts" />}
-            {error && <p role="alert">{feedback}</p>}
-            {!loading && !error && drafts.length === 0 && <p>No drafts saved yet.</p>}
-            {!loading && drafts.map(draft => (
-              <article className={`about-draft-card${draft.isPinned ? " about-draft-card-pinned" : ""}`} key={draft.id}>
-                <div>
-                  <div className="about-draft-card-heading">
-                    <h3>{draft.title || "Untitled draft"}</h3>
-                    {draft.isPinned && <span className="about-draft-badge">Published</span>}
-                  </div>
-                  <p>{draft.description}</p>
-                </div>
-                <div className="about-draft-actions">
-                  {!draft.isPinned && <button type="button" onClick={() => void pinDraft(draft)} disabled={saving}>Use on About page</button>}
-                  <button type="button" onClick={() => editDraft(draft)} disabled={saving}>Edit</button>
-                  <button type="button" onClick={() => void deleteDraft(draft)} disabled={saving}>Delete</button>
-                </div>
-              </article>
-            ))}
-          </div>
-
           <form className="about-draft-editor" onSubmit={event => void save(form.isPinned, event)}>
             <div className="about-draft-editor-heading">
               <h3>{editingId === null ? "New draft" : "Edit draft"}</h3>
@@ -262,6 +241,13 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
             </div>
             {feedback && !error && <p className="about-draft-feedback" role="status">{feedback}</p>}
           </form>
+
+          <div className="about-drafts-list" aria-live="polite">
+            {loading && <WellnessLoading label="About drafts" />}
+            {error && <p role="alert">{feedback}</p>}
+            {!loading && !error && drafts.length === 0 && <p>No drafts saved yet.</p>}
+            {!loading && !error && drafts.length > 0 && <div className="about-drafts-table-scroll"><table className="about-drafts-table"><thead><tr><th scope="col">Draft</th><th scope="col">Description</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody>{drafts.map(draft => <tr key={draft.id}><th scope="row">{draft.title || "Untitled draft"}</th><td>{draft.description}</td><td>{draft.isPinned ? <span className="about-draft-badge">Published</span> : "Draft"}</td><td><div className="about-draft-actions">{!draft.isPinned && <button type="button" onClick={() => void pinDraft(draft)} disabled={saving}>Use on About page</button>}<button type="button" onClick={() => editDraft(draft)} disabled={saving}>Edit</button><button type="button" onClick={() => void deleteDraft(draft)} disabled={saving}>Delete</button></div></td></tr>)}</tbody></table></div>}
+          </div>
         </div>
       </section>
     </div>

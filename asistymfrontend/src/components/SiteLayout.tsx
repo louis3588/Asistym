@@ -92,7 +92,7 @@ function Header() {
             to="/shop"
             onClick={() => setMenuOpen(false)}
           >
-            Explore the shop
+            Products
           </Link>
           {signedIn ? <button type="button" className="button button-small nav-logout" disabled={signingOut} onClick={() => void logout()}>
             {signingOut ? "Signing out…" : "Log out"}
@@ -136,7 +136,7 @@ function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Asistym.</span>
+        <span>© {new Date().getFullYear()} Asistym LTD.</span>
         <span>Progress, on your terms.</span>
       </div>
     </footer>

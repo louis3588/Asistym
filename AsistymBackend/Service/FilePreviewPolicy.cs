@@ -21,6 +21,26 @@ public static class FilePreviewPolicy
             return "image/jpeg";
         }
 
+        if (prefix.StartsWith("GIF87a"u8) || prefix.StartsWith("GIF89a"u8))
+        {
+            return "image/gif";
+        }
+
+        if (prefix.Length >= 12 && prefix[..4].SequenceEqual("RIFF"u8) && prefix[8..12].SequenceEqual("WEBP"u8))
+        {
+            return "image/webp";
+        }
+
+        if (prefix.StartsWith("BM"u8))
+        {
+            return "image/bmp";
+        }
+
+        if (prefix.Length >= 12 && prefix[4..12].SequenceEqual("ftypavif"u8))
+        {
+            return "image/avif";
+        }
+
         return null;
     }
 }

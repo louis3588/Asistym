@@ -13,6 +13,10 @@ public class FilePreviewTests
         Assert.Equal("application/pdf", FilePreviewPolicy.GetContentType("%PDF-1.7"u8));
         Assert.Equal("image/png", FilePreviewPolicy.GetContentType(new byte[] { 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a }));
         Assert.Equal("image/jpeg", FilePreviewPolicy.GetContentType(new byte[] { 0xff, 0xd8, 0xff, 0xe0 }));
+        Assert.Equal("image/gif", FilePreviewPolicy.GetContentType("GIF89a"u8));
+        Assert.Equal("image/webp", FilePreviewPolicy.GetContentType("RIFF0000WEBP"u8));
+        Assert.Equal("image/bmp", FilePreviewPolicy.GetContentType("BM"u8));
+        Assert.Equal("image/avif", FilePreviewPolicy.GetContentType("....ftypavif"u8));
         Assert.Null(FilePreviewPolicy.GetContentType("<svg onload=alert(1)>"u8));
         Assert.Null(FilePreviewPolicy.GetContentType("%PDF"u8));
         Assert.Null(FilePreviewPolicy.GetContentType(ReadOnlySpan<byte>.Empty));

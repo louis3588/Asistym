@@ -1,6 +1,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { sendRequest } from "../../api";
+import { CalendarDays, ClipboardCheck, FileText, CalendarRange, LockKeyhole, MessageSquare, ListChecks, X, type LucideIcon } from "lucide-react";
 import ClientAssessments from "./ClientAssessments";
 import CalendarBooking from "../../components/CalendarBooking";
 import WeeklyReviews from "./WeeklyReviews";
@@ -16,6 +17,7 @@ type Client = {
   email: string;
   phoneNumber?: string;
   city?: string;
+  profileImageUrl?: string;
   age?: number | null;
   isActive: boolean;
   accountState: number;
@@ -53,14 +55,14 @@ type Detail = {
 
 type OverviewTile = "reviews" | "assessments" | "files" | "calendar" | "private-notes" | "shared-notes" | "tasks";
 
-const overviewTiles: { key: OverviewTile; label: string; description: string; className?: string }[] = [
-  { key: "reviews", label: "Weekly reviews", description: "Latest check-in and follow-up status." },
-  { key: "assessments", label: "Wellness assessments", description: "Client progress across seven pillars." },
-  { key: "files", label: "Files", description: "Shared documents and access settings." },
-  { key: "calendar", label: "Client calendar", description: "Appointments and call requests." },
-  { key: "private-notes", label: "Private notes", description: "Practitioner-only notes." },
-  { key: "shared-notes", label: "Shared notes", description: "Notes visible to the client." },
-  { key: "tasks", label: "Tasks and homework", description: "Assign work and attach a file in one place.", className: "client-overview-tile-large" },
+const overviewTiles: { key: OverviewTile; label: string; description: string; icon: LucideIcon; className?: string }[] = [
+  { key: "reviews", label: "Weekly reviews", description: "Latest check-in and follow-up status.", icon: ClipboardCheck },
+  { key: "assessments", label: "Wellness assessments", description: "Client progress across seven pillars.", icon: CalendarDays },
+  { key: "files", label: "Files", description: "Shared documents and access settings.", icon: FileText },
+  { key: "calendar", label: "Client calendar", description: "Appointments and call requests.", icon: CalendarRange },
+  { key: "private-notes", label: "Private notes", description: "Practitioner-only notes.", icon: LockKeyhole },
+  { key: "shared-notes", label: "Shared notes", description: "Notes visible to the client.", icon: MessageSquare },
+  { key: "tasks", label: "Tasks and homework", description: "Assign work and attach a file in one place.", icon: ListChecks, className: "client-overview-tile-large" },
 ];
 
 const pillars = [
@@ -312,9 +314,9 @@ export default function AdminClients() {
     <section className="section admin-area">
       <div className="container">
         <Link className="text-link" to="/admin">
-          <span aria-hidden="true">&lt;- </span>Back to enquiries
+          <span aria-hidden="true">&lt;- </span>Back to your portal
         </Link>
-        <h1>Your Clients</h1>
+        <h1 className="admin-clients-title">Your Clients</h1>
         {state === "loading" && <WellnessLoading label="clients" />}
         {state === "login" && (
           <p>
@@ -394,7 +396,7 @@ export default function AdminClients() {
             ) : (
               <div className="client-table-scroll"><table className="client-directory"><caption>Your Clients</caption><thead><tr><th scope="col">Client</th><th scope="col">Account</th><th scope="col">Actions</th></tr></thead><tbody>
                 {clients.map((client) => (
-                  <tr key={client.id}><td><strong>{client.firstName} {client.lastName}</strong>{!!client.notificationCount && <span className="client-notification-dot" title={`${client.notificationCount} updates need attention`}><span aria-hidden="true">*</span><span>{client.notificationCount}</span><span className="sr-only">{client.notificationCount} updates need attention</span></span>}<br /><a href={`mailto:${encodeURIComponent(client.email)}`}>{client.email}</a>{!!client.pendingReviews && <p>Review needs attention</p>}{!!client.pendingCalls && <p>{client.pendingCalls} call request(s) need attention</p>}</td><td>{accountStateLabel(client)}</td><td className="client-actions">
+                  <tr key={client.id}><td className="client-directory-client-cell">{client.profileImageUrl && <img className="client-directory-avatar" src={client.profileImageUrl} alt="" />}<div><strong>{client.firstName} {client.lastName}</strong>{!!client.notificationCount && <span className="client-notification-dot" title={`${client.notificationCount} updates need attention`}><span aria-hidden="true">*</span><span>{client.notificationCount}</span><span className="sr-only">{client.notificationCount} updates need attention</span></span>}<br /><a href={`mailto:${encodeURIComponent(client.email)}`}>{client.email}</a>{!!client.pendingReviews && <p>Review needs attention</p>}{!!client.pendingCalls && <p>{client.pendingCalls} call request(s) need attention</p>}</div></td><td>{accountStateLabel(client)}</td><td className="client-actions">
                     <button
                       type="button"
                       onClick={() => void selectClient(client.id)}
@@ -420,9 +422,9 @@ export default function AdminClients() {
                   <header className="client-overview-header">
                     <div>
                       <span className="admin-eyebrow">CLIENT OVERVIEW</span>
-                      <h2 id="client-overview-heading">{detail.client.firstName} {detail.client.lastName}</h2>
+                      <div className="client-overview-name"><h2 id="client-overview-heading">{detail.client.firstName} {detail.client.lastName}</h2>{detail.client.profileImageUrl && <img className="client-overview-avatar" src={detail.client.profileImageUrl} alt="" />}</div>
                     </div>
-                    <button type="button" className="client-overview-close" aria-label="Close client overview" onClick={() => { setDetail(null); setActiveTile(null); }}>Close</button>
+                    <button type="button" className="client-overview-close" aria-label="Close client overview" onClick={() => { setDetail(null); setActiveTile(null); }}><X size={20} aria-hidden="true" /></button>
                   </header>
                   <div className="client-overview-banner" aria-label="Client details">
                     <div><span>Name</span><strong>{detail.client.firstName} {detail.client.lastName || ""}</strong></div>
@@ -434,7 +436,7 @@ export default function AdminClients() {
                   <div className="client-overview-tiles">
                     {overviewTiles.filter(tile => tile.key !== "files" || process.env.REACT_APP_FILES_ENABLED === "true").map(tile => (
                       <button type="button" key={tile.key} className={`client-overview-tile ${tile.className || ""}`} onClick={() => setActiveTile(tile.key)}>
-                        <span className="client-overview-tile-icon" aria-hidden="true">{tile.key === "tasks" ? "T" : tile.key === "files" ? "+" : tile.key === "calendar" ? "@" : "*"}</span>
+                        <span className="client-overview-tile-icon" aria-hidden="true"><tile.icon size={22} strokeWidth={2} /></span>
                         <strong>{tile.label}</strong>
                         <span>{tileSummary(tile.key)}</span>
                       </button>
@@ -445,7 +447,7 @@ export default function AdminClients() {
                 {activeTile && (
                   <section className="client-tile-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActiveTile(null); }}>
                     <div className="client-tile-modal" role="dialog" aria-modal="true" aria-labelledby="client-tile-heading">
-                      <header className="client-tile-modal-heading"><div><span className="admin-eyebrow">CLIENT DETAILS</span><h3 id="client-tile-heading">{overviewTiles.find(tile => tile.key === activeTile)?.label}</h3></div><button type="button" className="client-overview-close" aria-label="Close tile" onClick={() => setActiveTile(null)}>Close</button></header>
+                      <header className="client-tile-modal-heading"><div><span className="admin-eyebrow">CLIENT DETAILS</span><h3 id="client-tile-heading">{overviewTiles.find(tile => tile.key === activeTile)?.label}</h3></div><button type="button" className="client-overview-close" aria-label="Close tile" onClick={() => setActiveTile(null)}><X size={20} aria-hidden="true" /></button></header>
                       <div className="client-tile-modal-body">
                         {activeTile === "reviews" && <WeeklyReviews key={detail.client.id} clientId={detail.client.id} onCompleted={() => { setAssessmentVersion(value => value + 1); setClients(previous => previous.map(client => client.id === detail.client.id ? { ...client, pendingReviews: 0, notificationCount: Math.max(0, (client.notificationCount || 0) - 1) } : client)); }} />}
                         {activeTile === "assessments" && <ClientAssessments key={`${detail.client.id}-${assessmentVersion}`} clientId={detail.client.id} />}

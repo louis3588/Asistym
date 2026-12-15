@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Paperclip } from "lucide-react";
 import { sendRequest, notifySessionChanged } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
@@ -27,12 +27,13 @@ type ClientTask = {
 
 type ClientWork = {
   firstName?: string;
+  profileImageUrl?: string;
   nextReviewDate?: string | null;
   notes: SharedNote[];
   tasks: ClientTask[];
 };
 
-type View = "loading" | "login" | "ready" | "forbidden" | "error";
+type View = "loading" | "login" | "ready" | "error";
 type TaskView = "active" | "completed";
 
 function formatDate(value: string): string {
@@ -45,6 +46,7 @@ function formatDate(value: string): string {
 }
 
 export default function ClientPortal() {
+  const navigate = useNavigate();
   const [view, setView] = useState<View>("loading");
   const [work, setWork] = useState<ClientWork | null>(null);
   const [feedback, setFeedback] = useState("");
@@ -69,8 +71,14 @@ export default function ClientPortal() {
         setWork(null);
         setView("login");
       } else if (response.status === 403) {
+        const sessionResponse = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store", signal });
+        const session = sessionResponse.ok ? await sessionResponse.json() as { role?: string } : null;
+        if (session?.role === "Admin") {
+          navigate("/admin", { replace: true });
+          return;
+        }
         setWork(null);
-        setView("forbidden");
+        setView("login");
       } else if (!response.ok) {
         setView("error");
       } else {
@@ -80,7 +88,7 @@ export default function ClientPortal() {
     } catch {
       if (!signal?.aborted) setView("error");
     }
-  }, []);
+  }, [navigate]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -132,23 +140,6 @@ export default function ClientPortal() {
     }
   }
 
-  async function signOut() {
-    if (busy) return;
-    setBusy(true);
-    setFeedback("");
-    try {
-      const response = await sendRequest("/api/auth/logout", "POST", {});
-      if (!response.ok) throw new Error();
-      setWork(null);
-      setView("login");
-      setFeedback("You have been signed out.");
-    } catch {
-      setFeedback("Unable to sign out. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   const visibleTasks = work?.tasks.filter(task => taskView === "completed" ? task.completedAt : !task.completedAt) ?? [];
 
   async function openTask(task: ClientTask) {
@@ -168,9 +159,14 @@ export default function ClientPortal() {
   return (
     <section className="section client-portal">
       <div className="container">
-        <p className="client-portal-eyebrow">Your space</p>
-        <h1>{view === "ready" && work ? `Welcome${work.firstName ? `, ${work.firstName}` : ""}` : "Client portal"}</h1>
-        <p className="client-portal-intro">Your shared notes and next steps, all in one place.</p>
+        <div className={`client-portal-welcome-banner${work?.profileImageUrl && view === "ready" ? " has-avatar" : ""}`}>
+          {work?.profileImageUrl && view === "ready" && <div className="client-portal-avatar"><img src={work.profileImageUrl} alt="" /></div>}
+          <div className="client-portal-welcome-copy">
+            <p className="client-portal-eyebrow">Your space</p>
+            <h1>{view === "ready" && work ? `Welcome${work.firstName ? `, ${work.firstName}` : ""}` : "Your portal"}</h1>
+            <p className="client-portal-intro">Your shared notes and next steps, all in one place.</p>
+          </div>
+        </div>
 
         {view === "loading" && <WellnessLoading label="your portal" />}
         {view === "error" && (
@@ -189,20 +185,12 @@ export default function ClientPortal() {
             <p role="status">{feedback}</p>
           </form>
         )}
-        {view === "forbidden" && (
-          <div className="client-portal-card">
-            <p>This portal is available to client accounts. Sign out to use a different account.</p>
-            <button type="button" onClick={() => void signOut()} disabled={busy}>Sign out</button>
-            <p role="status">{feedback}</p>
-            <Link to="/admin">Administrator sign-in</Link>
-          </div>
-        )}
         {view === "ready" && work && (
           <>
-            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><button type="button" onClick={() => setFilesOpen(true)}>Shared with you →</button><Link to="/client/settings">Profile settings →</Link></nav>
+            <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><Link to="/client/settings">Profile settings →</Link></nav>
             <p role="status">{feedback}</p>
             {scoresError && <p role="alert">Unable to load your score history.</p>}
-            {scores && <section className="client-score-section" aria-labelledby="score-history-heading">
+            {scores && scores.length >= 2 && <section className="client-score-section" aria-labelledby="score-history-heading">
               <div className="client-score-summary"><div><span>Current score</span><strong>{scores.length ? `${scores[scores.length - 1].score.toFixed(2)} / 10` : "Not yet recorded"}</strong></div><div><span>Average of earlier reviews</span><strong>{scores.length > 1 ? `${(scores.slice(0, -1).reduce((sum, item) => sum + item.score, 0) / (scores.length - 1)).toFixed(2)} / 10` : "No earlier reviews"}</strong></div></div>
               <h2 id="score-history-heading">Your score over time</h2><p>Mean of your seven wellness pillars. These are subjective coaching indicators.</p>
               {scores.length ? <div className="assessment-chart" role="img" aria-label={`Score history: ${scores.map(item => `${formatDate(item.assessmentDate)}: ${item.score.toFixed(2)} out of 10`).join(", ")}`}><ResponsiveContainer width="100%" height="100%"><LineChart data={scores} margin={{ top: 10, right: 14, bottom: 4, left: -20 }}><CartesianGrid stroke="#d9e6d7" strokeDasharray="3 3" /><XAxis dataKey="assessmentDate" tick={{ fontSize: 11 }} minTickGap={20} tickFormatter={formatDate} /><YAxis domain={[0, 10]} tickCount={6} /><Tooltip position={{ y: 0 }} labelFormatter={(value) => formatDate(String(value))} formatter={(value) => typeof value === "number" ? value.toFixed(2) : value} /><Line type="linear" dataKey="score" name="Current score" stroke="#28744a" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} /></LineChart></ResponsiveContainer></div> : <p>No assessments recorded yet.</p>}

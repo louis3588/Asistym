@@ -19,13 +19,10 @@ test("the homepage introduces the programme and seven pillars", () => {
   renderApp();
 
   expect(
-    screen.getByRole("heading", { name: /asistym for you/i }),
+    screen.getByRole("heading", { name: /foundations that last/i }),
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { name: /seven pillars/i }),
-  ).toBeInTheDocument();
-  expect(
-    screen.getByRole("heading", { name: "Financial" }),
+    screen.getByText(/7 different pillars of wellbeing/i),
   ).toBeInTheDocument();
 });
 
@@ -75,6 +72,7 @@ test("submits a contact enquiry and confirms receipt", async () => {
   fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Test Visitor" } });
   fireEvent.change(screen.getByLabelText(/^email address/i), { target: { value: "test@example.com" } });
   fireEvent.change(screen.getByLabelText(/^message/i), { target: { value: "Hello" } });
+  fireEvent.change(screen.getByLabelText(/what service are you interested in/i), { target: { value: "4" } });
   fireEvent.click(screen.getByLabelText(/i agree/i));
   fireEvent.click(screen.getByRole("button", { name: /send enquiry/i }));
 
@@ -114,7 +112,7 @@ test("an administrator can see new enquiries and sign out", async () => {
       id: 1,
       name: "Test Visitor",
       email: "visitor@example.com",
-      goals: "",
+      service: 4,
       message: "A message",
       status: "New",
       createdAt: "2026-01-01T12:00:00Z",
@@ -123,14 +121,16 @@ test("an administrator can see new enquiries and sign out", async () => {
     .mockResolvedValueOnce({ ok: true } as Response);
   window.fetch = jest.fn((input, init) => String(input) === "/api/admin/calendar"
     ? Promise.resolve({ ok: true, json: async () => ({ clients: [], tasks: [], appointments: [] }) } as Response)
-    : responses(input, init));
+    : String(input) === "/api/admin/enquiries/1/messages"
+      ? Promise.resolve({ ok: true, json: async () => ({ enquiry: { id: 1, name: "Test Visitor", email: "visitor@example.com", message: "A message", createdAt: "2026-01-01T12:00:00Z" }, replies: [] }) } as Response)
+      : responses(input, init));
 
   renderApp();
   expect(await screen.findByRole("heading", { name: /hello daniel/i })).toBeInTheDocument();
   expect(screen.getByText("1")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /view reply/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
   fireEvent.click(screen.getByRole("button", { name: /see details/i }));
-  expect(screen.getByRole("dialog")).toHaveTextContent("A message");
+  expect(await screen.findByText("A message")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /close enquiry details/i }));
   fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
   expect(await screen.findByRole("heading", { name: /administrator sign in/i })).toBeInTheDocument();
@@ -195,7 +195,7 @@ test("administrator explicitly approves and creates an invitation", async () => 
 });
 
 test.each([
-  ["/about", /progress starts with a conversation/i],
+  ["/about", /simple\. effective\. tried\. tested\./i],
   ["/services", /support that meets you where you are/i],
   ["/blog", /ideas worth taking with you/i],
   ["/shop", /resources for the road ahead/i],

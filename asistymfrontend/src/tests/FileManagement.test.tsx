@@ -29,6 +29,15 @@ describe("File preview", () => {
     const iframe = await screen.findByTitle("Preview of Workbook.pdf");
     expect(iframe).not.toHaveAttribute("sandbox");
   });
+
+  test("renders supported image previews as an image rather than a document frame", async () => {
+    Object.defineProperty(URL, "createObjectURL", { configurable: true, value: jest.fn(() => "blob:image-preview") });
+    jest.spyOn(global, "fetch").mockResolvedValue({ ok: true, blob: async () => new Blob(["gif"], { type: "image/gif" }) } as Response);
+
+    render(<FilePreview fileId={8} name="Animation.gif" />);
+
+    expect(await screen.findByRole("img", { name: "Preview of Animation.gif" })).toHaveAttribute("src", "blob:image-preview");
+  });
 });
 
 describe("Client shared files", () => {
