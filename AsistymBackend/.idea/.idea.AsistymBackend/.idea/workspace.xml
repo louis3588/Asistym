@@ -16,7 +16,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.github/workflows/deploy-cloudflare.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../.github/workflows/deploy-cloudflare.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,23 +45,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000936781366696" />
-      <entry key="MS500" value="1.2518760935912696" />
-      <entry key="S2" value="2.139621192455131" />
-      <entry key="S5" value="3.409998481274349" />
-      <entry key="S10" value="4.827296618985068" />
-      <entry key="S30" value="6.9763780818734755" />
-      <entry key="S60" value="7.864366044289831" />
-      <entry key="M2" value="8.395910419720877" />
-      <entry key="M5" value="8.748851062810784" />
-      <entry key="M10" value="8.872766513460832" />
-      <entry key="M15" value="8.914822193161909" />
-      <entry key="M30" value="9.001120175029294" />
-      <entry key="H1" value="11.279334874606056" />
-      <entry key="H2" value="26.582466349741853" />
-      <entry key="H4" value="60.7452205109259" />
-      <entry key="D1" value="259.459218191074" />
-      <entry key="W1" value="416.3203502725605" />
+      <entry key="MS100" value="1.1961460331557925" />
+      <entry key="MS500" value="1.751592438939706" />
+      <entry key="S2" value="2.7786450234623787" />
+      <entry key="S5" value="4.753867790855018" />
+      <entry key="S10" value="7.1337015350382345" />
+      <entry key="S30" value="11.04118811137787" />
+      <entry key="S60" value="12.748024947498777" />
+      <entry key="M2" value="13.792767811368266" />
+      <entry key="M5" value="14.495576217122647" />
+      <entry key="M10" value="14.74401253944978" />
+      <entry key="M15" value="14.828506852214549" />
+      <entry key="M30" value="14.957550944357331" />
+      <entry key="H1" value="17.25312204482032" />
+      <entry key="H2" value="32.55454033280648" />
+      <entry key="H4" value="66.71471523260541" />
+      <entry key="D1" value="265.43809605664745" />
+      <entry key="W1" value="422.3155241957846" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -71,35 +71,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="2.3249703522420666E-234" />
-      <entry key="M5" value="1.0534011772614678E-93" />
-      <entry key="M10" value="8.529850510579155E-47" />
-      <entry key="M15" value="3.741449891049611E-31" />
-      <entry key="M30" value="1.7483609068648353E-15" />
-      <entry key="H1" value="1.7935328196797797E-7" />
-      <entry key="H2" value="0.002972364156065518" />
-      <entry key="H4" value="0.44585702349529743" />
-      <entry key="D1" value="30.73019496288807" />
-      <entry key="W1" value="63.74875314287783" />
+      <entry key="M2" value="2.193719376264889E-234" />
+      <entry key="M5" value="1.0291987739856383E-93" />
+      <entry key="M10" value="8.431292388312396E-47" />
+      <entry key="M15" value="3.7125737251330847E-31" />
+      <entry key="M30" value="1.7416009942201822E-15" />
+      <entry key="H1" value="1.7900621783735136E-7" />
+      <entry key="H2" value="0.0029694868724352485" />
+      <entry key="H4" value="0.4456411738124634" />
+      <entry key="D1" value="30.727714929716555" />
+      <entry key="W1" value="63.74801815385898" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9403967971349971" />
-      <entry key="MS500" value="1.2360115047399134" />
-      <entry key="S2" value="2.132562197258682" />
-      <entry key="S5" value="3.4052400613048257" />
-      <entry key="S10" value="4.823730068857365" />
-      <entry key="S30" value="6.9745389056016265" />
-      <entry key="S60" value="7.863304725503785" />
-      <entry key="M2" value="8.395336478205659" />
-      <entry key="M5" value="8.748609861154623" />
-      <entry key="M10" value="8.872643860305152" />
-      <entry key="M15" value="8.91473995854238" />
-      <entry key="M30" value="9.001077891332736" />
-      <entry key="H1" value="11.279290466516471" />
-      <entry key="H2" value="26.58533697346011" />
-      <entry key="H4" value="61.19079254650653" />
-      <entry key="D1" value="290.1876745140944" />
-      <entry key="W1" value="480.06859869097525" />
+      <entry key="MS100" value="0.8838722783787386" />
+      <entry key="MS500" value="1.6472145880532922" />
+      <entry key="S2" value="2.698323928021158" />
+      <entry key="S5" value="4.631425488669416" />
+      <entry key="S10" value="7.028183981874594" />
+      <entry key="S30" value="10.989526432669942" />
+      <entry key="S60" value="12.719486295770704" />
+      <entry key="M2" value="13.777758015686889" />
+      <entry key="M5" value="14.489385543706847" />
+      <entry key="M10" value="14.740885279225086" />
+      <entry key="M15" value="14.826414856356973" />
+      <entry key="M30" value="14.956500425629883" />
+      <entry key="H1" value="17.252572721255774" />
+      <entry key="H2" value="32.55715547623371" />
+      <entry key="H4" value="67.159945155497" />
+      <entry key="D1" value="296.1640514130025" />
+      <entry key="W1" value="486.0630346202846" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -270,7 +270,8 @@
     <MESSAGE value="admin side object handling" />
     <MESSAGE value="client management modal redesign" />
     <MESSAGE value="document preview render stream" />
-    <option name="LAST_COMMIT_MESSAGE" value="document preview render stream" />
+    <MESSAGE value="deploy cloudflare from image" />
+    <option name="LAST_COMMIT_MESSAGE" value="deploy cloudflare from image" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

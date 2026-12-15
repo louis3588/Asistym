@@ -47,10 +47,30 @@ jobs:
         run: docker build --tag "asistym-backend:$RUN_SHA" ./AsistymBackend
 
       - name: Push backend image to Cloudflare registry
-        run: ./cloudflare/backend/node_modules/.bin/cf containers push --tag "asistym-backend:$RUN_SHA"
+        env:
+          REGISTRY_IMAGE: registry.cloudflare.com/${{ vars.CLOUDFLARE_ACCOUNT_ID }}/asistym-backend:${{ github.event.workflow_run.head_sha }}
+        run: |
+          # Durable Object containers must be configured with the digest returned
+          # by the Cloudflare-managed registry, not a mutable tag.
+          docker tag "asistym-backend:$RUN_SHA" "$REGISTRY_IMAGE"
+          ./cloudflare/backend/node_modules/.bin/cf containers push --tag "$REGISTRY_IMAGE"
+
+      - name: Resolve pushed image digest
+        id: image
+        env:
+          REGISTRY_IMAGE: registry.cloudflare.com/${{ vars.CLOUDFLARE_ACCOUNT_ID }}/asistym-backend:${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="$(docker image inspect --format '{{join .RepoDigests "\n"}}' "$REGISTRY_IMAGE" \
+            | grep '^registry\.cloudflare\.com/' \
+            | head -n 1)"
+          test -n "$digest"
+          echo "reference=$digest" >> "$GITHUB_OUTPUT"
+          echo "Using image digest ${digest##*@}"
 
       - name: Deploy API Worker
         working-directory: cloudflare/backend
         env:
-          ASISTYM_IMAGE: registry.cloudflare.com/${{ vars.CLOUDFLARE_ACCOUNT_ID }}/asistym-backend:${{ github.event.workflow_run.head_sha }}
+          ASISTYM_IMAGE: ${{ steps.image.outputs.reference }}
         run: ./node_modules/.bin/cf deploy --tag "$RUN_SHA" --message "Deploy $RUN_SHA" --force
