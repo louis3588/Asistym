@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
 using Microsoft.AspNetCore.Antiforgery;
@@ -20,11 +21,13 @@ public static partial class EnquiryEndpoints
 
             var name = request.Name?.Trim() ?? "";
             var email = request.Email?.Trim() ?? "";
+            var phoneNumber = request.PhoneNumber?.Trim();
             var service = request.Service;
             var message = request.Message?.Trim() ?? "";
+            var validPhoneNumber = string.IsNullOrWhiteSpace(phoneNumber) || Regex.IsMatch(phoneNumber, @"^[0-9+()\s-]{7,32}$");
 
             if (!Enum.IsDefined(service) || name.Length is < 1 or > 120 || email.Length is < 1 or > 254 ||
-                !new EmailAddressAttribute().IsValid(email) || request.ContactPreference != "Email" ||
+                !new EmailAddressAttribute().IsValid(email) || !validPhoneNumber || phoneNumber?.Length > 32 ||
                 message.Length is < 1 or > 2000 || !request.Consent ||
                 !string.IsNullOrEmpty(request.Website))
             {
@@ -35,7 +38,7 @@ public static partial class EnquiryEndpoints
             {
                 Name = name,
                 Email = email,
-                ContactPreference = "Email",
+                PhoneNumber = string.IsNullOrWhiteSpace(phoneNumber) ? null : phoneNumber,
                 Service = service,
                 Message = message,
                 CreatedAt = DateTime.UtcNow,
@@ -51,7 +54,7 @@ public static partial class EnquiryEndpoints
         {
             context.Response.Headers.CacheControl = "no-store";
             var items = await db.Enquiries.AsNoTracking().OrderByDescending(e => e.CreatedAt)
-                .Take(100).Select(e => new { e.Id, e.Name, e.Email, e.ContactPreference, e.Service, e.Message, e.Status, e.CreatedAt })
+                .Take(100).Select(e => new { e.Id, e.Name, e.Email, e.PhoneNumber, e.Service, e.Message, e.Status, e.CreatedAt })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(items);
         });

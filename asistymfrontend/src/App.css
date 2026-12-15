@@ -701,6 +701,7 @@ em {
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
+.service-grid .service-card-enterprise { grid-column: 1 / -1; min-height: 220px; }
 .service-card {
   display: flex;
   flex-direction: column;
@@ -728,6 +729,22 @@ em {
   margin-top: auto;
   margin-bottom: 20px;
 }
+.service-more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.service-more:hover { background: transparent; transform: none; }
+.service-modal-backdrop { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgba(8, 24, 12, .68); }
+.service-modal { width: min(620px, 100%); padding: clamp(1.35rem, 4vw, 2.5rem); border: 1px solid #b8d5b2; border-radius: 22px; color: #172519; background: #f7fbf5; box-shadow: 0 2rem 5rem rgba(5, 24, 12, .32); }
+.service-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.service-modal-header h2 { margin: .45rem 0 0; color: #173c22; font-size: clamp(1.75rem, 4vw, 2.65rem); }
+.service-modal-close { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 10px; color: #183b23; background: transparent; cursor: pointer; }
+.service-modal-close:hover, .service-modal-close:focus-visible { color: #a3242a; background: #fbe6e4; }
+.service-modal-summary { margin: 1.5rem 0 1rem; color: #405942; font-size: 1.05rem; line-height: 1.6; }
+.service-detail-placeholder { margin: 1rem 0 1.5rem; padding: 1rem 1.1rem; border: 1px solid #9ac391; border-radius: 12px; color: #1d5d2e; background: #e4f3df; line-height: 1.5; }
 .disclaimer {
   color: #abb7aa;
   font-size: 14px;
@@ -772,6 +789,7 @@ em {
   .service-grid {
     grid-template-columns: 1fr;
   }
+  .service-card-enterprise { grid-column: auto; }
   .service-card {
     min-height: 250px;
   }
@@ -806,7 +824,7 @@ em {
     padding: 20px;
     background: #111913;
     border-bottom: 1px solid var(--border);
-    align-items: stretch;
+    align-items: flex-start;
     flex-direction: column;
     gap: 0;
   }
@@ -815,9 +833,17 @@ em {
   }
   .main-nav > a:not(.button) {
     padding: 12px 0;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
   }
-  .main-nav .button {
+  .main-nav .button,
+  .main-nav > button {
     margin-top: 12px;
+    width: max-content;
+    max-width: 100%;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -880,6 +906,7 @@ em {
   border-radius: 14px;
   background: #eff6ec;
   color: #172519;
+  font-size: 16px;
 }
 
 .enquiry-form label, .enquiry-item label {
@@ -890,36 +917,111 @@ em {
 
 .enquiry-form input:not([type="checkbox"]), .enquiry-form textarea, .enquiry-item select {
   width: 100%;
-  padding: 12px;
+  min-height: 42px;
+  padding: 8px 11px;
+  box-sizing: border-box;
   border: 1px solid #778b77;
   border-radius: 4px;
   background: white;
   color: #172519;
+  font: inherit;
 }
 
 .enquiry-form select {
   width: 100%;
-  padding: 12px;
+  min-height: 42px;
+  padding: 8px 11px;
+  box-sizing: border-box;
   border: 1px solid #778b77;
   border-radius: 4px;
   background: white;
   color: #172519;
+  font: inherit;
+}
+
+.character-count-field {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.character-count-control {
+  position: relative;
+  display: block;
+}
+
+.character-count-control textarea {
+  min-height: 108px;
+  resize: vertical;
+  padding-bottom: 27px;
+}
+
+.character-count {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  color: #5e7060;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.phone-number-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.phone-number-inputs {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.phone-number-inputs label {
+  display: block;
+}
+
+.phone-number-value {
+  position: relative;
+}
+
+.phone-number-inputs input,
+.phone-number-inputs select {
+  width: 100%;
+  height: 42px;
 }
 
 .enquiry-form .check-label {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-weight: 400;
+  color: #314a35;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.enquiry-form .check-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #2b7b35;
+  flex: 0 0 auto;
 }
 
 .enquiry-form button { justify-self: start; }
-.enquiry-form button:disabled { opacity: 0.65; cursor: wait; }
+.enquiry-form .enquiry-submit { justify-self: center; }
+.enquiry-form button:disabled { opacity: 0.65; cursor: not-allowed; }
 .enquiry-item { margin: 20px 0; }
 .enquiry-item h2 { font-size: 24px; margin: 0; }
 .enquiry-message { white-space: pre-wrap; }
 .honeypot { position: absolute; left: -10000px; }
 @media (max-width: 420px) {
+  .phone-number-inputs {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
   .pillar-grid {
     grid-template-columns: 1fr;
   }

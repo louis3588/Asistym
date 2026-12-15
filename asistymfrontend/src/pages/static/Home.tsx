@@ -31,7 +31,6 @@ function Home() {
               <span aria-hidden="true" />Systemised wellness development
             </span>
             <h1>
-              {/*todo: finish off styling for foundations that last */}
               <img className="hero-wordmark" src={`${process.env.PUBLIC_URL}/brand/svg/asistym-header-black.svg`} alt="Asistym" />
             </h1>
             <h2 className="slogan">Build foundations that last</h2>
@@ -168,6 +167,5 @@ function Home() {
     </div>
   );
 }
-
 
 export default Home;

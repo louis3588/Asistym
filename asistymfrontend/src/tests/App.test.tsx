@@ -54,9 +54,7 @@ test("the contact page collects an enquiry and requires consent", () => {
   window.history.pushState({}, "", "/contact");
   renderApp();
 
-  expect(
-    screen.getByRole("button", { name: /send enquiry/i }),
-  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /send enquiry/i })).toBeDisabled();
   expect(screen.getByLabelText(/i agree/i)).toBeRequired();
 });
 
@@ -69,10 +67,10 @@ test("submits a contact enquiry and confirms receipt", async () => {
   window.fetch = mockFetch;
   renderApp();
 
-  fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Test Visitor" } });
-  fireEvent.change(screen.getByLabelText(/^email address/i), { target: { value: "test@example.com" } });
-  fireEvent.change(screen.getByLabelText(/^message/i), { target: { value: "Hello" } });
-  fireEvent.change(screen.getByLabelText(/what service are you interested in/i), { target: { value: "4" } });
+  fireEvent.change(screen.getByLabelText(/^what should we call you/i), { target: { value: "Test Visitor" } });
+  fireEvent.change(screen.getByLabelText(/^what is your email address/i), { target: { value: "test@example.com" } });
+  fireEvent.change(screen.getByLabelText(/^what would you like to tell us/i), { target: { value: "Hello" } });
+  fireEvent.change(screen.getByLabelText(/which service would you like to explore/i), { target: { value: "4" } });
   fireEvent.click(screen.getByLabelText(/i agree/i));
   fireEvent.click(screen.getByRole("button", { name: /send enquiry/i }));
 

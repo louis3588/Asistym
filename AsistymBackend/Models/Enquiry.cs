@@ -7,7 +7,7 @@ public class Enquiry
     //todo: on frontend if they are picking enterprise, name is the business name
     public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
-    public string ContactPreference { get; set; } = string.Empty;
+    public string? PhoneNumber { get; set; }
     public ServiceProduct Service { get; set; } = ServiceProduct.Other;
     public string Message { get; set; } = string.Empty;
     public string Status { get; set; } = "New";

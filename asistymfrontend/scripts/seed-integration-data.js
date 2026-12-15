@@ -79,10 +79,11 @@ WHERE NOT EXISTS (
   SELECT 1 FROM "BlogPosts" WHERE "IsPublished" AND "ReleaseTime" <= NOW()
 );
 
-INSERT INTO "AboutAdminRecords" ("Title", "Description", "ImageUrl", "Created", "IsPinned")
-SELECT 'Integration test introduction', 'Introduction loaded from the Neon integration branch.', NULL, NOW(), TRUE
+INSERT INTO "AboutAdminRecords" ("Subheader", "Description", "Position", "CreatedAt", "UpdatedAt", "IsPublic")
+SELECT 'Integration test introduction', 'Introduction loaded from the Neon integration branch.',
+       (SELECT COALESCE(MAX("Position"), -1) + 1 FROM "AboutAdminRecords"), NOW(), NOW(), TRUE
 WHERE NOT EXISTS (
-  SELECT 1 FROM "AboutAdminRecords" WHERE "IsPinned"
+  SELECT 1 FROM "AboutAdminRecords" WHERE "Subheader" = 'Integration test introduction'
 );
 `;
 
