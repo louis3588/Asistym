@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
+using AsistymBackend.Service;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -45,7 +46,7 @@ public static partial class WeeklyReviewEndpoints
                 .ExecuteUpdateAsync(s => s.SetProperty(r => r.Status, "Contacted").SetProperty(r => r.ContactedAt, clock.GetUtcNow().UtcDateTime), token);
             return changed == 1 ? Results.NoContent() : Results.Conflict();
         });
-        admin.MapPost("/{reviewId:long}/complete", async (int clientId, long reviewId, Requests.WeeklyReviewEndpoints.WeeklyReviewEndpoints.Finish input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, TimeProvider clock, CancellationToken token) => {
+        admin.MapPost("/{reviewId:long}/complete", async (int clientId, long reviewId, Requests.WeeklyReviewEndpoints.WeeklyReviewEndpoints.Finish input, AsistymDbContext db, IAntiforgery csrf, HttpContext context, TimeProvider clock, ClientNotificationService notifications, CancellationToken token) => {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             if (input.Preos is null || input.Preos < 0 || input.Preos > 10 || decimal.Round(input.Preos.Value, 2) != input.Preos.Value) return Results.BadRequest();
             await using var tx = await db.Database.BeginTransactionAsync(token);
@@ -57,6 +58,10 @@ public static partial class WeeklyReviewEndpoints
             db.WellnessAssessments.Add(new WellnessAssessment { ClientDataId = review.ClientDataId, AssessmentDate = review.ReviewDate, Physical = review.Physical, Dietary = review.Dietary, Social = review.Social, Emotional = review.Emotional, Intellectual = review.Intellectual, Habitual = review.Habitual, Financial = review.Financial, PREOS = input.Preos.Value, CreatedAt = clock.GetUtcNow().UtcDateTime });
             try { await db.SaveChangesAsync(token); }
             catch (DbUpdateException error) when (error.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation }) { return Results.Conflict(); }
+            await notifications.QueueAsync(clientId, ClientNotificationType.AssessmentUpdated,
+                "Your wellness score has been updated", "View your latest progress after your completed review.",
+                "#score-history-heading", $"assessment:{review.Id}", token);
+            await db.SaveChangesAsync(token);
             await tx.CommitAsync(token);
             return Results.NoContent();
         });

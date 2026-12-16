@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AsistymBackend.Service;
 
-public sealed class CalendarService(AsistymDbContext db, TimeProvider clock)
+public sealed class CalendarService(AsistymDbContext db, TimeProvider clock, ClientNotificationService? notifications = null)
 {
     public async Task<List<CalendarEventResponse>> ListAsync(int clientId, CancellationToken token)
     {
@@ -63,6 +63,13 @@ public sealed class CalendarService(AsistymDbContext db, TimeProvider clock)
             request.ScheduledCall = (ScheduledCall)scheduled;
         }
         await db.SaveChangesAsync(token);
+        if (request is not null && notifications is not null)
+        {
+            await notifications.QueueAsync(clientId, ClientNotificationType.CallRequestStatus,
+                "Your call request has been scheduled", "Your practitioner has scheduled an appointment.",
+                "#client-call-requests-heading", $"call-request:{request.Id}:Scheduled", token);
+            await db.SaveChangesAsync(token);
+        }
         if (transaction is not null) await transaction.CommitAsync(token);
         return null;
     }
