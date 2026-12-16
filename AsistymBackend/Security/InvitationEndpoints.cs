@@ -39,11 +39,11 @@ public static partial class InvitationEndpoints
             var expires = now.AddHours(48);
 
             await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, context.RequestAborted);
-            if (await db.Users.AnyAsync(user => user.Email.ToUpper() == normalized, context.RequestAborted) ||
+            if (await db.Users.AnyAsync(user => user.NormalizedEmail == normalized, context.RequestAborted) ||
                 await db.ClientInvitations.AnyAsync(invitation => invitation.NormalizedEmail == normalized, context.RequestAborted))
                 return Results.Conflict(new { error = "An account or invitation already exists for this email." });
 
-            var client = new User { FirstName = firstName, LastName = lastName, Email = email, Role = "Client", AccountState = AccountState.Unactivated };
+            var client = new User { FirstName = firstName, LastName = lastName, Email = email, NormalizedEmail = normalized, Role = "Client", AccountState = AccountState.Unactivated };
             db.Users.Add(client);
             db.ClientData.Add(new ClientData { User = client, FirstName = firstName, LastName = lastName });
             db.ClientInvitations.Add(new ClientInvitation

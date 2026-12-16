@@ -46,7 +46,7 @@
 .about-content h2 { margin: .9rem 0 1.4rem; color: #172519; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.04em; }
 .about-content .prose { max-width: 62rem; }
 .about-content-actions { margin-top: 2rem; }
-.about-passage-list { display: grid; gap: clamp(1.2rem, 3vw, 2rem); }
+.about-passage-list { display: grid; gap: clamp(.7rem, 1.5vw, 1.1rem); }
 .about-passage { scroll-margin-top: 2rem; padding: clamp(1.35rem, 3vw, 2.4rem); border: 1px solid #d5e3d1; border-radius: 20px; background: #fff; box-shadow: 0 1rem 2.5rem rgba(24, 70, 35, .07); }
 .about-passage .prose { max-width: 64rem; }
 .about-loading { color: #536157; font-size: .95rem; }

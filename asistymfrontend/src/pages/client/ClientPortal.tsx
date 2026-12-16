@@ -1,7 +1,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Paperclip } from "lucide-react";
-import { sendRequest, notifySessionChanged } from "../../api";
+import { sendRequest } from "../../api";
 import CalendarBooking from "../../components/CalendarBooking";
 import ClientFiles, { ClientFile } from "../../components/ClientFiles";
 import TaskDetailsModal, { TaskDetails } from "../../components/TaskDetailsModal";
@@ -31,6 +31,7 @@ type ClientWork = {
   nextReviewDate?: string | null;
   notes: SharedNote[];
   tasks: ClientTask[];
+  assessments?: { assessmentDate: string; score: number }[];
 };
 
 type View = "loading" | "login" | "ready" | "error";
@@ -52,7 +53,6 @@ export default function ClientPortal() {
   const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
   const [scores, setScores] = useState<{ assessmentDate: string; score: number }[] | null>(null);
-  const [scoresError, setScoresError] = useState(false);
   const [taskView, setTaskView] = useState<TaskView>("active");
   const [filesOpen, setFilesOpen] = useState(false);
   const [selectedTask, setSelectedTask] = useState<TaskDetails | null>(null);
@@ -69,6 +69,7 @@ export default function ClientPortal() {
 
       if (response.status === 401) {
         setWork(null);
+        setScores(null);
         setView("login");
       } else if (response.status === 403) {
         const sessionResponse = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store", signal });
@@ -78,11 +79,15 @@ export default function ClientPortal() {
           return;
         }
         setWork(null);
+        setScores(null);
         setView("login");
       } else if (!response.ok) {
+        setScores(null);
         setView("error");
       } else {
-        setWork(await response.json() as ClientWork);
+        const data = await response.json() as ClientWork;
+        setWork(data);
+        setScores(data.assessments ?? []);
         setView("ready");
       }
     } catch {
@@ -95,17 +100,6 @@ export default function ClientPortal() {
     void loadWork(controller.signal);
     return () => controller.abort();
   }, [loadWork]);
-
-  useEffect(() => {
-    if (view !== "ready") { setScores(null); return; }
-    const controller = new AbortController();
-    setScoresError(false);
-    fetch("/api/client/assessments", { credentials: "same-origin", cache: "no-store", signal: controller.signal })
-      .then(async response => { if (!response.ok) throw new Error(); return response.json(); })
-      .then(result => { if (!controller.signal.aborted) setScores(result); })
-      .catch(() => { if (!controller.signal.aborted) setScoresError(true); });
-    return () => controller.abort();
-  }, [view]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -125,13 +119,16 @@ export default function ClientPortal() {
         return;
       }
 
-      const result: { passwordChangeRequired: boolean } = await response.json();
+      const result: { passwordChangeRequired: boolean; role?: string } = await response.json();
       form.reset();
       if (result.passwordChangeRequired) {
         setFeedback("This account needs its initial password changed. Please use the administrator sign-in.");
         return;
       }
-      notifySessionChanged();
+      if (result.role === "Admin") {
+        navigate("/admin", { replace: true });
+        return;
+      }
       await loadWork();
     } catch {
       setFeedback("Unable to sign in. Please check your connection and try again.");
@@ -189,7 +186,6 @@ export default function ClientPortal() {
           <>
             <nav className="client-quick-links" aria-label="Client shortcuts"><Link to="/client/weekly-review">Start weekly review →</Link><a href="#calendar-booking">Request a call →</a><Link to="/client/settings">Profile settings →</Link></nav>
             <p role="status">{feedback}</p>
-            {scoresError && <p role="alert">Unable to load your score history.</p>}
             {scores && scores.length >= 2 && <section className="client-score-section" aria-labelledby="score-history-heading">
               <div className="client-score-summary"><div><span>Current score</span><strong>{scores.length ? `${scores[scores.length - 1].score.toFixed(2)} / 10` : "Not yet recorded"}</strong></div><div><span>Average of earlier reviews</span><strong>{scores.length > 1 ? `${(scores.slice(0, -1).reduce((sum, item) => sum + item.score, 0) / (scores.length - 1)).toFixed(2)} / 10` : "No earlier reviews"}</strong></div></div>
               <h2 id="score-history-heading">Your score over time</h2><p>Mean of your seven wellness pillars. These are subjective coaching indicators.</p>

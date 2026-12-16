@@ -190,6 +190,11 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
                 .IsRequired()
                 .HasMaxLength(256);
 
+            entity.Property(e => e.NormalizedEmail)
+                .IsRequired()
+                .HasMaxLength(256);
+            entity.HasIndex(e => e.NormalizedEmail).IsUnique();
+
             entity.Property(e => e.PhoneNumber)
                 .IsRequired()
                 .HasMaxLength(16);

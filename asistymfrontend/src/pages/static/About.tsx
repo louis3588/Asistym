@@ -66,7 +66,6 @@ function About() {
           <div className="about-passage-list">
             {records.length > 0 ? records.map(record => (
               <article className="about-passage" id={`about-passage-${record.id}`} key={record.id}>
-                <span className="eyebrow"><span aria-hidden="true" /> About Asistym</span>
                 <h2>{record.subheader}</h2>
                 {record.description?.trim() && (
                   <div className="prose">
@@ -78,7 +77,6 @@ function About() {
               </article>
             )) : (
               <article className="about-passage">
-                <span className="eyebrow"><span aria-hidden="true" /> The approach</span>
                 <h2>About Asistym</h2>
                 {!loaded && <WellnessLoading label="About page content" />}
                 <div className="prose">

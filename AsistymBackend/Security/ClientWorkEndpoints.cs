@@ -173,7 +173,7 @@ public static partial class ClientWorkEndpoints
         });
 
         var clientArea = app.MapGroup("/api/client/work").RequireAuthorization("Client");
-        clientArea.MapGet("/", async (HttpContext context, AsistymDbContext db, ProfileService profileService) =>
+        clientArea.MapGet("/", async (HttpContext context, AsistymDbContext db, ProfileService profileService, AssessmentService assessmentService) =>
         {
             context.Response.Headers.CacheControl = "no-store";
             if (!int.TryParse(context.User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0)
@@ -195,7 +195,8 @@ public static partial class ClientWorkEndpoints
                     HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready),
                     IsProfileSetupTask = task.Title == ProfileService.ProfileSetupTaskTitle })
                 .ToListAsync(context.RequestAborted);
-            return Results.Ok(new { firstName = client?.FirstName, profileImageUrl = client?.ProfileImageUrl, nextReviewDate, notes, tasks });
+            var assessments = await assessmentService.ListClientAsync(id, context.RequestAborted);
+            return Results.Ok(new { firstName = client?.FirstName, profileImageUrl = client?.ProfileImageUrl, nextReviewDate, notes, tasks, assessments });
         });
     }
 

@@ -54,7 +54,7 @@ public static partial class AccountEndpoints
                 new Claim(ClaimTypes.Role, account.Role), new Claim("session_version", account.SessionVersion.ToString()) };
             await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
                 new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
-            return Results.Ok(new { passwordChangeRequired = false });
+            return Results.Ok(new { passwordChangeRequired = false, role = account.Role });
         }).AllowAnonymous().RequireRateLimiting("authentication");
 
         group.MapPost("/bootstrap-password", async (Requests.AccountEndpoints.AccountEndpoints.BootstrapChange request, HttpContext context, IAntiforgery csrf,
@@ -127,9 +127,8 @@ public static partial class AccountEndpoints
     private static async Task<User?> FindAsync(AsistymDbContext db, string? email)
     {
         if (string.IsNullOrWhiteSpace(email) || email.Length > 256) return null;
-        var normalized = email.Trim().ToLowerInvariant();
-        var matches = await db.Users.Where(user => user.Email.ToLower() == normalized).Take(2).ToListAsync();
-        return matches.Count == 1 ? matches[0] : null;
+        var normalized = email.Trim().ToUpperInvariant();
+        return await db.Users.SingleOrDefaultAsync(user => user.NormalizedEmail == normalized);
     }
 
     private static async Task<bool> ValidCsrf(HttpContext context, IAntiforgery antiforgery)

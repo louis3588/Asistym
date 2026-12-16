@@ -47,7 +47,7 @@ test("public navigation opens the blog and closes the mobile menu", async () => 
     "aria-expanded",
     "false",
   );
-  expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: /blog coming soon/i })).toBeInTheDocument();
 });
 
 test("the contact page collects an enquiry and requires consent", () => {
@@ -204,5 +204,5 @@ test.each([
   renderApp();
 
   expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-  if (path === "/blog") expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
+  if (path === "/blog") expect(await screen.findByRole("heading", { name: /blog coming soon/i })).toBeInTheDocument();
 });
