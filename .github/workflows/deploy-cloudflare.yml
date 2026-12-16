@@ -22,7 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     env:
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      # Repository secrets are sufficient for this single production account.
+      # Keep the known account ID as a final bootstrap fallback so a missing
+      # GitHub setting produces a valid image reference while it is configured.
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '46e75c7ad1c04d452a366fab9f9a111e' }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       RUN_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
@@ -34,6 +37,19 @@ jobs:
         run: |
           git fetch --no-tags origin master
           test "$(git rev-parse FETCH_HEAD)" = "$RUN_SHA"
+
+      - name: Validate Cloudflare deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID must be a 32-character Cloudflare account ID. Add it as a repository secret (or production variable)."
+            exit 1
+          fi
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is missing from the repository or production environment secrets."
+            exit 1
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -47,21 +63,19 @@ jobs:
         run: docker build --tag "asistym-backend:$RUN_SHA" ./AsistymBackend
 
       - name: Push backend image to Cloudflare registry
-        env:
-          REGISTRY_IMAGE: registry.cloudflare.com/${{ vars.CLOUDFLARE_ACCOUNT_ID }}/asistym-backend:${{ github.event.workflow_run.head_sha }}
         run: |
           # Durable Object containers must be configured with the digest returned
           # by the Cloudflare-managed registry, not a mutable tag.
+          REGISTRY_IMAGE="registry.cloudflare.com/${CLOUDFLARE_ACCOUNT_ID}/asistym-backend:${RUN_SHA}"
           docker tag "asistym-backend:$RUN_SHA" "$REGISTRY_IMAGE"
           ./cloudflare/backend/node_modules/.bin/cf containers push --tag "$REGISTRY_IMAGE"
 
       - name: Resolve pushed image digest
         id: image
-        env:
-          REGISTRY_IMAGE: registry.cloudflare.com/${{ vars.CLOUDFLARE_ACCOUNT_ID }}/asistym-backend:${{ github.event.workflow_run.head_sha }}
         shell: bash
         run: |
           set -euo pipefail
+          REGISTRY_IMAGE="registry.cloudflare.com/${CLOUDFLARE_ACCOUNT_ID}/asistym-backend:${RUN_SHA}"
           digest="$(docker image inspect --format '{{join .RepoDigests "\n"}}' "$REGISTRY_IMAGE" \
             | grep '^registry\.cloudflare\.com/' \
             | head -n 1)"
