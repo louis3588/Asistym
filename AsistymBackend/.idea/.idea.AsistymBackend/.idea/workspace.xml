@@ -15,7 +15,14 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="" />
+    <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminClients.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/AdminClients.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/ClientAssessments.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/admin/ClientAssessments.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/styles/admin.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/ClientAssessments.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/ClientAssessments.test.tsx" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
