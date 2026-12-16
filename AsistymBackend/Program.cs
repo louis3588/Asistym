@@ -84,6 +84,7 @@ builder.Services.AddDbContext<AsistymDbContext>(option =>
 builder.Services.AddScoped<SessionValidation>();
 builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<AssessmentService>();
+builder.Services.AddScoped<ClientNotificationService>();
 builder.Services.AddScoped<CalendarService>();
 builder.Services.AddScoped<AboutMeService>();
 builder.Services.AddScoped<ProfileService>();
@@ -197,6 +198,7 @@ app.MapClientWorkEndpoints();
 app.MapInvitationEndpoints();
 app.MapBlogEndpoints();
 app.MapAssessmentEndpoints();
+app.MapNotificationEndpoints();
 app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
 app.MapAboutMeEndpoints();

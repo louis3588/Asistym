@@ -281,6 +281,58 @@ namespace AsistymBackend.Migrations
                     b.ToTable("ClientInvitations");
                 });
 
+            modelBuilder.Entity("AsistymBackend.Models.ClientNotification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Anchor")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<DateTime?>("ClearedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Detail")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("SourceKey")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId", "ClearedAt", "CreatedAt");
+
+                    b.HasIndex("ClientId", "Type", "SourceKey")
+                        .IsUnique();
+
+                    b.ToTable("ClientNotifications");
+                });
+
             modelBuilder.Entity("AsistymBackend.Models.Enquiry", b =>
                 {
                     b.Property<long>("Id")
@@ -889,6 +941,17 @@ namespace AsistymBackend.Migrations
                     b.Navigation("Client");
 
                     b.Navigation("IssuedBy");
+                });
+
+            modelBuilder.Entity("AsistymBackend.Models.ClientNotification", b =>
+                {
+                    b.HasOne("AsistymBackend.Models.User", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Client");
                 });
 
             modelBuilder.Entity("AsistymBackend.Models.EnquiryReply", b =>
