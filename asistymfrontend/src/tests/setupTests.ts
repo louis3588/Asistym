@@ -1,4 +1,7 @@
 import '@testing-library/jest-dom';
+import { resetRequestCaches } from '../api';
+
+afterEach(() => resetRequestCaches());
 
 // Jest 30's jsdom environment does not provide fetch on every supported Node
 // runtime. Tests replace this placeholder with their request-specific mock.

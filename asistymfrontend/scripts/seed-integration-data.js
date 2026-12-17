@@ -39,15 +39,15 @@ const escapedPasswordHash = passwordHash.replaceAll("'", "''");
 
 const sql = `
 UPDATE "Users"
-SET "FirstName" = 'Integration', "LastName" = 'Client', "PasswordHash" = '${escapedPasswordHash}',
+SET "FirstName" = 'Integration', "LastName" = 'Client', "NormalizedEmail" = UPPER(BTRIM("Email")), "PasswordHash" = '${escapedPasswordHash}',
     "PhoneNumber" = '', "City" = '', "DateOfBirth" = '1990-01-01T00:00:00Z', "ProfileImageUrl" = '',
     "AccountState" = 1, "MustChangePassword" = FALSE, "Role" = 'Client',
     "SessionVersion" = gen_random_uuid(), "IsEmailVerified" = FALSE, "IsPhoneNumberVerified" = FALSE,
     "ComfirmationTokenHash" = '', "ConformationTokenExpiry" = NULL, "LastLogin" = NULL
 WHERE "Email" = '${integrationEmail}';
 
-INSERT INTO "Users" ("FirstName", "LastName", "Email", "PasswordHash", "PhoneNumber", "City", "DateOfBirth", "ProfileImageUrl", "AccountState", "MustChangePassword", "Role", "SessionVersion", "IsEmailVerified", "IsPhoneNumberVerified", "ComfirmationTokenHash")
-SELECT 'Integration', 'Client', '${integrationEmail}', '${escapedPasswordHash}', '', '', '1990-01-01T00:00:00Z', '', 1, FALSE, 'Client', gen_random_uuid(), FALSE, FALSE, ''
+INSERT INTO "Users" ("FirstName", "LastName", "Email", "NormalizedEmail", "PasswordHash", "PhoneNumber", "City", "DateOfBirth", "ProfileImageUrl", "AccountState", "MustChangePassword", "Role", "SessionVersion", "IsEmailVerified", "IsPhoneNumberVerified", "ComfirmationTokenHash")
+SELECT 'Integration', 'Client', '${integrationEmail}', UPPER('${integrationEmail}'), '${escapedPasswordHash}', '', '', '1990-01-01T00:00:00Z', '', 1, FALSE, 'Client', gen_random_uuid(), FALSE, FALSE, ''
 WHERE NOT EXISTS (SELECT 1 FROM "Users" WHERE "Email" = '${integrationEmail}');
 
 INSERT INTO "ClientData" ("UserId", "FirstName", "LastName")

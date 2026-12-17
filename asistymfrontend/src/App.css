@@ -1436,7 +1436,7 @@ body {
   50% { opacity: 1; }
 }
 
-.main-nav > .button + .button { margin-left: 0; }
+.main-nav > .button + .button { margin-left: -8px; }
 
 .contact-grid {
   grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
@@ -1453,6 +1453,11 @@ body {
 .blog-label-dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; }
 .blog-label button { border: 0; background: transparent; color: #172519; cursor: pointer; font-size: 1rem; }
 .blog-label-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; }
+.blog-coming-soon { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #86b77d; border-radius: 18px; color: #f5fbf2; background: linear-gradient(135deg, #2d7a3c, #174f2b); box-shadow: 0 1rem 2.5rem rgba(24, 70, 35, .14); }
+.blog-coming-soon-mark { display: grid; flex: 0 0 3rem; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #1c5a2c; background: #dff0db; font-size: 1.35rem; }
+.blog-coming-soon-eyebrow { margin: 0 0 .25rem; color: #ccebc5; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.blog-coming-soon h2 { margin: 0; color: #fff; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.03em; }
+.blog-coming-soon p:last-child { margin: .45rem 0 0; color: #e2f2df; }
 
 @media (max-width: 700px) {
   .contact-grid, .admin-summary { grid-template-columns: 1fr; }

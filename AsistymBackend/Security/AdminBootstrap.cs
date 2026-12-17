@@ -20,7 +20,7 @@ public static class AdminBootstrap
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         if (await db.Users.AnyAsync(user => user.Role == "Admin"))
             throw new InvalidOperationException("An administrator already exists; bootstrap is disabled.");
-        var matches = await db.Users.Where(user => user.Email.ToLower() == email.ToLower()).Take(2).ToListAsync();
+        var matches = await db.Users.Where(user => user.NormalizedEmail == email.ToUpperInvariant()).Take(2).ToListAsync();
         if (matches.Count != 1 || matches[0].AccountState != AccountState.Unactivated || !string.IsNullOrEmpty(matches[0].PasswordHash))
             throw new InvalidOperationException("Expected exactly one inactive account without a password.");
         var account = matches[0];

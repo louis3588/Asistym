@@ -10,7 +10,7 @@ public static class AboutMeEndpoints
     {
         app.MapGet("/api/about", async (AboutMeService service, HttpContext context, CancellationToken cancellationToken) =>
         {
-            context.Response.Headers.CacheControl = "no-store";
+            context.Response.Headers.CacheControl = "public, max-age=0, s-maxage=60, stale-while-revalidate=300";
             return Results.Ok(await service.ListPublicAsync(cancellationToken));
         }).AllowAnonymous();
 

@@ -18,6 +18,7 @@ test("renders public passages in order with matching anchor buttons", async () =
   expect(screen.getByRole("link", { name: "Our Founder" })).toHaveAttribute("href", "#about-passage-1");
   expect(screen.getByText("First belief.")).toBeInTheDocument();
   expect(screen.getByText("Second belief.")).toBeInTheDocument();
+  expect(screen.queryByText("About Asistym", { selector: ".eyebrow" })).not.toBeInTheDocument();
 });
 
 test("keeps the public fallback readable when no passages are available", async () => {

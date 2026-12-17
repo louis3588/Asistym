@@ -29,17 +29,20 @@ function Header() {
   useEffect(() => {
     let active = true;
     let latestRequest = 0;
+    let requestController: AbortController | null = null;
     const refresh = () => {
+      requestController?.abort();
+      requestController = new AbortController();
       const request = ++latestRequest;
-      void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+      void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store", signal: requestController.signal })
         .then(response => response.ok ? response.json() : null)
         .then(session => { if (active && request === latestRequest) setSignedIn(session?.authenticated === true); })
-        .catch(() => { if (active && request === latestRequest) setSignedIn(false); });
+        .catch(error => { if (active && request === latestRequest && error?.name !== "AbortError") setSignedIn(false); });
     };
     refresh();
     window.addEventListener("asistym:session-changed", refresh);
     window.addEventListener("focus", refresh);
-    return () => { active = false; window.removeEventListener("asistym:session-changed", refresh); window.removeEventListener("focus", refresh); };
+    return () => { active = false; requestController?.abort(); window.removeEventListener("asistym:session-changed", refresh); window.removeEventListener("focus", refresh); };
   }, []);
 
   async function logout() {

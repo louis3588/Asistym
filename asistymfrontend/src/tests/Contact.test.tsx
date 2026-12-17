@@ -52,6 +52,7 @@ test("keeps submission disabled until consent is selected and supports a differe
 
   const submit = screen.getByRole("button", { name: /send enquiry/i });
   expect(submit).toBeDisabled();
+  expect(screen.queryByRole("option", { name: /6 month commitment/i })).not.toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/country code/i), { target: { value: "IE" } });
   fireEvent.change(screen.getByLabelText(/^phone number/i), { target: { value: "851234567" } });
   expect(screen.getByLabelText(/^phone number/i)).toHaveValue("851234567");

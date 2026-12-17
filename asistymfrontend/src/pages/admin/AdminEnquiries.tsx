@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { sendRequest, notifySessionChanged } from "../../api";
+import { sendRequest } from "../../api";
 import { Link } from "react-router-dom";
 import AdminCalendar from "./AdminCalendar";
 import DashboardStorage from "../../components/DashboardStorage";
@@ -57,7 +57,6 @@ export default function AdminEnquiries() {
         setFeedback("");
         return;
       }
-      notifySessionChanged();
       await load();
     } catch { setFeedback("Sign-in failed. Please check your details and try again."); }
   }

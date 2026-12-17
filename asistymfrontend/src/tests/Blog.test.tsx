@@ -12,6 +12,14 @@ test("public article renders content as text", async () => {
   expect(document.querySelector("script")).toBeNull();
 });
 
+test("public blog shows the coming-soon panel when no posts are published", async () => {
+  jest.spyOn(window, "fetch").mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Blog /></MemoryRouter>);
+
+  expect(await screen.findByRole("heading", { name: /blog coming soon/i })).toBeInTheDocument();
+  expect(screen.getByRole("status")).toHaveClass("blog-coming-soon");
+});
+
 test("admin can create a scheduled post", async () => {
   const fetchMock = jest.spyOn(window, "fetch")
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
