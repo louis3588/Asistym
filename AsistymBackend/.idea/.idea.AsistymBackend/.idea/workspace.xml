@@ -22,6 +22,7 @@
       <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/styles/admin.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/styles/admin.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/App.test.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/tests/ClientAssessments.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/tests/ClientAssessments.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.github/workflows/deploy-cloudflare.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../.github/workflows/deploy-cloudflare.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,6 +73,23 @@
       <entry key="H4" value="66.24143764004386" />
       <entry key="D1" value="270.4835137604962" />
       <entry key="W1" value="437.33164362914687" />
+      <entry key="MS100" value="1.1961460331557925" />
+      <entry key="MS500" value="1.751592438939706" />
+      <entry key="S2" value="2.7786450234623787" />
+      <entry key="S5" value="4.753867790855018" />
+      <entry key="S10" value="7.1337015350382345" />
+      <entry key="S30" value="11.04118811137787" />
+      <entry key="S60" value="12.748024947498777" />
+      <entry key="M2" value="13.792767811368266" />
+      <entry key="M5" value="14.495576217122647" />
+      <entry key="M10" value="14.74401253944978" />
+      <entry key="M15" value="14.828506852214549" />
+      <entry key="M30" value="14.957550944357331" />
+      <entry key="H1" value="17.25312204482032" />
+      <entry key="H2" value="32.55454033280648" />
+      <entry key="H4" value="66.71471523260541" />
+      <entry key="D1" value="265.43809605664745" />
+      <entry key="W1" value="422.3155241957846" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -110,6 +128,35 @@
       <entry key="H4" value="66.5731132447014" />
       <entry key="D1" value="299.73979829117917" />
       <entry key="W1" value="500.6343624696908" />
+      <entry key="M2" value="2.193719376264889E-234" />
+      <entry key="M5" value="1.0291987739856383E-93" />
+      <entry key="M10" value="8.431292388312396E-47" />
+      <entry key="M15" value="3.7125737251330847E-31" />
+      <entry key="M30" value="1.7416009942201822E-15" />
+      <entry key="H1" value="1.7900621783735136E-7" />
+      <entry key="H2" value="0.0029694868724352485" />
+      <entry key="H4" value="0.4456411738124634" />
+      <entry key="D1" value="30.727714929716555" />
+      <entry key="W1" value="63.74801815385898" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8838722783787386" />
+      <entry key="MS500" value="1.6472145880532922" />
+      <entry key="S2" value="2.698323928021158" />
+      <entry key="S5" value="4.631425488669416" />
+      <entry key="S10" value="7.028183981874594" />
+      <entry key="S30" value="10.989526432669942" />
+      <entry key="S60" value="12.719486295770704" />
+      <entry key="M2" value="13.777758015686889" />
+      <entry key="M5" value="14.489385543706847" />
+      <entry key="M10" value="14.740885279225086" />
+      <entry key="M15" value="14.826414856356973" />
+      <entry key="M30" value="14.956500425629883" />
+      <entry key="H1" value="17.252572721255774" />
+      <entry key="H2" value="32.55715547623371" />
+      <entry key="H4" value="67.159945155497" />
+      <entry key="D1" value="296.1640514130025" />
+      <entry key="W1" value="486.0630346202846" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -132,6 +179,7 @@
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;development&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -365,6 +413,7 @@
     <MESSAGE value="cached data performance tune" />
     <MESSAGE value="client notifications" />
     <option name="LAST_COMMIT_MESSAGE" value="client notifications" />
+    <option name="LAST_COMMIT_MESSAGE" value="deploy cloudflare from image" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
