@@ -3,11 +3,12 @@ import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/c
 // R2 is part of the production backend. Set ASISTYM_ENABLE_R2=false only for
 // an intentional deployment without file storage and scheduled recovery.
 const filesEnabled = process.env.ASISTYM_ENABLE_R2 !== "false";
+const backendImage = process.env.ASISTYM_IMAGE || "registry.cloudflare.com/46e75c7ad1c04d452a366fab9f9a111e/asistym-backend@sha256:028205cef7ad08f1a9efb37f73204aab080e9083a88044d5c8475dc6e3c580b0";
 
 const backend = defineContainer({
   name: "asistym-backend",
   schedulingPolicy: "durable-object",
-  images: { base: { reference: "registry.cloudflare.com/46e75c7ad1c04d452a366fab9f9a111e/asistym-backend@sha256:028205cef7ad08f1a9efb37f73204aab080e9083a88044d5c8475dc6e3c580b0" } },
+  images: { base: { reference: backendImage } },
 });
 
 const documentConverter = defineContainer({
