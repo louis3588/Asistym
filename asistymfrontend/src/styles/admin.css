@@ -428,6 +428,9 @@
 @media (prefers-reduced-motion: reduce) { .wellness-loading-spinner, .wellness-loading-icon { animation: none; } }
 
 /* Client directory and overview refinements */
+.client-overview-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.client-overview-wellness-tile { grid-column: span 2; grid-row: auto; }
+.client-overview-tile-large { grid-column: span 2; }
 .admin-clients-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.25rem; margin: 1.25rem 0 1.6rem; }
 .admin-clients-heading h1 { margin: .35rem 0 0; }
 .admin-add-client-button { display: inline-flex; align-items: center; gap: .5rem; padding: .68rem .95rem !important; border: 1px solid #82b77c !important; border-radius: 10px !important; color: #1b5c30 !important; background: transparent !important; font-weight: 700; white-space: nowrap; }
@@ -475,6 +478,8 @@
 .client-invite-note { margin: 0; color: #68766b; font-size: .84rem; line-height: 1.45; }
 .client-invite-actions { display: flex; justify-content: flex-end; gap: .6rem; }
 .client-invite-actions .button { margin: 0; }
+.invitation-delivery-sent { border: 1px solid #a8d09e; border-radius: 10px; background: #edf7ea; color: #1d642f; }
+.invitation-delivery-failed { border: 1px solid #e5b9b7; border-radius: 10px; background: #fff7f6; color: #8c2027; }
 .client-overview-wellness-tile { display: block; grid-column: span 2; grid-row: span 2; min-height: 21rem; padding: 1rem; background: linear-gradient(135deg, #d9edd3, #f0f7e9) !important; }
 .client-overview-tile:not(.client-overview-wellness-tile):not(.client-overview-tile-large) { align-self: start; }
 .client-overview-tile-heading { display: flex; align-items: center; gap: .65rem; margin-bottom: .7rem; }
@@ -492,6 +497,7 @@
 .assessment-graph-dot span { width: .46rem; height: .46rem; border-radius: 50%; background: #9fba9a; transition: transform .2s ease, background .2s ease; }
 .assessment-graph-dot:hover span, .assessment-graph-dot.is-selected span { transform: scale(1.45); background: #34774b; }
 @media (max-width: 760px) {
+  .client-overview-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-clients-heading { align-items: flex-start; flex-direction: column; }
   .admin-add-client-button { align-self: stretch; justify-content: center; }
   .client-overview-wellness-tile { grid-column: span 2; grid-row: auto; }
@@ -512,6 +518,7 @@
   .admin-directory-panel-full .client-directory td[data-label="Access"] button, .admin-directory-panel-full .client-directory td[data-label="Client overview"] button, .admin-directory-panel-full .client-directory td[data-label="Contact"] a { max-width: 100%; justify-self: start; white-space: normal; }
 }
 @media (max-width: 520px) {
+  .client-overview-tiles { grid-template-columns: 1fr; }
   .client-invite-fields { grid-template-columns: 1fr; }
   .client-invite-email { grid-column: auto; }
   .client-overview-wellness-tile { grid-column: auto; grid-row: auto; }

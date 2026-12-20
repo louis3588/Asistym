@@ -418,7 +418,7 @@ function client() {
             '-h', '127.0.0.1', '-p', String(dbPort), '-U', 'catalystic_test', '-d', 'catalystic_auth_test', '-tAc',
             'SELECT "IsEmailVerified" FROM "Users" WHERE "Email" = \'invited@example.invalid\'',
         ]).trim();
-        assert.equal(emailVerified, 'f');
+        assert.equal(emailVerified, 't');
         assert.equal((await afterChange.request('PATCH', `/api/admin/clients/${invitedAccount.id}/access`, { active: false }, adminToken)).status, 204);
         assert.equal((await invitedClient.request('GET', '/api/client/work/')).status, 401);
         assert.equal((await afterChange.request('PATCH', `/api/admin/clients/${invitedAccount.id}/access`, { active: true }, adminToken)).status, 204);

@@ -43,7 +43,14 @@ r2Environment.R2__ENABLED = configuredR2Keys.length === r2Keys.length ? "true" :
 
 const child = spawn(process.execPath, [path.join(__dirname, "start-backend.js")], {
   cwd: path.resolve(__dirname, ".."),
-  env: { ...process.env, ...Object.fromEntries(required.map(key => [key, test[key]])), ...r2Environment },
+  env: {
+    ...process.env,
+    ...Object.fromEntries(required.map(key => [key, test[key]])),
+    ...r2Environment,
+    // Integration tests must never send real email, even if a developer's
+    // production Cloudflare token is present in the local environment.
+    EMAIL_SEND_ENABLED: "false",
+  },
   stdio: "inherit",
 });
 

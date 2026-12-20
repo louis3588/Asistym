@@ -191,7 +191,8 @@ test("administrator explicitly approves and creates an invitation", async () => 
   fireEvent.change(screen.getByLabelText(/^email$/i), { target: { value: "alex@example.com" } });
   fireEvent.click(screen.getByLabelText(/personally approved/i));
   fireEvent.click(screen.getByRole("button", { name: /create invitation/i }));
-  expect((await screen.findByLabelText(/one-time invitation link/i) as HTMLInputElement).value).toContain("/onboarding#invitation-token");
+  expect((await screen.findByLabelText(/development invitation link/i) as HTMLInputElement).value).toContain("/onboarding#invitation-token");
+  expect(await screen.findByText(/invitation email sent/i)).toBeInTheDocument();
   window.fetch = originalFetch;
 });
 

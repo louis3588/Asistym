@@ -109,6 +109,9 @@ export default function AdminClients() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [invitationLink, setInvitationLink] = useState("");
+  const [invitationId, setInvitationId] = useState<number | null>(null);
+  const [invitationDelivery, setInvitationDelivery] = useState<"sent" | "failed" | null>(null);
+  const [invitationDeliveryError, setInvitationDeliveryError] = useState("");
   const deactivateDialog = useRef<HTMLDialogElement>(null);
   const [pendingDeactivation, setPendingDeactivation] = useState<Client | null>(null);
   const [assessmentVersion, setAssessmentVersion] = useState(0);
@@ -132,6 +135,9 @@ export default function AdminClients() {
     setInviteOpen(true);
     setInviteMode("enquiry");
     setInvitationLink("");
+    setInvitationId(null);
+    setInvitationDelivery(null);
+    setInvitationDeliveryError("");
     setFeedback("");
   }, []);
 
@@ -302,6 +308,8 @@ export default function AdminClients() {
     setBusy(true);
     setFeedback("");
     setInvitationLink("");
+    setInvitationDelivery(null);
+    setInvitationDeliveryError("");
 
     try {
       const selectedEnquiryId = String(data.get("enquiryId") || "");
@@ -322,11 +330,16 @@ export default function AdminClients() {
       });
 
       if (!response.ok) throw new Error();
-      const result: { token: string } = await response.json();
-      setInvitationLink(`${window.location.origin}/onboarding#${result.token}`);
+      const result: { invitationId: number; token?: string | null; delivery?: "sent" | "failed"; deliveryError?: string | null } = await response.json();
+      setInvitationId(result.invitationId);
+      setInvitationDelivery(result.delivery === "failed" ? "failed" : "sent");
+      setInvitationDeliveryError(result.deliveryError || "");
+      if (result.token) setInvitationLink(`${window.location.origin}/onboarding#${result.token}`);
       form.reset();
       setFeedback(
-        "Invitation created. Share the link securely with the intended client.",
+        result.delivery === "failed"
+          ? "The invitation was created, but the email could not be sent. You can retry it below."
+          : "Invitation created and email sent.",
       );
 
       const clientsResponse = await fetch("/api/admin/clients/", {
@@ -338,6 +351,27 @@ export default function AdminClients() {
       setFeedback(
         "Unable to create the invitation. The email may already have an account or invitation.",
       );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resendInvitation() {
+    if (!invitationId || busy) return;
+    setBusy(true);
+    setInvitationDeliveryError("");
+    try {
+      const response = await sendRequest(`/api/admin/invitations/${invitationId}/resend`, "POST", {});
+      if (!response.ok) throw new Error();
+      const result: { token?: string | null; delivery?: "sent" | "failed"; deliveryError?: string | null } = await response.json();
+      setInvitationDelivery(result.delivery === "failed" ? "failed" : "sent");
+      setInvitationDeliveryError(result.deliveryError || "");
+      if (result.token) setInvitationLink(`${window.location.origin}/onboarding#${result.token}`);
+      setFeedback(result.delivery === "failed" ? "Email delivery failed again. Please check the sender configuration." : "Invitation email sent.");
+    } catch {
+      setInvitationDelivery("failed");
+      setInvitationDeliveryError("Unable to retry email delivery.");
+      setFeedback("Unable to retry email delivery.");
     } finally {
       setBusy(false);
     }
@@ -429,9 +463,10 @@ export default function AdminClients() {
                   </div>
                   {inviteMode === "enquiry" ? <label>Enquiry to invite<select name="enquiryId" required defaultValue="" disabled={enquiriesLoading || enquiries.length === 0}><option value="">{enquiriesLoading ? "Loading enquiries…" : enquiries.length ? "Choose an enquiry" : "No enquiries available"}</option>{enquiries.map(enquiry => <option key={enquiry.id} value={enquiry.id}>{enquiry.name} — {enquiry.email}</option>)}</select></label> : <div className="client-invite-fields"><label>First name<input name="firstName" maxLength={64} required /></label><label>Last name (optional)<input name="lastName" maxLength={64} /></label><label className="client-invite-email">Email<input name="email" type="email" maxLength={254} required /></label></div>}
                   <label className="check-label"><input name="manuallyApproved" type="checkbox" required /> I have personally approved this client for onboarding.</label>
-                  <p className="client-invite-note">The invitation link is shown once and expires after 48 hours. Email delivery will be added later.</p>
+                  <p className="client-invite-note">The invitation email contains a one-time link that expires after 48 hours.</p>
                   <div className="client-invite-actions"><button type="button" onClick={() => setInviteOpen(false)}>Cancel</button><button className="button book-button" disabled={busy || (inviteMode === "enquiry" && enquiries.length === 0)}>Create invitation</button></div>
-                  {invitationLink && <div className="invitation-result"><label>One-time invitation link<input value={invitationLink} readOnly onFocus={event => event.currentTarget.select()} /></label><p>Share this link securely with the intended client.</p><button type="button" onClick={() => setInvitationLink("")}>Hide link</button></div>}
+                  {invitationDelivery && <div className={`invitation-result invitation-delivery-${invitationDelivery}`} role="status"><strong>{invitationDelivery === "sent" ? "Invitation email sent" : "Invitation email failed"}</strong>{invitationDeliveryError && <p>{invitationDeliveryError}</p>}{invitationDelivery === "failed" && <button type="button" onClick={() => void resendInvitation()} disabled={busy}>Retry email</button>}</div>}
+                  {invitationLink && <div className="invitation-result"><label>Development invitation link<input value={invitationLink} readOnly onFocus={event => event.currentTarget.select()} /></label><p>This local development link is shown for testing only.</p><button type="button" onClick={() => setInvitationLink("")}>Hide link</button></div>}
                 </form>
               </section>
             </div>}

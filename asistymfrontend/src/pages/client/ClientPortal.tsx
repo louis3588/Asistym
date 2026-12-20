@@ -248,6 +248,7 @@ export default function ClientPortal() {
             <p>Use the account you set up with your invitation.</p>
             <label>Email <input name="email" type="email" autoComplete="username" required /></label>
             <label>Password <input name="password" type="password" autoComplete="current-password" required /></label>
+            <p><Link to="/forgot-password">Forgot your password?</Link></p>
             <button className="button book-button" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
             <p role="status">{feedback}</p>
           </form>

@@ -1,5 +1,12 @@
 namespace AsistymBackend.Models;
 
+public enum InvitationEmailStatus
+{
+    Pending,
+    Sent,
+    Failed
+}
+
 public class ClientInvitation
 {
     public long Id { get; set; }
@@ -12,4 +19,10 @@ public class ClientInvitation
     public DateTime? AcceptedAt { get; set; }
     public int IssuedById { get; set; }
     public User IssuedBy { get; set; } = null!;
+    public InvitationEmailStatus EmailStatus { get; set; } = InvitationEmailStatus.Pending;
+    public int EmailSendAttempts { get; set; }
+    public DateTime? EmailLastAttemptAt { get; set; }
+    public DateTime? EmailSentAt { get; set; }
+    public string? EmailMessageId { get; set; }
+    public string? EmailLastError { get; set; }
 }

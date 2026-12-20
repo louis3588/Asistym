@@ -1,6 +1,9 @@
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
+using AsistymBackend.Service.Interface;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -32,12 +35,76 @@ public static partial class AccountEndpoints
             return Results.Ok(new { token = antiforgery.GetAndStoreTokens(context).RequestToken });
         }).AllowAnonymous();
 
+        group.MapPost("/forgot-password", async (Requests.AccountEndpoints.AccountEndpoints.ForgotPassword request,
+            HttpContext context, IAntiforgery csrf, AsistymDbContext db, IEmailSender emailSender,
+            IConfiguration configuration, IHostEnvironment environment, TimeProvider clock) =>
+        {
+            if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
+
+            var account = await FindAsync(db, request.Email);
+            if (account is { AccountState: AccountState.Activated } && !string.IsNullOrWhiteSpace(account.PasswordHash))
+            {
+                var now = clock.GetUtcNow().UtcDateTime;
+                await db.PasswordResetTokens
+                    .Where(token => token.UserId == account.Id && token.UsedAt == null)
+                    .ExecuteUpdateAsync(update => update.SetProperty(token => token.UsedAt, now), context.RequestAborted);
+
+                var secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+                var resetToken = new PasswordResetToken
+                {
+                    UserId = account.Id,
+                    TokenHash = Hash(secret),
+                    CreatedAt = now,
+                    ExpiresAt = now.AddMinutes(15),
+                };
+                db.PasswordResetTokens.Add(resetToken);
+                await db.SaveChangesAsync(context.RequestAborted);
+
+                var baseUrl = GetPublicBaseUrl(configuration, environment);
+                await emailSender.SendPasswordResetAsync(account.Email, account.FirstName,
+                    $"{baseUrl}/forgot-password#{secret}", resetToken.ExpiresAt, context.RequestAborted);
+            }
+
+            // This response is intentionally identical for known and unknown addresses.
+            return Results.NoContent();
+        }).AllowAnonymous().RequireRateLimiting("authentication");
+
+        group.MapPost("/reset-password", async (Requests.AccountEndpoints.AccountEndpoints.ResetPassword request,
+            HttpContext context, IAntiforgery csrf, AsistymDbContext db, IPasswordHasher<User> hasher, TimeProvider clock) =>
+        {
+            if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
+            if (request.Token is not { Length: 64 } || !request.Token.All(Uri.IsHexDigit) || !ValidPassword(request.NewPassword))
+                return Results.BadRequest(new { error = "The reset link is invalid or the password is not valid." });
+
+            var now = clock.GetUtcNow().UtcDateTime;
+            await using var transaction = await db.Database.BeginTransactionAsync(context.RequestAborted);
+            var token = await db.PasswordResetTokens.Include(item => item.User)
+                .SingleOrDefaultAsync(item => item.TokenHash == Hash(request.Token.ToUpperInvariant()) &&
+                    item.UsedAt == null && item.ExpiresAt > now, context.RequestAborted);
+            if (token?.User is not { AccountState: AccountState.Activated })
+                return Results.BadRequest(new { error = "The reset link is invalid or has expired." });
+
+            var consumed = await db.PasswordResetTokens
+                .Where(item => item.Id == token.Id && item.UsedAt == null && item.ExpiresAt > now)
+                .ExecuteUpdateAsync(update => update.SetProperty(item => item.UsedAt, now), context.RequestAborted);
+            if (consumed != 1) return Results.BadRequest(new { error = "The reset link is invalid or has expired." });
+
+            token.User.PasswordHash = hasher.HashPassword(token.User, request.NewPassword!);
+            token.User.MustChangePassword = false;
+            token.User.BootstrapExpiresAt = null;
+            token.User.SessionVersion = Guid.NewGuid();
+            await db.SaveChangesAsync(context.RequestAborted);
+            await transaction.CommitAsync(context.RequestAborted);
+            return Results.NoContent();
+        }).AllowAnonymous().RequireRateLimiting("authentication");
+
         group.MapPost("/login", async (Requests.AccountEndpoints.AccountEndpoints.Credentials request, HttpContext context, IAntiforgery csrf,
             AsistymDbContext db, IPasswordHasher<User> hasher, TimeProvider clock) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var account = await FindAsync(db, request.Email);
             if (!Verify(account, request.Password, hasher)) return Results.Unauthorized();
+            if (account!.Role == "Client" && !account.IsEmailVerified) return Results.Unauthorized();
             if (account!.MustChangePassword)
             {
                 if (account.BootstrapExpiresAt <= DateTime.UtcNow || account.BootstrapExpiresAt == null)
@@ -107,6 +174,16 @@ public static partial class AccountEndpoints
     }
 
     private static bool ValidPassword(string? password) => password is { Length: >= 12 and <= 256 };
+
+    private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
+
+    private static string GetPublicBaseUrl(IConfiguration configuration, IHostEnvironment environment)
+    {
+        var configured = configuration["App:PublicBaseUrl"] ?? configuration["APP_PUBLIC_BASE_URL"];
+        return string.IsNullOrWhiteSpace(configured)
+            ? environment.IsDevelopment() ? "http://localhost:3000" : "https://asistym.co.uk"
+            : configured.TrimEnd('/');
+    }
 
     private static bool Verify(User? user, string? password, IPasswordHasher<User> hasher)
     {

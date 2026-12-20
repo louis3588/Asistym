@@ -152,6 +152,7 @@ export default function AdminEnquiries() {
         <h2>Administrator sign in</h2>
         <label>Email <input name="email" type="email" autoComplete="username" required /></label>
         <label>Password <input name="password" type="password" autoComplete="current-password" required /></label>
+        <p><Link to="/forgot-password">Forgot your password?</Link></p>
         <button className="button book-button" type="submit">Sign in</button>
       </form>}
       {view === "login" && bootstrap && <form className="enquiry-form" onSubmit={setInitialPassword}>
