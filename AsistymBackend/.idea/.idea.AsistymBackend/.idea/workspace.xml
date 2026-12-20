@@ -16,10 +16,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cloudflare/backend/cloudflare.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../cloudflare/backend/cloudflare.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cloudflare/backend/worker.js" beforeDir="false" afterPath="$PROJECT_DIR$/../cloudflare/backend/worker.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../asistymfrontend/src/integration/ClientFeatures.integration.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.github/workflows/main.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../.github/workflows/main.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -139,7 +137,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "development",
+    "git-widget-placeholder": "#61 on master",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
