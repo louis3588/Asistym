@@ -23,4 +23,9 @@
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" PrivateAssets="all" />
     </ItemGroup>
 
+    <ItemGroup>
+      <EmbeddedResource Include="Emails\Invitation.html" LogicalName="AsistymBackend.EmailTemplates.Invitation.html" />
+      <EmbeddedResource Include="Emails\ForgotPassword.html" LogicalName="AsistymBackend.EmailTemplates.ForgotPassword.html" />
+    </ItemGroup>
+
 </Project>

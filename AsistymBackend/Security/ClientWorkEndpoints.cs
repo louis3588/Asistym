@@ -130,18 +130,21 @@ public static partial class ClientWorkEndpoints
             return Results.StatusCode(StatusCodes.Status201Created);
         });
 
-        admin.MapPost("/{id:int}/shared-notes", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.NoteRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPost("/{id:int}/shared-notes", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.NoteRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db, ClientNotificationService notifications) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var content = request.Content?.Trim() ?? "";
             if (content.Length is < 1 or > 4000) return Results.BadRequest();
             if (!await IsClient(db, id, context.RequestAborted)) return Results.NotFound();
-            db.SharedClientNotes.Add(new SharedClientNote { ClientId = id, Content = content, SharedAt = DateTime.UtcNow });
+            var note = new SharedClientNote { ClientId = id, Content = content, SharedAt = DateTime.UtcNow };
+            db.SharedClientNotes.Add(note);
+            await db.SaveChangesAsync(context.RequestAborted);
+            await notifications.QueueAsync(id, ClientNotificationType.NoteShared, "A new note is waiting for you", "Review the latest note shared by your practitioner.", "#client-notes-heading", $"note:{note.Id}", context.RequestAborted);
             await db.SaveChangesAsync(context.RequestAborted);
             return Results.StatusCode(StatusCodes.Status201Created);
         });
 
-        admin.MapPost("/{id:int}/tasks", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.TaskRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        admin.MapPost("/{id:int}/tasks", async (int id, Requests.ClientWorkEndpoints.ClientWorkEndpoints.TaskRequest request, HttpContext context, IAntiforgery csrf, AsistymDbContext db, ClientNotificationService notifications) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var title = request.Title?.Trim() ?? "";
@@ -169,11 +172,13 @@ public static partial class ClientWorkEndpoints
                 task.FileLinks.Add(new StoredFileTask { StoredFile = attachedFile });
             }
             await db.SaveChangesAsync(context.RequestAborted);
+            await notifications.QueueAsync(id, ClientNotificationType.TaskAssigned, "A new task has been assigned", task.Title, "#client-tasks-heading", $"task:{task.Id}", context.RequestAborted);
+            await db.SaveChangesAsync(context.RequestAborted);
             return Results.StatusCode(StatusCodes.Status201Created);
         });
 
         var clientArea = app.MapGroup("/api/client/work").RequireAuthorization("Client");
-        clientArea.MapGet("/", async (HttpContext context, AsistymDbContext db, ProfileService profileService) =>
+        clientArea.MapGet("/", async (HttpContext context, AsistymDbContext db, ProfileService profileService, AssessmentService assessmentService, ClientNotificationService notifications) =>
         {
             context.Response.Headers.CacheControl = "no-store";
             if (!int.TryParse(context.User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0)
@@ -195,7 +200,9 @@ public static partial class ClientWorkEndpoints
                     HasAttachedFile = db.StoredFileTasks.Any(link => link.ClientTaskId == task.Id && link.StoredFile.Status == StoredFileStatus.Ready),
                     IsProfileSetupTask = task.Title == ProfileService.ProfileSetupTaskTitle })
                 .ToListAsync(context.RequestAborted);
-            return Results.Ok(new { firstName = client?.FirstName, profileImageUrl = client?.ProfileImageUrl, nextReviewDate, notes, tasks });
+            var assessments = await assessmentService.ListClientAsync(id, context.RequestAborted);
+            var clientNotifications = await notifications.ListAsync(id, context.RequestAborted);
+            return Results.Ok(new { firstName = client?.FirstName, profileImageUrl = client?.ProfileImageUrl, nextReviewDate, notes, tasks, assessments, notifications = clientNotifications });
         });
     }
 

@@ -1,7 +1,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { sendRequest } from "../../api";
-import { CalendarDays, ClipboardCheck, FileText, CalendarRange, LockKeyhole, MessageSquare, ListChecks, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, ClipboardCheck, FileText, CalendarRange, LockKeyhole, MessageSquare, ListChecks, X, UserPlus, Bell, type LucideIcon } from "lucide-react";
 import ClientAssessments from "./ClientAssessments";
 import CalendarBooking from "../../components/CalendarBooking";
 import WeeklyReviews from "./WeeklyReviews";
@@ -41,6 +41,7 @@ type Task = {
   hasAttachedFile?: boolean;
 };
 type AvailableFile = { id: number; displayName: string; status: number };
+type Enquiry = { id: number; name: string; email: string; phoneNumber?: string | null; service: number | string; status: string; createdAt: string };
 type Detail = {
   client: Client;
   privateNotes: Note[];
@@ -56,8 +57,8 @@ type Detail = {
 type OverviewTile = "reviews" | "assessments" | "files" | "calendar" | "private-notes" | "shared-notes" | "tasks";
 
 const overviewTiles: { key: OverviewTile; label: string; description: string; icon: LucideIcon; className?: string }[] = [
-  { key: "reviews", label: "Weekly reviews", description: "Latest check-in and follow-up status.", icon: ClipboardCheck },
   { key: "assessments", label: "Wellness assessments", description: "Client progress across seven pillars.", icon: CalendarDays },
+  { key: "reviews", label: "Weekly reviews", description: "Latest check-in and follow-up status.", icon: ClipboardCheck },
   { key: "files", label: "Files", description: "Shared documents and access settings.", icon: FileText },
   { key: "calendar", label: "Client calendar", description: "Appointments and call requests.", icon: CalendarRange },
   { key: "private-notes", label: "Private notes", description: "Practitioner-only notes.", icon: LockKeyhole },
@@ -108,12 +109,51 @@ export default function AdminClients() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [invitationLink, setInvitationLink] = useState("");
+  const [invitationId, setInvitationId] = useState<number | null>(null);
+  const [invitationDelivery, setInvitationDelivery] = useState<"sent" | "failed" | null>(null);
+  const [invitationDeliveryError, setInvitationDeliveryError] = useState("");
   const deactivateDialog = useRef<HTMLDialogElement>(null);
   const [pendingDeactivation, setPendingDeactivation] = useState<Client | null>(null);
   const [assessmentVersion, setAssessmentVersion] = useState(0);
   const [availableFiles, setAvailableFiles] = useState<AvailableFile[]>([]);
   const [activeTile, setActiveTile] = useState<OverviewTile | null>(null);
   const [taskUploadProgress, setTaskUploadProgress] = useState<TransferProgress | null>(null);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteMode, setInviteMode] = useState<"enquiry" | "manual">("enquiry");
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [enquiriesLoading, setEnquiriesLoading] = useState(false);
+  const [notificationClientId, setNotificationClientId] = useState<number | null>(null);
+  const [notificationPinned, setNotificationPinned] = useState(false);
+  const [dismissedNotifications, setDismissedNotifications] = useState<Record<string, boolean>>({});
+
+  const closeNotifications = useCallback(() => {
+    setNotificationClientId(null);
+    setNotificationPinned(false);
+  }, []);
+
+  const openInvite = useCallback(() => {
+    setInviteOpen(true);
+    setInviteMode("enquiry");
+    setInvitationLink("");
+    setInvitationId(null);
+    setInvitationDelivery(null);
+    setInvitationDeliveryError("");
+    setFeedback("");
+  }, []);
+
+  useEffect(() => {
+    if (!inviteOpen) return;
+    const controller = new AbortController();
+    setEnquiriesLoading(true);
+    fetch("/api/admin/enquiries/", { credentials: "same-origin", cache: "no-store", signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error();
+        setEnquiries(await response.json());
+      })
+      .catch(() => { if (!controller.signal.aborted) setEnquiries([]); })
+      .finally(() => { if (!controller.signal.aborted) setEnquiriesLoading(false); });
+    return () => controller.abort();
+  }, [inviteOpen]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -268,21 +308,38 @@ export default function AdminClients() {
     setBusy(true);
     setFeedback("");
     setInvitationLink("");
+    setInvitationDelivery(null);
+    setInvitationDeliveryError("");
 
     try {
+      const selectedEnquiryId = String(data.get("enquiryId") || "");
+      const selectedEnquiry = selectedEnquiryId ? enquiries.find(enquiry => String(enquiry.id) === selectedEnquiryId) : undefined;
+      const manualName = String(data.get("firstName") || "").trim();
+      const manualLastName = String(data.get("lastName") || "").trim();
+      const manualEmail = String(data.get("email") || "").trim();
+      const nameParts = selectedEnquiry?.name.trim().split(/\s+/) || [];
+      const firstName = selectedEnquiry ? nameParts.shift() || "" : manualName;
+      const lastName = selectedEnquiry ? nameParts.join(" ") : manualLastName;
+      const email = selectedEnquiry?.email.trim() || manualEmail;
+
       const response = await sendRequest("/api/admin/invitations", "POST", {
-        firstName: data.get("firstName"),
-        lastName: data.get("lastName"),
-        email: data.get("email"),
+        firstName,
+        lastName,
+        email,
         manuallyApproved: data.has("manuallyApproved"),
       });
 
       if (!response.ok) throw new Error();
-      const result: { token: string } = await response.json();
-      setInvitationLink(`${window.location.origin}/onboarding#${result.token}`);
+      const result: { invitationId: number; token?: string | null; delivery?: "sent" | "failed"; deliveryError?: string | null } = await response.json();
+      setInvitationId(result.invitationId);
+      setInvitationDelivery(result.delivery === "failed" ? "failed" : "sent");
+      setInvitationDeliveryError(result.deliveryError || "");
+      if (result.token) setInvitationLink(`${window.location.origin}/onboarding#${result.token}`);
       form.reset();
       setFeedback(
-        "Invitation created. Share the link securely with the intended client.",
+        result.delivery === "failed"
+          ? "The invitation was created, but the email could not be sent. You can retry it below."
+          : "Invitation created and email sent.",
       );
 
       const clientsResponse = await fetch("/api/admin/clients/", {
@@ -294,6 +351,27 @@ export default function AdminClients() {
       setFeedback(
         "Unable to create the invitation. The email may already have an account or invitation.",
       );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resendInvitation() {
+    if (!invitationId || busy) return;
+    setBusy(true);
+    setInvitationDeliveryError("");
+    try {
+      const response = await sendRequest(`/api/admin/invitations/${invitationId}/resend`, "POST", {});
+      if (!response.ok) throw new Error();
+      const result: { token?: string | null; delivery?: "sent" | "failed"; deliveryError?: string | null } = await response.json();
+      setInvitationDelivery(result.delivery === "failed" ? "failed" : "sent");
+      setInvitationDeliveryError(result.deliveryError || "");
+      if (result.token) setInvitationLink(`${window.location.origin}/onboarding#${result.token}`);
+      setFeedback(result.delivery === "failed" ? "Email delivery failed again. Please check the sender configuration." : "Invitation email sent.");
+    } catch {
+      setInvitationDelivery("failed");
+      setInvitationDeliveryError("Unable to retry email delivery.");
+      setFeedback("Unable to retry email delivery.");
     } finally {
       setBusy(false);
     }
@@ -316,7 +394,16 @@ export default function AdminClients() {
         <Link className="text-link" to="/admin">
           <span aria-hidden="true">&lt;- </span>Back to your portal
         </Link>
-        <h1 className="admin-clients-title">Your Clients</h1>
+        <div className="admin-clients-heading">
+          <div>
+            <span className="admin-eyebrow">CLIENT DIRECTORY</span>
+            <h1 className="admin-clients-title">Your Clients</h1>
+          </div>
+          <button type="button" className="admin-add-client-button" onClick={openInvite}>
+            <UserPlus size={18} aria-hidden="true" />
+            <span>Add client</span>
+          </button>
+        </div>
         {state === "loading" && <WellnessLoading label="clients" />}
         {state === "login" && (
           <p>
@@ -331,62 +418,7 @@ export default function AdminClients() {
         )}
         {state === "ready" && (
           <>
-            <div className="admin-client-layout"><aside className="enquiry-item admin-invite">
-              <h2>Invite a client</h2>
-              <p>
-                For now, invitations require your manual approval. Payment is
-                not checked by the system.
-              </p>
-              <form
-                className="enquiry-form"
-                onSubmit={(event) => void inviteClient(event)}
-              >
-                <label>
-                  First name <input name="firstName" maxLength={64} required />
-                </label>
-                <label>
-                  Last name (optional) <input name="lastName" maxLength={64} />
-                </label>
-                <label>
-                  Email{" "}
-                  <input name="email" type="email" maxLength={254} required />
-                </label>
-                <label className="check-label">
-                  <input name="manuallyApproved" type="checkbox" required /> I
-                  have personally approved this client for onboarding.
-                </label>
-                <button className="button book-button" disabled={busy}>
-                  Create invitation
-                </button>
-              </form>
-              {invitationLink && (
-                <div className="invitation-result">
-                  <label>
-                    One-time invitation link{" "}
-                    <input
-                      value={invitationLink}
-                      readOnly
-                      onFocus={(event) => event.currentTarget.select()}
-                    />
-                  </label>
-                  <p>
-                    This link is shown once, expires after 48 hours, and grants
-                    access to whoever uses it. Verify the recipient and share it
-                    securely.
-                  </p>
-                  {(window.location.hostname === "localhost" ||
-                    window.location.hostname === "127.0.0.1") && (
-                    <p>
-                      This local link only works on this device. Email delivery
-                      is not configured.
-                    </p>
-                  )}
-                  <button type="button" onClick={() => setInvitationLink("")}>
-                    Hide link
-                  </button>
-                </div>
-              )}
-            </aside><div className="admin-directory-panel">
+            <div className="admin-directory-panel admin-directory-panel-full">
             <p>
               Client accounts appear here after they have been provisioned.
               Showing up to 100 clients.
@@ -394,21 +426,50 @@ export default function AdminClients() {
             {clients.length === 0 ? (
               <p>No client accounts yet.</p>
             ) : (
-              <div className="client-table-scroll"><table className="client-directory"><caption>Your Clients</caption><thead><tr><th scope="col">Client</th><th scope="col">Account</th><th scope="col">Actions</th></tr></thead><tbody>
+              <div className="client-table-scroll"><table className="client-directory"><caption className="sr-only">Client accounts</caption><thead><tr><th scope="col">Client</th><th scope="col">Account</th><th scope="col">Notifications</th><th scope="col">Client overview</th><th scope="col">Contact</th><th scope="col">Access</th></tr></thead><tbody>
                 {clients.map((client) => (
-                  <tr key={client.id}><td className="client-directory-client-cell">{client.profileImageUrl && <img className="client-directory-avatar" src={client.profileImageUrl} alt="" />}<div><strong>{client.firstName} {client.lastName}</strong>{!!client.notificationCount && <span className="client-notification-dot" title={`${client.notificationCount} updates need attention`}><span aria-hidden="true">*</span><span>{client.notificationCount}</span><span className="sr-only">{client.notificationCount} updates need attention</span></span>}<br /><a href={`mailto:${encodeURIComponent(client.email)}`}>{client.email}</a>{!!client.pendingReviews && <p>Review needs attention</p>}{!!client.pendingCalls && <p>{client.pendingCalls} call request(s) need attention</p>}</div></td><td>{accountStateLabel(client)}</td><td className="client-actions">
+                  <tr key={client.id}><td className="client-directory-client-cell" data-label="Client">{client.profileImageUrl && <img className="client-directory-avatar" src={client.profileImageUrl} alt="" />}<div><strong>{client.firstName} {client.lastName}</strong><small>{client.email}</small></div></td><td data-label="Account">{accountStateLabel(client)}</td><td className="client-notification-cell" data-label="Notifications">
+                    {client.notificationCount ? <div className="client-notification-wrapper" onMouseEnter={() => { if (!notificationPinned) setNotificationClientId(client.id); }} onMouseLeave={() => { if (!notificationPinned) closeNotifications(); }}>
+                      <button type="button" className="client-notification-button" aria-label={`${client.notificationCount} notifications for ${client.firstName}`} aria-expanded={notificationClientId === client.id} onClick={() => { setNotificationClientId(notificationClientId === client.id ? null : client.id); setNotificationPinned(notificationClientId !== client.id); }}><Bell size={17} aria-hidden="true" /><span>{client.notificationCount}</span></button>
+                      {notificationClientId === client.id && <div className="client-notification-drawer" role="region" aria-label={`Notifications for ${client.firstName}`}>
+                        {!!client.pendingReviews && !dismissedNotifications[`review:${client.id}`] && <button type="button" className="client-notification-item" onClick={() => { closeNotifications(); void selectClient(client.id); }}><ClipboardCheck size={16} aria-hidden="true" /><span><strong>Weekly review</strong><small>{client.pendingReviews} review{client.pendingReviews === 1 ? "" : "s"} need attention</small></span></button>}
+                        {!!client.pendingCalls && !dismissedNotifications[`calls:${client.id}`] && <button type="button" className="client-notification-item" onClick={() => { closeNotifications(); void selectClient(client.id); }}><CalendarRange size={16} aria-hidden="true" /><span><strong>Call requests</strong><small>{client.pendingCalls} request{client.pendingCalls === 1 ? "" : "s"} need attention</small></span></button>}
+                        <div className="client-notification-drawer-actions"><button type="button" onClick={() => { setDismissedNotifications(previous => ({ ...previous, ...(client.pendingReviews ? { [`review:${client.id}`]: true } : {}), ...(client.pendingCalls ? { [`calls:${client.id}`]: true } : {}) })); setClients(previous => previous.map(item => item.id === client.id ? { ...item, pendingReviews: 0, pendingCalls: 0, notificationCount: 0 } : item)); closeNotifications(); }}>Clear notifications</button></div>
+                      </div>}
+                    </div> : <span className="client-no-notifications">Up to date</span>}
+                  </td><td data-label="Client overview">
                     <button
                       type="button"
                       onClick={() => void selectClient(client.id)}
                     >
-                      View client{client.notificationCount ? ` (${client.notificationCount} new)` : ""}
+                      Client overview
                     </button>
-                    <a href={`mailto:${encodeURIComponent(client.email)}`}>Email</a>
-                    <button type="button" className={client.isActive ? "client-danger-button" : "client-access-button"} disabled={busy} onClick={() => { if (client.isActive) { setPendingDeactivation(client); deactivateDialog.current?.showModal(); } else { void changeAccess(client); } }}>{client.isActive ? "Deactivate access" : "Activate access"}</button></td></tr>
+                  </td><td data-label="Contact"><a className="client-contact-link" href={`mailto:${encodeURIComponent(client.email)}`}>Contact {client.firstName}</a>
+                  </td><td data-label="Access"><button type="button" className={client.isActive ? "client-danger-button" : "client-access-button"} disabled={busy} onClick={() => { if (client.isActive) { setPendingDeactivation(client); deactivateDialog.current?.showModal(); } else { void changeAccess(client); } }}>{client.isActive ? "Deactivate access" : "Activate access"}</button></td></tr>
                 ))}
               </tbody></table></div>
             )}
-            </div></div>
+            </div>
+            {inviteOpen && <div className="client-invite-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setInviteOpen(false); }}>
+              <section className="client-invite-modal" role="dialog" aria-modal="true" aria-labelledby="client-invite-heading">
+                <header className="client-invite-heading">
+                  <div><span className="admin-eyebrow">CLIENT ONBOARDING</span><h2 id="client-invite-heading">Add a client</h2><p>Choose an existing enquiry or enter the client details manually.</p></div>
+                  <button type="button" className="client-overview-close" aria-label="Close add client" onClick={() => setInviteOpen(false)}><X size={20} aria-hidden="true" /></button>
+                </header>
+                <form className="client-invite-form" onSubmit={event => void inviteClient(event)}>
+                  <div className="client-invite-mode" role="group" aria-label="Invitation source">
+                    <button type="button" className={inviteMode === "enquiry" ? "is-selected" : ""} onClick={() => setInviteMode("enquiry")}>Invite from enquiry</button>
+                    <button type="button" className={inviteMode === "manual" ? "is-selected" : ""} onClick={() => setInviteMode("manual")}>Enter details</button>
+                  </div>
+                  {inviteMode === "enquiry" ? <label>Enquiry to invite<select name="enquiryId" required defaultValue="" disabled={enquiriesLoading || enquiries.length === 0}><option value="">{enquiriesLoading ? "Loading enquiries…" : enquiries.length ? "Choose an enquiry" : "No enquiries available"}</option>{enquiries.map(enquiry => <option key={enquiry.id} value={enquiry.id}>{enquiry.name} — {enquiry.email}</option>)}</select></label> : <div className="client-invite-fields"><label>First name<input name="firstName" maxLength={64} required /></label><label>Last name (optional)<input name="lastName" maxLength={64} /></label><label className="client-invite-email">Email<input name="email" type="email" maxLength={254} required /></label></div>}
+                  <label className="check-label"><input name="manuallyApproved" type="checkbox" required /> I have personally approved this client for onboarding.</label>
+                  <p className="client-invite-note">The invitation email contains a one-time link that expires after 48 hours.</p>
+                  <div className="client-invite-actions"><button type="button" onClick={() => setInviteOpen(false)}>Cancel</button><button className="button book-button" disabled={busy || (inviteMode === "enquiry" && enquiries.length === 0)}>Create invitation</button></div>
+                  {invitationDelivery && <div className={`invitation-result invitation-delivery-${invitationDelivery}`} role="status"><strong>{invitationDelivery === "sent" ? "Invitation email sent" : "Invitation email failed"}</strong>{invitationDeliveryError && <p>{invitationDeliveryError}</p>}{invitationDelivery === "failed" && <button type="button" onClick={() => void resendInvitation()} disabled={busy}>Retry email</button>}</div>}
+                  {invitationLink && <div className="invitation-result"><label>Development invitation link<input value={invitationLink} readOnly onFocus={event => event.currentTarget.select()} /></label><p>This local development link is shown for testing only.</p><button type="button" onClick={() => setInvitationLink("")}>Hide link</button></div>}
+                </form>
+              </section>
+            </div>}
             {detailLoading && <WellnessLoading label="client details" />}
             <p role="status">{feedback}</p>
             <dialog ref={deactivateDialog} className="client-confirm-dialog" aria-labelledby="deactivate-title">
@@ -435,7 +496,10 @@ export default function AdminClients() {
                   </div>
                   <div className="client-overview-tiles">
                     {overviewTiles.filter(tile => tile.key !== "files" || process.env.REACT_APP_FILES_ENABLED === "true").map(tile => (
-                      <button type="button" key={tile.key} className={`client-overview-tile ${tile.className || ""}`} onClick={() => setActiveTile(tile.key)}>
+                      tile.key === "assessments" ? <div key={tile.key} className={`client-overview-tile client-overview-wellness-tile ${tile.className || ""}`}>
+                        <div className="client-overview-tile-heading"><span className="client-overview-tile-icon" aria-hidden="true"><tile.icon size={22} strokeWidth={2} /></span><strong>{tile.label}</strong></div>
+                        <ClientAssessments key={`${detail.client.id}-${assessmentVersion}-overview`} clientId={detail.client.id} compact />
+                      </div> : <button type="button" key={tile.key} className={`client-overview-tile ${tile.className || ""}`} onClick={() => setActiveTile(tile.key)}>
                         <span className="client-overview-tile-icon" aria-hidden="true"><tile.icon size={22} strokeWidth={2} /></span>
                         <strong>{tile.label}</strong>
                         <span>{tileSummary(tile.key)}</span>

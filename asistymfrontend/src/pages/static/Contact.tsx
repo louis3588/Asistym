@@ -71,7 +71,6 @@ function Contact() {
                 <option value="4">Single consultation</option>
                 <option value="0">1 Month Rolling</option>
                 <option value="1">3 Month Rolling</option>
-                <option value="2">6 Month Commitment</option>
                 <option value="3">Asistym for Enterprise</option>
               </select>
             </label>

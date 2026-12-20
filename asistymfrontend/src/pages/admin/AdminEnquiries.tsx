@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { sendRequest, notifySessionChanged } from "../../api";
+import { sendRequest } from "../../api";
 import { Link } from "react-router-dom";
 import AdminCalendar from "./AdminCalendar";
 import DashboardStorage from "../../components/DashboardStorage";
@@ -57,7 +57,6 @@ export default function AdminEnquiries() {
         setFeedback("");
         return;
       }
-      notifySessionChanged();
       await load();
     } catch { setFeedback("Sign-in failed. Please check your details and try again."); }
   }
@@ -153,6 +152,7 @@ export default function AdminEnquiries() {
         <h2>Administrator sign in</h2>
         <label>Email <input name="email" type="email" autoComplete="username" required /></label>
         <label>Password <input name="password" type="password" autoComplete="current-password" required /></label>
+        <p><Link to="/forgot-password">Forgot your password?</Link></p>
         <button className="button book-button" type="submit">Sign in</button>
       </form>}
       {view === "login" && bootstrap && <form className="enquiry-form" onSubmit={setInitialPassword}>

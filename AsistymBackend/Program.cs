@@ -18,6 +18,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Security.Cryptography.X509Certificates;
 using AsistymBackend.Service.Interface;
+using AsistymBackend.Service.Email;
 
 DotNetEnv.Env.NoClobber().Load();
 var builder = WebApplication.CreateBuilder(args);
@@ -84,6 +85,7 @@ builder.Services.AddDbContext<AsistymDbContext>(option =>
 builder.Services.AddScoped<SessionValidation>();
 builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<AssessmentService>();
+builder.Services.AddScoped<ClientNotificationService>();
 builder.Services.AddScoped<CalendarService>();
 builder.Services.AddScoped<AboutMeService>();
 builder.Services.AddScoped<ProfileService>();
@@ -100,6 +102,10 @@ builder.Services.AddScoped<IFileReader>(services => services.GetRequiredService<
 builder.Services.AddSingleton<ILegacyWordPreview, LegacyWordPreview>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddHttpClient<IEmailSender, CloudflareEmailSender>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
@@ -197,6 +203,7 @@ app.MapClientWorkEndpoints();
 app.MapInvitationEndpoints();
 app.MapBlogEndpoints();
 app.MapAssessmentEndpoints();
+app.MapNotificationEndpoints();
 app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
 app.MapAboutMeEndpoints();

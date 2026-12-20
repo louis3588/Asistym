@@ -34,7 +34,16 @@ export default function Blog() {
       {error && <p role="alert">{error}</p>}
       {!error && !posts && <WellnessLoading label="blog posts" />}
       {!id && posts && posts.length > 0 && <label className="blog-filter">Filter by label <select value={selectedLabel} onChange={event => setSelectedLabel(event.target.value)}><option value="">All labels</option>{Array.from(new Map(posts.flatMap(post => post.labels || []).map(label => [label.id, label])).values()).sort((a, b) => a.name.localeCompare(b.name)).map(label => <option key={label.id} value={label.id}>{label.name}</option>)}</select></label>}
-      {posts?.length === 0 && <p>No posts have been published yet.</p>}
+      {posts?.length === 0 && (
+        <div className="blog-coming-soon" role="status">
+          <span className="blog-coming-soon-mark" aria-hidden="true">✦</span>
+          <div>
+            <p className="blog-coming-soon-eyebrow">A little more time</p>
+            <h2>Blog coming soon!</h2>
+            <p>We’re preparing practical ideas and perspectives to share with you.</p>
+          </div>
+        </div>
+      )}
       {posts && selectedLabel && !posts.some(post => (post.labels || []).some(label => String(label.id) === selectedLabel)) && <p>No posts match this label.</p>}
       {posts?.filter(post => !selectedLabel || (post.labels || []).some(label => String(label.id) === selectedLabel)).map((post) => !id ? <BlogCard key={post.id} {...post} labels={post.labels || []} /> : <article className="enquiry-item" key={post.id}>
         <h2>{id ? post.title : <Link to={`/blog/${post.id}`}>{post.title}</Link>}</h2>

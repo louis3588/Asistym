@@ -11,6 +11,7 @@ public class User
     public string? LastName { get; set; }
     //Contact details are a must for notifications
     public string Email { get; set; }= string.Empty;
+    public string NormalizedEmail { get; set; } = string.Empty;
     public string? PasswordHash { get; set; }
     // Existing records remain inactive until explicitly provisioned.
     public AccountState AccountState { get; set; } = AccountState.Unactivated;

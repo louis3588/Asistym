@@ -28,10 +28,12 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
     public DbSet<ScheduledMeeting> ScheduledMeetings => Set<ScheduledMeeting>();
     public DbSet<CallRequest> CallRequests => Set<CallRequest>();
     public DbSet<ClientInvitation> ClientInvitations => Set<ClientInvitation>();
+    public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
     public DbSet<WellnessAssessment> WellnessAssessments => Set<WellnessAssessment>();
     public DbSet<ClientData> ClientData => Set<ClientData>();
     public DbSet<WeeklyReview> WeeklyReviews => Set<WeeklyReview>();
     public DbSet<AboutAdminRecord> AboutAdminRecords => Set<AboutAdminRecord>();
+    public DbSet<ClientNotification> ClientNotifications => Set<ClientNotification>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -46,6 +48,17 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.Property(record => record.UpdatedAt).IsRequired();
             entity.Property(record => record.IsPublic).HasDefaultValue(false).IsRequired();
             entity.HasIndex(record => new { record.Position, record.Id });
+        });
+        modelBuilder.Entity<ClientNotification>(entity =>
+        {
+            entity.Property(notification => notification.Type).HasConversion<string>().HasMaxLength(32).IsRequired();
+            entity.Property(notification => notification.Title).HasMaxLength(160).IsRequired();
+            entity.Property(notification => notification.Detail).HasMaxLength(500).IsRequired();
+            entity.Property(notification => notification.Anchor).HasMaxLength(128).IsRequired();
+            entity.Property(notification => notification.SourceKey).HasMaxLength(128).IsRequired();
+            entity.HasOne(notification => notification.Client).WithMany().HasForeignKey(notification => notification.ClientId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasIndex(notification => new { notification.ClientId, notification.ClearedAt, notification.CreatedAt });
+            entity.HasIndex(notification => new { notification.ClientId, notification.Type, notification.SourceKey }).IsUnique();
         });
         modelBuilder.Entity<StoredFile>(entity =>
         {
@@ -110,10 +123,20 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
         {
             entity.Property(e => e.NormalizedEmail).HasMaxLength(254).IsRequired();
             entity.Property(e => e.TokenHash).HasMaxLength(64).IsRequired();
+            entity.Property(e => e.EmailStatus).HasConversion<string>().HasMaxLength(16).IsRequired();
+            entity.Property(e => e.EmailMessageId).HasMaxLength(255);
+            entity.Property(e => e.EmailLastError).HasMaxLength(500);
             entity.HasIndex(e => e.NormalizedEmail).IsUnique();
             entity.HasIndex(e => e.TokenHash).IsUnique();
             entity.HasOne(e => e.Client).WithMany().HasForeignKey(e => e.ClientId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne(e => e.IssuedBy).WithMany().HasForeignKey(e => e.IssuedById).OnDelete(DeleteBehavior.Restrict);
+        });
+        modelBuilder.Entity<PasswordResetToken>(entity =>
+        {
+            entity.Property(token => token.TokenHash).HasMaxLength(64).IsRequired();
+            entity.HasIndex(token => token.TokenHash).IsUnique();
+            entity.HasIndex(token => new { token.UserId, token.ExpiresAt });
+            entity.HasOne(token => token.User).WithMany().HasForeignKey(token => token.UserId).OnDelete(DeleteBehavior.Cascade);
         });
         modelBuilder.Entity<PractitionerNote>(entity =>
         {
@@ -189,6 +212,11 @@ public class AsistymDbContext : DbContext, IDataProtectionKeyContext
             entity.Property(e => e.Email)
                 .IsRequired()
                 .HasMaxLength(256);
+
+            entity.Property(e => e.NormalizedEmail)
+                .IsRequired()
+                .HasMaxLength(256);
+            entity.HasIndex(e => e.NormalizedEmail).IsUnique();
 
             entity.Property(e => e.PhoneNumber)
                 .IsRequired()

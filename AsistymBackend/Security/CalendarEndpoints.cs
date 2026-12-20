@@ -77,7 +77,7 @@ public static class CalendarEndpoints
             }
             catch (DbUpdateConcurrencyException) { return Results.Conflict(new { error = "The request was already updated. Refresh and try again." }); }
         });
-        admin.MapPost("/requests/{requestId:long}/decline", async (int clientId, long requestId, HttpContext context, IAntiforgery csrf, AsistymDbContext db, TimeProvider clock) =>
+        admin.MapPost("/requests/{requestId:long}/decline", async (int clientId, long requestId, HttpContext context, IAntiforgery csrf, AsistymDbContext db, TimeProvider clock, ClientNotificationService notifications) =>
         {
             if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
             var request = await db.CallRequests.SingleOrDefaultAsync(item => item.Id == requestId && item.ClientId == clientId && item.Status == "Pending", context.RequestAborted);
@@ -86,6 +86,10 @@ public static class CalendarEndpoints
             request.ResolvedAt = clock.GetUtcNow().UtcDateTime;
             try { await db.SaveChangesAsync(context.RequestAborted); }
             catch (DbUpdateConcurrencyException) { return Results.Conflict(); }
+            await notifications.QueueAsync(clientId, ClientNotificationType.CallRequestStatus,
+                "Your call request was declined", "Your practitioner has updated your request.",
+                "#client-call-requests-heading", $"call-request:{request.Id}:Declined", context.RequestAborted);
+            await db.SaveChangesAsync(context.RequestAborted);
             return Results.NoContent();
         });
         admin.MapGet("/events/{eventId:long}/file", async (int clientId, long eventId, HttpContext context, AsistymDbContext db, TimeProvider clock) =>
