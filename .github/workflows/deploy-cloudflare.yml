@@ -40,6 +40,8 @@ jobs:
 
       - name: Validate Cloudflare deployment configuration
         shell: bash
+        env:
+          MAINTENANCE_SECRET: ${{ secrets.MAINTENANCE_SECRET }}
         run: |
           set -euo pipefail
           if [[ ! "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-fA-F]{32}$ ]]; then
@@ -48,6 +50,10 @@ jobs:
           fi
           if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
             echo "::error::CLOUDFLARE_API_TOKEN is missing from the repository or production environment secrets."
+            exit 1
+          fi
+          if [[ -z "$MAINTENANCE_SECRET" ]]; then
+            echo "::error::MAINTENANCE_SECRET is missing from the repository or production environment secrets."
             exit 1
           fi
 
@@ -87,4 +93,12 @@ jobs:
         working-directory: cloudflare/backend
         env:
           ASISTYM_IMAGE: ${{ steps.image.outputs.reference }}
-        run: ./node_modules/.bin/cf deploy --tag "$RUN_SHA" --message "Deploy $RUN_SHA" --force
+          MAINTENANCE_SECRET: ${{ secrets.MAINTENANCE_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          secrets_file="$RUNNER_TEMP/asistym-cloudflare-secrets.json"
+          trap 'rm -f "$secrets_file"' EXIT
+          export SECRETS_FILE="$secrets_file"
+          node -e 'const fs = require("fs"); fs.writeFileSync(process.env.SECRETS_FILE, JSON.stringify({ MAINTENANCE_SECRET: process.env.MAINTENANCE_SECRET }));'
+          ./node_modules/.bin/cf deploy --tag "$RUN_SHA" --message "Deploy $RUN_SHA" --force --secrets-file "$secrets_file"
