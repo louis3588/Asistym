@@ -17,6 +17,7 @@ using System.Net;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Security.Cryptography.X509Certificates;
+using System.Text;
 using AsistymBackend.Service.Interface;
 using AsistymBackend.Service.Email;
 
@@ -94,6 +95,7 @@ builder.Services.AddScoped<FileQuotaService>();
 builder.Services.AddScoped<IFileQuotaService>(services => services.GetRequiredService<FileQuotaService>());
 builder.Services.AddScoped<FileTransferService>();
 builder.Services.AddScoped<FileRecoveryService>();
+builder.Services.AddScoped<DataRetentionService>();
 builder.Services.AddSingleton<IUploadLeaseHeartbeat, UploadLeaseHeartbeat>();
 builder.Services.AddScoped<FileReconciliationService>();
 builder.Services.AddScoped<R2FileStore>();
@@ -208,6 +210,19 @@ app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
 app.MapAboutMeEndpoints();
 app.MapProfileEndpoints();
+app.MapPost("/internal/data-retention", async (HttpContext context, DataRetentionService retention, IConfiguration configuration) =>
+{
+    var expected = configuration["Maintenance:Secret"] ?? configuration["MAINTENANCE_SECRET"];
+    var supplied = context.Request.Headers["X-Asistym-Maintenance-Secret"].ToString();
+    if (string.IsNullOrWhiteSpace(expected) || supplied.Length != expected.Length ||
+        !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(supplied), Encoding.UTF8.GetBytes(expected)))
+        return Results.Unauthorized();
+
+    var result = await retention.RunScheduledCleanupAsync(context.RequestAborted);
+    if (result is null) return Results.Conflict(new { error = "A maintenance run is already in progress." });
+    return Results.Ok(result);
+}).AllowAnonymous();
 if (builder.Configuration.GetValue<bool>("R2:Enabled"))
 {
     app.MapFileEndpoints();

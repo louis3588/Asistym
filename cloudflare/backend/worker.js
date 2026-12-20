@@ -1,6 +1,7 @@
 import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 import { handleJenkinsWebhook } from "./jenkins-webhook.js";
 import { runScheduledRecovery } from "./recovery.js";
+import { runScheduledMaintenance } from "./maintenance.js";
 import { prepareConverterRequest, routeDocumentConversion } from "./document-conversion.js";
 
 const portNumber = 8080;
@@ -38,6 +39,7 @@ export class BackendContainer extends DurableObject {
         await container.interceptOutboundHttp("doc-preview.invalid", this.ctx.exports.DocumentConversionGateway);
       }
       const names = ["PGHOST", "PGDATABASE", "PGUSER", "PGPASSWORD", "PGSSLMODE", "PGCHANNELBINDING", "DATA_PROTECTION_CERTIFICATE", "DATA_PROTECTION_PASSWORD"];
+      names.push("MAINTENANCE_SECRET");
       const values = Object.fromEntries(names.map(name => [name, normaliseEnvironmentValue(this.env[name])]));
       for (const name of names) if (!values[name]) throw new Error(`Missing required configuration: ${name}`);
       container.start({ image: container.images.base, instance: "lite", enableInternet: true, env: {
@@ -45,6 +47,7 @@ export class BackendContainer extends DurableObject {
         PGPASSWORD: values.PGPASSWORD, PGSSLMODE: values.PGSSLMODE, PGCHANNELBINDING: values.PGCHANNELBINDING,
         DataProtection__UseDatabase: "true", DataProtection__CertificateBase64: values.DATA_PROTECTION_CERTIFICATE,
         DataProtection__CertificatePassword: values.DATA_PROTECTION_PASSWORD, CloudflareContainer: "true",
+        Maintenance__Secret: values.MAINTENANCE_SECRET,
         R2__Enabled: normaliseEnvironmentValue(this.env.R2_ENABLED) || "false",
         R2__RecoveryScheduled: normaliseEnvironmentValue(this.env.R2_ENABLED) || "false",
         R2__Endpoint: normaliseEnvironmentValue(this.env.R2_ENDPOINT),
@@ -139,6 +142,18 @@ export class JenkinsDeliveryGuard extends DurableObject {
       await this.ctx.storage.delete(key);
       return Response.json({ ok: true });
     }
+    if (message.operation === "cleanup") {
+      const cutoff = Date.now() - deliveryRetentionMs;
+      const entries = await this.ctx.storage.list({ prefix: "delivery:" });
+      let deleted = 0;
+      for (const [entryKey, value] of entries) {
+        if (value?.updatedAt < cutoff) {
+          await this.ctx.storage.delete(entryKey);
+          deleted++;
+        }
+      }
+      return Response.json({ ok: true, deleted });
+    }
     return new Response(null, { status: 400 });
   }
 }
@@ -170,6 +185,7 @@ export default {
     return ctx.exports.BackendContainer.getByName("backend").fetch(request);
   },
   async scheduled(controller, env, ctx) {
-    await runScheduledRecovery(env, ctx);
+    await runScheduledMaintenance(env, ctx);
+    if (env.R2_ENABLED === "true") await runScheduledRecovery(env, ctx);
   },
 };
