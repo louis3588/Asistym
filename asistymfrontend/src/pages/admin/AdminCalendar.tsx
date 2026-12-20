@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import TaskCalendar, { CalendarTask, ScheduledEvent } from "../../components/TaskCalendar";
+import WellnessLoading from "../../components/WellnessLoading";
 
 type Client = { id: number; firstName: string; lastName: string | null };
 type Owner = { clientId: number; firstName: string; lastName: string | null };
@@ -30,7 +31,7 @@ export default function AdminCalendar() {
   return <section className="admin-calendar-section" aria-labelledby="admin-calendar-title">
     <div className="admin-calendar-intro"><span className="admin-eyebrow">YOUR SCHEDULE</span><h2 id="admin-calendar-title">Client calendar</h2><p>See client task deadlines, calls and meetings in one place.</p></div>
     {error && <p role="alert">Unable to load the calendar. Please refresh and try again.</p>}
-    {!data && !error && <p role="status">Loading calendar…</p>}
+    {!data && !error && <WellnessLoading label="calendar" />}
     {data && <div className="admin-calendar-layout">
       <aside className="admin-calendar-filters" aria-label="Calendar filters">
         <h3>Filter calendar</h3>

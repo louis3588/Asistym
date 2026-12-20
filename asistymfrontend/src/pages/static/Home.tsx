@@ -1,58 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
-import {
-  BicepsFlexed,
-  Brain,
-  HeartHandshake,
-  PoundSterling,
-  Repeat2,
-  UsersRound,
-  Utensils,
-} from "lucide-react";
 import SectionHeading from "../../components/SectionHeading";
 import "../../styles/home.css";
-
-const pillars = [
-  {
-    name: "Physical",
-    description:
-      "Move, recover and build a foundation that supports your life.",
-    icon: BicepsFlexed,
-  },
-  {
-    name: "Dietary",
-    description:
-      "Develop a more intentional relationship with how you fuel yourself.",
-    icon: Utensils,
-  },
-  {
-    name: "Social",
-    description: "Strengthen the relationships and connections that matter.",
-    icon: UsersRound,
-  },
-  {
-    name: "Emotional",
-    description: "Make space to understand and respond to your emotions.",
-    icon: HeartHandshake,
-  },
-  {
-    name: "Intellectual",
-    description: "Stay curious, challenge yourself and keep learning.",
-    icon: Brain,
-  },
-  {
-    name: "Habitual",
-    description:
-      "Build practical routines that make positive change sustainable.",
-    icon: Repeat2,
-  },
-  {
-    name: "Financial",
-    description:
-      "Explore the habits and decisions that support financial wellbeing.",
-    icon: PoundSterling,
-  },
-];
 
 function Home() {
   const page = useRef<HTMLDivElement>(null);
@@ -79,35 +28,34 @@ function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="eyebrow">
-              <span aria-hidden="true" />A better way forward
+              <span aria-hidden="true" />Systemised wellness development
             </span>
             <h1>
               <img className="hero-wordmark" src={`${process.env.PUBLIC_URL}/brand/svg/asistym-header-black.svg`} alt="Asistym" />
-              <br />
-              <em>for you.</em>
             </h1>
-            <p>
-              Life doesn’t come with a blueprint. Asistym helps you build healthier habits and move forward with purpose.
-            </p>
-            <div className="hero-actions">
-              <Link className="button" to="/shop">
-                Discover the book
-              </Link>
-              <Link className="text-link" to="/services">
-                Explore the approach
-              </Link>
+            <h2 className="slogan">Build foundations that last</h2>
+            <div className="button-area">
+              <div className="hero-actions">
+                <Link className="button" to="/service">
+                  Our Services
+                </Link>
+                <div className="discovery-slot">
+                  <Link className="text-link" to="/contact">
+                    Book a Discovery call
+                  </Link>
+                  <div className="enterprise-button">
+                    <Link className="button" to="/contact">Discover Asistym for Enterprise</Link>
+                  </div>
+                </div>
+                <Link className="button" to="/client">
+                  Client Portal
+                </Link>
+              </div>
             </div>
             <div className="hero-caption">
-              <span className="caption-line" /> For men ready to make meaningful
-              change.
+              <span className="caption-line" /> For those ready to make a meaningful change.
             </div>
           </div>
-        </div>
-        <div className="container hero-bottom">
-          <span>PERSONAL DEVELOPMENT, MADE PRACTICAL</span>
-          <a href="#pillars">
-            Discover the pillars
-          </a>
         </div>
       </section>
 
@@ -116,102 +64,19 @@ function Home() {
           <div>
             <span className="eyebrow">
               <span aria-hidden="true" />
-              The bigger picture
+              Track your growth every step on the way
             </span>
             <h2>
-              Wellbeing is more
-              <br />
-              than <em>one thing.</em>
+              Lasting change starts with taking care of <em>the basics</em>
             </h2>
           </div>
           <div className="intro-copy">
-            <p>
-              When one area of life feels out of balance, it can affect
-              everything else. Real progress starts by looking at the whole
-              picture.
+            <p className="brand-emphasis">
+              We teach you how to get <em>really good at it.</em>
             </p>
-            <p>
-              Asistym offers a supportive, structured space to understand
-              where you are, decide what matters and take realistic steps
-              forward.
-            </p>
-            <Link className="text-link" to="/about">
+            <Link className="button" to="/about">
               Get to know Asistym
             </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="book-section" aria-labelledby="book-heading">
-        <div className="book-copy">
-          <span className="eyebrow">
-            <span aria-hidden="true" />
-            A new chapter
-          </span>
-          <h2 id="book-heading">
-            A little perspective.<br />
-            <em>A lot of potential.</em>
-          </h2>
-          <p>
-            The Asistym book is in the works. Created to support your
-            personal development, it will be a place to pause, reflect and
-            explore what moving forward can look like for you.
-          </p>
-          <p className="book-note">Book details and availability coming soon.</p>
-          <Link className="button book-button" to="/shop">
-            Explore the shop
-          </Link>
-        </div>
-        <div className="book-art" aria-hidden="true">
-          <div className="book-orbit book-orbit-one" />
-          <div className="book-orbit book-orbit-two" />
-          <div className="book-object">
-            <span>ASISTYM</span>
-            <div className="book-symbol"><i /><i /><i /></div>
-            <small>A NEW CHAPTER<br />COMING SOON</small>
-          </div>
-          <div className="book-art-caption">A RESOURCE FOR THE JOURNEY</div>
-        </div>
-      </section>
-
-      <section className="pillars-section section home-pillars" id="pillars">
-        <div className="container">
-          <div className="section-heading-row">
-            <SectionHeading
-              eyebrow="A whole-person approach"
-              title="Seven pillars. One you."
-              description="Each part of your life is connected. Together, we’ll explore the areas that matter to you."
-            />
-            <span className="section-index">THE ASISTYM FRAMEWORK / 01</span>
-          </div>
-          <div className="pillar-grid">
-            {pillars.map((pillar, index) => {
-              const Icon = pillar.icon;
-
-              return (
-                <article className="pillar-card" key={pillar.name}>
-                  <div className="pillar-card-top">
-                    <span className="pillar-icon" aria-hidden="true">
-                      <Icon size={28} strokeWidth={1.75} />
-                    </span>
-                    <span>0{index + 1}</span>
-                  </div>
-                  <h3>{pillar.name}</h3>
-                  <p>{pillar.description}</p>
-                </article>
-              );
-            })}
-            <div className="pillar-card pillar-final">
-              <span>THE STARTING POINT</span>
-              <p>
-                Every journey
-                <br />
-                is different.
-              </p>
-              <Link to="/contact">
-                Let’s talk
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -220,63 +85,43 @@ function Home() {
         <div className="container journey-grid">
           <div>
             <SectionHeading
-              eyebrow="Your journey"
-              title="A little structure. A lot of possibility."
-              description="No quick fixes or one-size-fits-all plans. Just thoughtful support and practical steps that fit your life."
+              eyebrow="Our Approach"
+              title={<>A little structure. A lot of <em>possibility.</em></>}
             />
-            <Link className="button button-outline" to="/services">
-              Explore services
+            <Link className="button button-outline" to="/about">
+              Discover our approach
             </Link>
           </div>
           <div className="journey-steps">
-            <article>
-              <span>01</span>
-              <div>
-                <h3>Take stock</h3>
-                <p>
-                  Start with a conversation about where you are and what you’d
-                  like to change.
-                </p>
-              </div>
+            <article className="journey-card">
+              <p>Your wellness consists of more than your physical and mental health.</p>
             </article>
-            <article>
-              <span>02</span>
-              <div>
-                <h3>Make a plan</h3>
-                <p>
-                  Identify meaningful priorities and work towards realistic,
-                  personal goals.
-                </p>
-              </div>
+            <article className="journey-card">
+              <p>Our work is built on the idea that there are 7 different pillars of wellbeing that contribute to your overall wellness.</p>
             </article>
-            <article>
-              <span>03</span>
-              <div>
-                <h3>Build your momentum</h3>
-                <p>
-                  Reflect, adapt and develop habits you can carry forward
-                  independently.
-                </p>
-              </div>
+            <article className="journey-card">
+              <p>When even one area is neglected it can affect everything else. We help people become self sufficient in developing and maintaining all 7 pillars with one simple framework.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section className="statement-section">
-        <div className="container statement-inner">
-          <span className="eyebrow">
-            <span aria-hidden="true" />
-            Progress with purpose
-          </span>
-          <p>
-            It’s not about becoming someone else.
-            <br />
-            <em>It’s about becoming more yourself.</em>
-          </p>
-          <Link className="button" to="/contact">
-            Start a conversation
-          </Link>
+      <section className="statement-section-wrap">
+        <div className="statement-section">
+          <div className="container statement-inner">
+            <span className="eyebrow">
+              <span aria-hidden="true" />
+              Progress with purpose
+            </span>
+            <p>
+              It’s not about becoming someone else.
+              <br />
+              <em>It’s about becoming more yourself.</em>
+            </p>
+            <Link className="button" to="/contact">
+              Start a conversation
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -322,6 +167,5 @@ function Home() {
     </div>
   );
 }
-
 
 export default Home;

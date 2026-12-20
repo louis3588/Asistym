@@ -57,6 +57,8 @@ public class FileAccessService(AsistymDbContext db)
     {
         return db.StoredFileAccess.AsNoTracking()
             .Include(access => access.StoredFile)
+            .ThenInclude(file => file.TaskLinks)
+            .ThenInclude(link => link.ClientTask)
             .Where(access => access.ClientId == clientId && access.StoredFile.Status == StoredFileStatus.Ready)
             .OrderByDescending(access => access.StoredFile.CreatedAt)
             .ToListAsync(cancellationToken);

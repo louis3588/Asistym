@@ -2,8 +2,10 @@ const { spawn, spawnSync } = require("node:child_process");
 const path = require("node:path");
 
 const frontendDirectory = path.resolve(__dirname, "..");
-const reactScriptsDirectory = path.join(frontendDirectory, "node_modules", "react-scripts", "scripts");
+const viteBinary = path.join(frontendDirectory, "node_modules", "vite", "bin", "vite.js");
+const jestBinary = path.join(frontendDirectory, "node_modules", "jest", "bin", "jest.js");
 const children = [];
+let shuttingDown = false;
 
 function start(command, argumentsList, environment) {
   const child = spawn(command, argumentsList, {
@@ -38,6 +40,7 @@ async function waitFor(url, name, child, timeoutMs = 120000) {
 }
 
 function stopChildren() {
+  shuttingDown = true;
   for (const child of children) {
     if (!child.killed) child.kill("SIGTERM");
   }
@@ -56,23 +59,26 @@ async function run() {
     ASISTYM_BACKEND_PROFILE: "https",
   });
   backend.on("exit", code => {
-    if (code && !process.exitCode) process.exitCode = code;
+    // A non-zero exit during normal cleanup is expected: the wrapper receives
+    // SIGTERM after Jest has completed and reports that signal as its exit
+    // status. It must not overwrite a successful Jest result 
+    if (!shuttingDown && code && !process.exitCode) process.exitCode = code;
   });
 
-  const frontend = start(process.execPath, [path.join(reactScriptsDirectory, "start.js")], {
+  const frontend = start(process.execPath, [viteBinary, "--host", "127.0.0.1", "--port", "3000"], {
     BROWSER: "none",
     CI: "true",
     PORT: "3000",
     ASISTYM_FRONTEND_API_TARGET: "https://localhost:7216",
   });
   frontend.on("exit", code => {
-    if (code && !process.exitCode) process.exitCode = code;
+    if (!shuttingDown && code && !process.exitCode) process.exitCode = code;
   });
 
   await waitFor("http://127.0.0.1:5031/api/about", "the test backend", backend);
   await waitFor("http://127.0.0.1:3000/", "the frontend development server", frontend);
 
-  const tests = spawn(process.execPath, [path.join(reactScriptsDirectory, "test.js"), "--testPathPattern=src/integration", "--watchAll=false", "--runInBand"], {
+  const tests = spawn(process.execPath, [jestBinary, "--testPathPatterns=src/integration", "--watch=false", "--runInBand"], {
     cwd: frontendDirectory,
     env: {
       ...process.env,

@@ -1,14 +1,16 @@
-import { FormEvent, useEffect, useState } from "react";
+import { DragEvent, FormEvent, useEffect, useState } from "react";
+import { GripVertical, Pencil, Plus, Trash2, X } from "lucide-react";
 import { sendRequest } from "../api";
-import { CloudinaryConfig, getBuildCloudinaryConfig, uploadCloudinaryImage } from "../cloudinary";
+import WellnessLoading from "./WellnessLoading";
 
-type AboutDraft = {
+type AboutPassage = {
   id: number;
-  title?: string | null;
-  description: string;
-  imageUrl?: string | null;
-  isPinned: boolean;
+  subheader: string;
+  description?: string | null;
+  position: number;
   createdAt: string;
+  updatedAt: string;
+  isPublic: boolean;
 };
 
 type Props = {
@@ -16,19 +18,18 @@ type Props = {
   onClose: () => void;
 };
 
-const emptyForm = { title: "", description: "", imageUrl: "", isPinned: false };
+const emptyForm = { subheader: "", description: "", isPublic: false };
 
 function AboutDraftsOverlay({ open, onClose }: Props) {
-  const [drafts, setDrafts] = useState<AboutDraft[]>([]);
+  const [passages, setPassages] = useState<AboutPassage[]>([]);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
-  const [cloudinaryConfig, setCloudinaryConfig] = useState<CloudinaryConfig | null>(getBuildCloudinaryConfig());
   const [feedback, setFeedback] = useState("");
   const [error, setError] = useState(false);
   const [retrySeconds, setRetrySeconds] = useState<number | null>(null);
+  const [draggedId, setDraggedId] = useState<number | null>(null);
 
   useEffect(() => {
     if (retrySeconds === null) return undefined;
@@ -41,37 +42,24 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
     return () => window.clearTimeout(timer);
   }, [retrySeconds]);
 
-  async function loadDrafts() {
+  async function loadPassages() {
     setLoading(true);
     setError(false);
     try {
       const response = await fetch("/api/admin/about/", { credentials: "same-origin", cache: "no-store" });
       if (!response.ok) throw new Error();
-      setDrafts(await response.json());
+      setPassages(await response.json() as AboutPassage[]);
     } catch {
       setError(true);
-      setFeedback("Unable to load About drafts. Check your connection and permissions.");
+      setFeedback("Unable to load About page passages. Check your connection and permissions.");
     } finally {
       setLoading(false);
     }
   }
 
   useEffect(() => {
-    if (!open) return;
-    void loadDrafts();
+    if (open) void loadPassages();
   }, [open]);
-
-  useEffect(() => {
-    if (!open || cloudinaryConfig) return;
-    fetch("/api/admin/about/cloudinary-config", { credentials: "same-origin", cache: "no-store" })
-      .then(response => response.ok ? response.json() : null)
-      .then(config => {
-        if (config?.configured && config.cloudName && config.uploadPreset) {
-          setCloudinaryConfig({ cloudName: config.cloudName, uploadPreset: config.uploadPreset });
-        }
-      })
-      .catch(() => undefined);
-  }, [open, cloudinaryConfig]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -82,44 +70,39 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [open, onClose]);
 
-  function setDraftForm(draft: AboutDraft) {
-    setEditingId(draft.id);
+  function editPassage(passage: AboutPassage) {
+    setEditingId(passage.id);
     setForm({
-      title: draft.title ?? "",
-      description: draft.description,
-      imageUrl: draft.imageUrl ?? "",
-      isPinned: draft.isPinned,
+      subheader: passage.subheader,
+      description: passage.description ?? "",
+      isPublic: passage.isPublic,
     });
-  }
-
-  function editDraft(draft: AboutDraft) {
-    setDraftForm(draft);
     setFeedback("");
   }
 
-  function startNewDraft() {
+  function startNewPassage() {
     setEditingId(null);
     setForm(emptyForm);
     setFeedback("");
   }
 
-  async function save(display: boolean, event?: FormEvent<HTMLFormElement>) {
-    event?.preventDefault();
-    if (retrySeconds !== null) return;
-    if (!form.description.trim()) {
-      setFeedback("Add a description before saving the draft.");
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (retrySeconds !== null || !form.subheader.trim()) {
+      setFeedback("Add a subheading before saving the passage.");
       return;
     }
 
     setSaving(true);
     setFeedback("");
     try {
-      const body = { ...form, isPinned: display || form.isPinned };
-      const response = await sendRequest(
-        editingId === null ? "/api/admin/about/" : `/api/admin/about/${editingId}`,
-        editingId === null ? "POST" : "PUT",
-        body,
-      );
+      const body = {
+        subheader: form.subheader,
+        description: form.description.trim() || null,
+        position: editingId === null ? passages.length : passages.find(item => item.id === editingId)?.position ?? passages.length,
+        isPublic: form.isPublic,
+      };
+      const response = await sendRequest(editingId === null ? "/api/admin/about/" : `/api/admin/about/${editingId}`, editingId === null ? "POST" : "PUT", body);
       if (!response.ok) {
         if (response.status === 503) {
           setFeedback("Sorry, we're really busy at the moment. Please try again in 6 seconds.");
@@ -127,13 +110,13 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
           return;
         }
         const result = await response.json().catch(() => null) as { error?: string } | null;
-        setFeedback(result?.error || "Unable to save this draft.");
+        setFeedback(result?.error || "Unable to save this passage.");
         return;
       }
-      setFeedback(display ? "Draft saved and published on the About page." : "Draft saved.");
-      const saved = await response.json().catch(() => null) as AboutDraft | null;
-      if (saved) setDraftForm(saved);
-      await loadDrafts();
+      const successMessage = editingId === null ? "Passage added." : "Passage updated.";
+      startNewPassage();
+      await loadPassages();
+      setFeedback(successMessage);
     } catch {
       setFeedback("Sorry, we're really busy at the moment. Please try again in 6 seconds.");
       setRetrySeconds(6);
@@ -142,66 +125,68 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
     }
   }
 
-  async function pinDraft(draft: AboutDraft) {
-    if (retrySeconds !== null) return;
+  async function togglePublic(passage: AboutPassage) {
     setSaving(true);
     setFeedback("");
     try {
-      const response = await sendRequest(`/api/admin/about/${draft.id}`, "PUT", {
-        title: draft.title,
-        description: draft.description,
-        imageUrl: draft.imageUrl,
-        isPinned: true,
+      const response = await sendRequest(`/api/admin/about/${passage.id}`, "PUT", {
+        subheader: passage.subheader,
+        description: passage.description,
+        position: passage.position,
+        isPublic: !passage.isPublic,
       });
-      if (!response.ok) {
-        if (response.status === 503) {
-          setFeedback("Sorry, we're really busy at the moment. Please try again in 6 seconds.");
-          setRetrySeconds(6);
-          return;
-        }
-        throw new Error("Unable to publish this draft.");
-      }
-      setFeedback("This draft is now shown on the About page.");
-      await loadDrafts();
-    } catch (pinError) {
-      setFeedback(pinError instanceof Error ? pinError.message : "Unable to publish this draft.");
+      if (!response.ok) throw new Error("Unable to update the public status.");
+      setFeedback(!passage.isPublic ? "Passage added to the About page." : "Passage hidden from the About page.");
+      await loadPassages();
+    } catch (toggleError) {
+      setFeedback(toggleError instanceof Error ? toggleError.message : "Unable to update the public status.");
     } finally {
       setSaving(false);
     }
   }
 
-  async function deleteDraft(draft: AboutDraft) {
-    if (!window.confirm("Delete this About draft?")) return;
+  async function reorder(next: AboutPassage[]) {
+    const previous = passages;
+    setPassages(next.map((item, index) => ({ ...item, position: index })));
     setSaving(true);
     try {
-      const response = await sendRequest(`/api/admin/about/${draft.id}`, "DELETE", {});
-      if (!response.ok) throw new Error("Unable to delete this draft.");
-      if (editingId === draft.id) startNewDraft();
-      setFeedback("Draft deleted.");
-      await loadDrafts();
-    } catch (deleteError) {
-      setFeedback(deleteError instanceof Error ? deleteError.message : "Unable to delete this draft.");
+      const response = await sendRequest("/api/admin/about/reorder", "PUT", { ids: next.map(item => item.id) });
+      if (!response.ok) throw new Error("Unable to save the passage order.");
+      setFeedback("About page order saved.");
+    } catch (reorderError) {
+      setPassages(previous);
+      setFeedback(reorderError instanceof Error ? reorderError.message : "Unable to save the passage order.");
     } finally {
       setSaving(false);
+      setDraggedId(null);
     }
   }
 
-  async function uploadImage(file: File | undefined) {
-    if (!file) return;
-    setFeedback("");
-    setUploadProgress(0);
+  function dropPassage(event: DragEvent<HTMLDivElement>, targetId: number) {
+    event.preventDefault();
+    if (draggedId === null || draggedId === targetId) return;
+    const from = passages.findIndex(item => item.id === draggedId);
+    const to = passages.findIndex(item => item.id === targetId);
+    if (from < 0 || to < 0) return;
+    const next = [...passages];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    void reorder(next);
+  }
+
+  async function deletePassage(passage: AboutPassage) {
+    if (!window.confirm(`Delete “${passage.subheader}”?`)) return;
+    setSaving(true);
     try {
-      if (!cloudinaryConfig) {
-        setFeedback("Image upload is not configured yet. Please try again shortly.");
-        return;
-      }
-      const imageUrl = await uploadCloudinaryImage(file, cloudinaryConfig, setUploadProgress);
-      setForm(current => ({ ...current, imageUrl }));
-      setFeedback("Image uploaded.");
-    } catch (uploadError) {
-      setFeedback(uploadError instanceof Error ? uploadError.message : "Unable to upload this image.");
+      const response = await sendRequest(`/api/admin/about/${passage.id}`, "DELETE", {});
+      if (!response.ok) throw new Error("Unable to delete this passage.");
+      if (editingId === passage.id) startNewPassage();
+      setFeedback("Passage deleted.");
+      await loadPassages();
+    } catch (deleteError) {
+      setFeedback(deleteError instanceof Error ? deleteError.message : "Unable to delete this passage.");
     } finally {
-      setUploadProgress(null);
+      setSaving(false);
     }
   }
 
@@ -213,53 +198,57 @@ function AboutDraftsOverlay({ open, onClose }: Props) {
         <div className="about-drafts-header">
           <div>
             <span className="admin-eyebrow">PAGE CONTENT</span>
-            <h2 id="about-drafts-title">About page drafts</h2>
-            <p>Choose which saved introduction is shown publicly.</p>
+            <h2 id="about-drafts-title">About page editor</h2>
+            <p>Select, write and arrange the passages shown on the About page.</p>
           </div>
-          <button type="button" className="about-drafts-close" onClick={onClose} aria-label="Close About drafts">×</button>
+          <button type="button" className="about-drafts-close" onClick={onClose} aria-label="Close About page editor"><X size={20} aria-hidden="true" /></button>
         </div>
 
-        <div className={`about-drafts-body${drafts.length === 0 ? " about-drafts-empty" : ""}`}>
+        <div className={`about-drafts-body${passages.length === 0 ? " about-drafts-empty" : ""}`}>
           <div className="about-drafts-list" aria-live="polite">
-            {loading && <p>Loading drafts…</p>}
+            {loading && <WellnessLoading label="About page passages" />}
             {error && <p role="alert">{feedback}</p>}
-            {!loading && !error && drafts.length === 0 && <p>No drafts saved yet.</p>}
-            {!loading && drafts.map(draft => (
-              <article className={`about-draft-card${draft.isPinned ? " about-draft-card-pinned" : ""}`} key={draft.id}>
-                <div>
-                  <div className="about-draft-card-heading">
-                    <h3>{draft.title || "Untitled draft"}</h3>
-                    {draft.isPinned && <span className="about-draft-badge">Published</span>}
+            {!loading && !error && passages.length === 0 && <p>No passages saved yet. Add the first one on the right.</p>}
+            {!loading && !error && passages.length > 0 && (
+              <div className="about-passage-sorter" aria-label="About page passage order">
+                {passages.map((passage, index) => (
+                  <div
+                    className={`about-passage-sort-card${passage.isPublic ? " is-public" : ""}`}
+                    key={passage.id}
+                    draggable={!saving}
+                    onDragStart={() => setDraggedId(passage.id)}
+                    onDragOver={event => event.preventDefault()}
+                    onDrop={event => dropPassage(event, passage.id)}
+                  >
+                    <button type="button" className="about-passage-drag-handle" aria-label={`Drag ${passage.subheader} into a new position`} title="Drag to reorder"><GripVertical size={19} aria-hidden="true" /></button>
+                    <div className="about-passage-sort-content">
+                      <div className="about-passage-sort-heading"><span>{index + 1}</span><h3>{passage.subheader}</h3>{passage.isPublic && <span className="about-draft-badge">Public</span>}</div>
+                      {passage.description?.trim() ? <p>{passage.description}</p> : <p className="about-passage-empty">No description yet.</p>}
+                      <div className="about-draft-actions">
+                        <button type="button" onClick={() => void togglePublic(passage)} disabled={saving}>{passage.isPublic ? "Hide from page" : "Show on page"}</button>
+                        <button type="button" className="icon-button" onClick={() => editPassage(passage)} disabled={saving} aria-label={`Edit ${passage.subheader}`} title={`Edit ${passage.subheader}`}><Pencil size={17} aria-hidden="true" /></button>
+                        <button type="button" className="icon-button delete-action" onClick={() => void deletePassage(passage)} disabled={saving} aria-label={`Delete ${passage.subheader}`} title={`Delete ${passage.subheader}`}><Trash2 size={17} aria-hidden="true" /></button>
+                      </div>
+                    </div>
                   </div>
-                  <p>{draft.description}</p>
-                </div>
-                <div className="about-draft-actions">
-                  {!draft.isPinned && <button type="button" onClick={() => void pinDraft(draft)} disabled={saving}>Use on About page</button>}
-                  <button type="button" onClick={() => editDraft(draft)} disabled={saving}>Edit</button>
-                  <button type="button" onClick={() => void deleteDraft(draft)} disabled={saving}>Delete</button>
-                </div>
-              </article>
-            ))}
+                ))}
+              </div>
+            )}
           </div>
 
-          <form className="about-draft-editor" onSubmit={event => void save(form.isPinned, event)}>
+          <form className="about-draft-editor" onSubmit={event => void save(event)}>
             <div className="about-draft-editor-heading">
-              <h3>{editingId === null ? "New draft" : "Edit draft"}</h3>
-              {editingId !== null && <button type="button" onClick={startNewDraft}>New draft</button>}
+              <div><span className="admin-eyebrow">PASSAGE</span><h3>{editingId === null ? "Add a passage" : "Edit passage"}</h3></div>
+              {editingId !== null && <button type="button" onClick={startNewPassage}>New passage</button>}
             </div>
-            <label>Title (not required)<input value={form.title} maxLength={280} onChange={event => setForm({ ...form, title: event.target.value })} /></label>
-            <label>Description <textarea value={form.description} maxLength={4000} rows={8} onChange={event => setForm({ ...form, description: event.target.value })} /></label>
-            <label className="about-image-picker">
-              <span>Select an image from your computer</span>
-              <input type="file" accept="image/*" onChange={event => void uploadImage(event.target.files?.[0])} />
-            </label>
-            {uploadProgress !== null && <progress value={uploadProgress} max="100" aria-label={`Image upload ${uploadProgress}%`}>{uploadProgress}%</progress>}
-            <label className="about-draft-pin-field"><input type="checkbox" checked={form.isPinned} onChange={event => setForm({ ...form, isPinned: event.target.checked })} /> Publish this draft on the About page</label>
+            <label>Subheading<input value={form.subheader} maxLength={280} onChange={event => setForm({ ...form, subheader: event.target.value })} /></label>
+            <label>Description <span className="about-field-hint">Optional · {form.description.length}/3500</span><textarea value={form.description} maxLength={3500} rows={12} onChange={event => setForm({ ...form, description: event.target.value })} /></label>
+            <label className="about-draft-pin-field"><input type="checkbox" checked={form.isPublic} onChange={event => setForm({ ...form, isPublic: event.target.checked })} /> Show this passage on the About page</label>
             <div className="about-draft-editor-actions">
-              <button className="button" type="submit" disabled={saving || retrySeconds !== null}>{retrySeconds !== null ? `Try again in ${retrySeconds}s` : saving ? "Saving…" : form.isPinned ? "Save and publish" : "Save draft"}</button>
-              {!form.isPinned && <button type="button" onClick={() => void save(true)} disabled={saving || retrySeconds !== null}>Save and publish</button>}
+              <button className="button" type="submit" disabled={saving || retrySeconds !== null}>{retrySeconds !== null ? `Try again in ${retrySeconds}s` : saving ? "Saving…" : editingId === null ? "Add passage" : "Save changes"}</button>
+              {editingId === null && <button type="button" onClick={startNewPassage} disabled={saving}>Clear</button>}
             </div>
-            {feedback && !error && <p className="about-draft-feedback" role="status">{feedback}</p>}
+            {feedback && <p className="about-draft-feedback" role="status">{feedback}</p>}
           </form>
         </div>
       </section>

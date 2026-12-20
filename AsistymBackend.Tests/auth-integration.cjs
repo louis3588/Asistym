@@ -159,7 +159,7 @@ function client() {
         await waitForOutput(server, 'Application started');
         const first = client();
         let token = await first.token();
-        const enquiry = { name: 'Test Visitor', email: 'visitor@example.invalid', contactPreference: 'Email', goals: '', message: 'A test enquiry', consent: true, website: '' };
+        const enquiry = { name: 'Test Visitor', email: 'visitor@example.invalid', contactPreference: 'Email', service: 4, message: 'A test enquiry', consent: true, website: '' };
         assert.equal((await first.request('POST', '/api/enquiries', enquiry)).status, 400);
         assert.equal((await first.request('POST', '/api/enquiries', { ...enquiry, consent: false }, token)).status, 400);
         assert.equal((await first.request('POST', '/api/enquiries', enquiry, token)).status, 201);
@@ -178,6 +178,12 @@ function client() {
         response = await first.request('POST', '/api/auth/login', { email, password: newPassword }, token);
         assert.equal(response.status, 200);
         assert.equal(JSON.parse(response.body).passwordChangeRequired, false);
+        const lastLogin = run(pg('psql'), [
+            '-h', '127.0.0.1', '-p', String(dbPort), '-U', 'catalystic_test',
+            '-d', 'catalystic_auth_test', '-tAc',
+            `SELECT "LastLogin" IS NOT NULL FROM "Users" WHERE "Email" = '${email}'`,
+        ]).trim();
+        assert.equal(lastLogin, 't', 'successful login must persist LastLogin');
         const received = await first.request('GET', '/api/admin/enquiries/');
         assert.equal(received.status, 200);
         const enquiries = JSON.parse(received.body);
@@ -412,7 +418,7 @@ function client() {
             '-h', '127.0.0.1', '-p', String(dbPort), '-U', 'catalystic_test', '-d', 'catalystic_auth_test', '-tAc',
             'SELECT "IsEmailVerified" FROM "Users" WHERE "Email" = \'invited@example.invalid\'',
         ]).trim();
-        assert.equal(emailVerified, 'f');
+        assert.equal(emailVerified, 't');
         assert.equal((await afterChange.request('PATCH', `/api/admin/clients/${invitedAccount.id}/access`, { active: false }, adminToken)).status, 204);
         assert.equal((await invitedClient.request('GET', '/api/client/work/')).status, 401);
         assert.equal((await afterChange.request('PATCH', `/api/admin/clients/${invitedAccount.id}/access`, { active: true }, adminToken)).status, 204);

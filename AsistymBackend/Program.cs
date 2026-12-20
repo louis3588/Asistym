@@ -17,7 +17,9 @@ using System.Net;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using System.Security.Cryptography.X509Certificates;
+using System.Text;
 using AsistymBackend.Service.Interface;
+using AsistymBackend.Service.Email;
 
 DotNetEnv.Env.NoClobber().Load();
 var builder = WebApplication.CreateBuilder(args);
@@ -84,13 +86,16 @@ builder.Services.AddDbContext<AsistymDbContext>(option =>
 builder.Services.AddScoped<SessionValidation>();
 builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<AssessmentService>();
+builder.Services.AddScoped<ClientNotificationService>();
 builder.Services.AddScoped<CalendarService>();
 builder.Services.AddScoped<AboutMeService>();
+builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<FileAccessService>();
 builder.Services.AddScoped<FileQuotaService>();
 builder.Services.AddScoped<IFileQuotaService>(services => services.GetRequiredService<FileQuotaService>());
 builder.Services.AddScoped<FileTransferService>();
 builder.Services.AddScoped<FileRecoveryService>();
+builder.Services.AddScoped<DataRetentionService>();
 builder.Services.AddSingleton<IUploadLeaseHeartbeat, UploadLeaseHeartbeat>();
 builder.Services.AddScoped<FileReconciliationService>();
 builder.Services.AddScoped<R2FileStore>();
@@ -99,6 +104,10 @@ builder.Services.AddScoped<IFileReader>(services => services.GetRequiredService<
 builder.Services.AddSingleton<ILegacyWordPreview, LegacyWordPreview>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddHttpClient<IEmailSender, CloudflareEmailSender>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
@@ -196,9 +205,24 @@ app.MapClientWorkEndpoints();
 app.MapInvitationEndpoints();
 app.MapBlogEndpoints();
 app.MapAssessmentEndpoints();
+app.MapNotificationEndpoints();
 app.MapWeeklyReviewEndpoints();
 app.MapCalendarEndpoints();
 app.MapAboutMeEndpoints();
+app.MapProfileEndpoints();
+app.MapPost("/internal/data-retention", async (HttpContext context, DataRetentionService retention, IConfiguration configuration) =>
+{
+    var expected = configuration["Maintenance:Secret"] ?? configuration["MAINTENANCE_SECRET"];
+    var supplied = context.Request.Headers["X-Asistym-Maintenance-Secret"].ToString();
+    if (string.IsNullOrWhiteSpace(expected) || supplied.Length != expected.Length ||
+        !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            Encoding.UTF8.GetBytes(supplied), Encoding.UTF8.GetBytes(expected)))
+        return Results.Unauthorized();
+
+    var result = await retention.RunScheduledCleanupAsync(context.RequestAborted);
+    if (result is null) return Results.Conflict(new { error = "A maintenance run is already in progress." });
+    return Results.Ok(result);
+}).AllowAnonymous();
 if (builder.Configuration.GetValue<bool>("R2:Enabled"))
 {
     app.MapFileEndpoints();

@@ -11,15 +11,15 @@ describe("Neon-backed client journeys", () => {
 
   test("rejects an unauthenticated work request and signs a client in", async () => {
     expect((await client.fetch("/api/client/work/")).status).toBe(401);
-    await expect((await client.fetch("/api/auth/session")).json()).resolves.toEqual({ authenticated: false });
+    await expect((await client.fetch("/api/auth/session")).json()).resolves.toEqual({ authenticated: false, role: null });
 
     const invalidLogin = await client.send("/api/auth/login", { email: integrationEmail, password: "wrong password" });
     expect(invalidLogin.status).toBe(401);
 
     const login = await client.send("/api/auth/login", { email: integrationEmail, password: integrationPassword });
     expect(login.status).toBe(200);
-    await expect(login.json()).resolves.toEqual({ passwordChangeRequired: false });
-    await expect((await client.fetch("/api/auth/session")).json()).resolves.toEqual({ authenticated: true });
+    await expect(login.json()).resolves.toEqual({ passwordChangeRequired: false, role: "Client" });
+    await expect((await client.fetch("/api/auth/session")).json()).resolves.toEqual({ authenticated: true, role: "Client" });
   });
 
   test("loads only the client's shared work and assessment history", async () => {
@@ -84,7 +84,7 @@ describe("Neon-backed client journeys", () => {
 
   test("logs out and invalidates all client-only routes", async () => {
     expect((await client.send("/api/auth/logout", {})).status).toBe(204);
-    await expect((await client.fetch("/api/auth/session")).json()).resolves.toEqual({ authenticated: false });
+    await expect((await client.fetch("/api/auth/session")).json()).resolves.toEqual({ authenticated: false, role: null });
     expect((await client.fetch("/api/client/work/")).status).toBe(401);
     expect((await client.fetch("/api/client/assessments")).status).toBe(401);
     expect((await client.fetch("/api/client/calendar/")).status).toBe(401);
@@ -97,7 +97,7 @@ test("accepts a valid public enquiry through the frontend proxy and Neon", async
     name: "Integration visitor",
     email: "integration-visitor@asistym.invalid",
     contactPreference: "Email",
-    service: "Build a sustainable routine",
+    service: 0,
     message: "Please contact me about the programme.",
     consent: true,
     website: "",
@@ -107,7 +107,7 @@ test("accepts a valid public enquiry through the frontend proxy and Neon", async
     name: "Integration visitor",
     email: "invalid",
     contactPreference: "Email",
-    service: "",
+    service: 0,
     message: "Invalid enquiry",
     consent: false,
     website: "",

@@ -1,5 +1,4 @@
 using AsistymBackend.Data;
-using AsistymBackend.Models;
 using AsistymBackend.Service;
 using AsistymBackend.Service.DTOs;
 using Microsoft.EntityFrameworkCore;
@@ -10,96 +9,107 @@ namespace AsistymBackend.Tests;
 public sealed class AboutMeServiceTests
 {
     [Fact]
-    public async Task Create_trims_values_and_returns_image_url()
+    public async Task Create_trims_values_and_allows_a_null_description()
     {
         await using var db = CreateDatabase();
         var service = new AboutMeService(db, TimeProvider.System);
 
-        var result = await service.CreateAsync(new AboutMeInput("  About Daniel  ", "  A practical approach.  ", "  /images/daniel.jpg  ", false), default);
+        var result = await service.CreateAsync(new AboutMeInput("  Our Founder  ", "   ", 0, true), default);
 
-        Assert.Equal("About Daniel", result.Title);
-        Assert.Equal("A practical approach.", result.Description);
-        Assert.Equal("/images/daniel.jpg", result.ImageUrl);
-        Assert.False(result.IsPinned);
+        Assert.Equal("Our Founder", result.Subheader);
+        Assert.Null(result.Description);
+        Assert.Equal(0, result.Position);
+        Assert.True(result.IsPublic);
         Assert.NotEqual(DateTime.MinValue, result.CreatedAt);
+        Assert.Equal(result.CreatedAt, result.UpdatedAt);
     }
 
     [Fact]
-    public async Task Fifth_record_is_rejected_and_does_not_change_existing_records()
+    public async Task New_passages_are_appended_without_a_limit()
     {
         await using var db = CreateDatabase();
         var service = new AboutMeService(db, TimeProvider.System);
-        for (var index = 0; index < AboutMeService.MaximumRecords; index++)
-        {
-            await service.CreateAsync(new AboutMeInput($"Draft {index}", "Content", null, false), default);
-        }
 
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            service.CreateAsync(new AboutMeInput("Extra", "Content", null, false), default));
+        for (var index = 0; index < 8; index++)
+            await service.CreateAsync(new AboutMeInput($"Passage {index}", "Content", 0, false), default);
 
-        Assert.Contains("four", exception.Message);
-        Assert.Equal(AboutMeService.MaximumRecords, await db.AboutAdminRecords.CountAsync());
+        var records = await service.ListAsync(default);
+        Assert.Equal(8, records.Count);
+        Assert.Equal(Enumerable.Range(0, 8), records.Select(record => record.Position));
     }
 
     [Fact]
-    public async Task Pinning_a_new_record_unpins_the_previous_public_record()
+    public async Task Public_listing_excludes_private_passages_and_preserves_position_order()
     {
         await using var db = CreateDatabase();
         var service = new AboutMeService(db, TimeProvider.System);
-        var first = await service.CreateAsync(new AboutMeInput("First", "First content", null, true), default);
-        var second = await service.CreateAsync(new AboutMeInput("Second", "Second content", null, true), default);
+        await service.CreateAsync(new AboutMeInput("Third", "Third", 2, true), default);
+        await service.CreateAsync(new AboutMeInput("First", "First", 0, true), default);
+        await service.CreateAsync(new AboutMeInput("Private", "Private", 1, false), default);
 
-        var pinned = await service.GetPinnedRecordAsync(default);
-        var records = await db.AboutAdminRecords.OrderBy(record => record.Id).ToListAsync();
+        var publicRecords = await service.ListPublicAsync(default);
 
-        Assert.Equal(second.Id, pinned!.Id);
-        Assert.False(records.Single(record => record.Id == first.Id).IsPinned);
-        Assert.True(records.Single(record => record.Id == second.Id).IsPinned);
+        Assert.Equal(["Third", "First"], publicRecords.Select(record => record.Subheader));
     }
 
     [Fact]
-    public async Task Updating_a_record_can_publish_or_unpublish_it()
+    public async Task Reorder_updates_positions_and_updated_timestamps()
     {
         await using var db = CreateDatabase();
         var service = new AboutMeService(db, TimeProvider.System);
-        var first = await service.CreateAsync(new AboutMeInput("Draft", "Original", null, false), default);
+        var first = await service.CreateAsync(new AboutMeInput("First", "First", 0, true), default);
+        var second = await service.CreateAsync(new AboutMeInput("Second", "Second", 0, true), default);
+        var before = first.UpdatedAt;
 
-        var published = await service.UpdateAsync(first.Id, new AboutMeInput("Published", "Updated", "/image.png", true), default);
-        var unpublished = await service.UpdateAsync(first.Id, new AboutMeInput("Draft again", "Updated again", null, false), default);
+        var result = await service.ReorderAsync(new AboutMeReorderInput([second.Id, first.Id]), default);
 
-        Assert.True(published!.IsPinned);
-        Assert.Equal("/image.png", published.ImageUrl);
-        Assert.False(unpublished!.IsPinned);
-        Assert.Null(await service.GetPinnedRecordAsync(default));
+        Assert.NotNull(result);
+        Assert.Equal([second.Id, first.Id], result!.Select(record => record.Id));
+        Assert.True((await service.GetAsync(first.Id, default))!.UpdatedAt >= before);
+        Assert.Equal(0, (await service.GetAsync(second.Id, default))!.Position);
     }
 
     [Fact]
-    public async Task Delete_returns_false_for_unknown_id_and_removes_existing_record()
+    public async Task Reorder_rejects_duplicate_or_missing_ids_without_changing_data()
     {
         await using var db = CreateDatabase();
         var service = new AboutMeService(db, TimeProvider.System);
-        var record = await service.CreateAsync(new AboutMeInput(null, "Content", null, false), default);
+        var first = await service.CreateAsync(new AboutMeInput("First", "First", 0, true), default);
+        var second = await service.CreateAsync(new AboutMeInput("Second", "Second", 0, true), default);
 
-        Assert.False(await service.DeleteAsync(999, default));
-        Assert.True(await service.DeleteAsync(record.Id, default));
-        Assert.Empty(await service.ListAsync(default));
+        Assert.Null(await service.ReorderAsync(new AboutMeReorderInput([first.Id, first.Id]), default));
+        Assert.Equal([first.Id, second.Id], (await service.ListAsync(default)).Select(record => record.Id));
+    }
+
+    [Fact]
+    public async Task Delete_compacts_the_remaining_positions()
+    {
+        await using var db = CreateDatabase();
+        var service = new AboutMeService(db, TimeProvider.System);
+        await service.CreateAsync(new AboutMeInput("First", "First", 0, true), default);
+        var second = await service.CreateAsync(new AboutMeInput("Second", "Second", 0, true), default);
+        await service.CreateAsync(new AboutMeInput("Third", "Third", 0, true), default);
+
+        Assert.True(await service.DeleteAsync(second.Id, default));
+        Assert.Equal([0, 1], (await service.ListAsync(default)).Select(record => record.Position));
     }
 
     [Theory]
-    [InlineData(null, "Valid description", true)]
-    [InlineData("Title", "", false)]
-    [InlineData("Title", null, false)]
-    public void Validates_required_about_content(string? title, string? description, bool expected)
+    [InlineData(null, "description", false)]
+    [InlineData("", "description", false)]
+    [InlineData("Subheading", null, true)]
+    [InlineData("Subheading", "", true)]
+    public void Validates_required_subheading_and_optional_description(string? subheader, string? description, bool expected)
     {
-        Assert.Equal(expected, AboutMeService.IsValid(new AboutMeInput(title, description, null, false)));
+        Assert.Equal(expected, AboutMeService.IsValid(new AboutMeInput(subheader, description, 0, false)));
     }
 
     [Fact]
-    public void Rejects_values_over_configured_limits()
+    public void Rejects_values_over_configured_limits_and_negative_positions()
     {
-        Assert.False(AboutMeService.IsValid(new AboutMeInput(new string('a', 281), "Content", null, false)));
-        Assert.False(AboutMeService.IsValid(new AboutMeInput("Title", new string('a', 4001), null, false)));
-        Assert.False(AboutMeService.IsValid(new AboutMeInput("Title", "Content", new string('a', 255), false)));
+        Assert.False(AboutMeService.IsValid(new AboutMeInput(new string('a', 281), "Description", 0, false)));
+        Assert.False(AboutMeService.IsValid(new AboutMeInput("Subheading", new string('a', 3501), 0, false)));
+        Assert.False(AboutMeService.IsValid(new AboutMeInput("Subheading", null, -1, false)));
     }
 
     private static AsistymDbContext CreateDatabase() => new(new DbContextOptionsBuilder<AsistymDbContext>()

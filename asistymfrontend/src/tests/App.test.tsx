@@ -19,13 +19,10 @@ test("the homepage introduces the programme and seven pillars", () => {
   renderApp();
 
   expect(
-    screen.getByRole("heading", { name: /asistym for you/i }),
+    screen.getByRole("heading", { name: /foundations that last/i }),
   ).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { name: /seven pillars/i }),
-  ).toBeInTheDocument();
-  expect(
-    screen.getByRole("heading", { name: "Financial" }),
+    screen.getByText(/7 different pillars of wellbeing/i),
   ).toBeInTheDocument();
 });
 
@@ -50,16 +47,14 @@ test("public navigation opens the blog and closes the mobile menu", async () => 
     "aria-expanded",
     "false",
   );
-  expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: /blog coming soon/i })).toBeInTheDocument();
 });
 
 test("the contact page collects an enquiry and requires consent", () => {
   window.history.pushState({}, "", "/contact");
   renderApp();
 
-  expect(
-    screen.getByRole("button", { name: /send enquiry/i }),
-  ).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /send enquiry/i })).toBeDisabled();
   expect(screen.getByLabelText(/i agree/i)).toBeRequired();
 });
 
@@ -72,9 +67,10 @@ test("submits a contact enquiry and confirms receipt", async () => {
   window.fetch = mockFetch;
   renderApp();
 
-  fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Test Visitor" } });
-  fireEvent.change(screen.getByLabelText(/^email address/i), { target: { value: "test@example.com" } });
-  fireEvent.change(screen.getByLabelText(/^message/i), { target: { value: "Hello" } });
+  fireEvent.change(screen.getByLabelText(/^what should we call you/i), { target: { value: "Test Visitor" } });
+  fireEvent.change(screen.getByLabelText(/^what is your email address/i), { target: { value: "test@example.com" } });
+  fireEvent.change(screen.getByLabelText(/^what would you like to tell us/i), { target: { value: "Hello" } });
+  fireEvent.change(screen.getByLabelText(/which service would you like to explore/i), { target: { value: "4" } });
   fireEvent.click(screen.getByLabelText(/i agree/i));
   fireEvent.click(screen.getByRole("button", { name: /send enquiry/i }));
 
@@ -114,7 +110,7 @@ test("an administrator can see new enquiries and sign out", async () => {
       id: 1,
       name: "Test Visitor",
       email: "visitor@example.com",
-      goals: "",
+      service: 4,
       message: "A message",
       status: "New",
       createdAt: "2026-01-01T12:00:00Z",
@@ -123,12 +119,17 @@ test("an administrator can see new enquiries and sign out", async () => {
     .mockResolvedValueOnce({ ok: true } as Response);
   window.fetch = jest.fn((input, init) => String(input) === "/api/admin/calendar"
     ? Promise.resolve({ ok: true, json: async () => ({ clients: [], tasks: [], appointments: [] }) } as Response)
-    : responses(input, init));
+    : String(input) === "/api/admin/enquiries/1/messages"
+      ? Promise.resolve({ ok: true, json: async () => ({ enquiry: { id: 1, name: "Test Visitor", email: "visitor@example.com", message: "A message", createdAt: "2026-01-01T12:00:00Z" }, replies: [] }) } as Response)
+      : responses(input, init));
 
   renderApp();
   expect(await screen.findByRole("heading", { name: /hello daniel/i })).toBeInTheDocument();
   expect(screen.getByText("1")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /reply to visitor@example.com/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
+  expect(screen.getByRole("link", { name: /view reply/i })).toHaveAttribute("href", expect.stringContaining("mailto:"));
+  fireEvent.click(screen.getByRole("button", { name: /see details/i }));
+  expect(await screen.findByText("A message")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /close enquiry details/i }));
   fireEvent.click(screen.getByRole("button", { name: /sign out/i }));
   expect(await screen.findByRole("heading", { name: /administrator sign in/i })).toBeInTheDocument();
   window.fetch = originalFetch;
@@ -149,8 +150,8 @@ test("an administrator can select a client and save a private note", async () =>
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
 
   renderApp();
-  fireEvent.click(await screen.findByRole("button", { name: /view client/i }));
-  fireEvent.click(await screen.findByText("Private practitioner notes"));
+  fireEvent.click(await screen.findByRole("button", { name: /client overview/i }));
+  fireEvent.click(await screen.findByRole("button", { name: /private notes/i }));
   fireEvent.change(await screen.findByLabelText(/^private note$/i), { target: { value: "Private observation" } });
   fireEvent.click(screen.getByRole("button", { name: /save private note/i }));
   expect(await screen.findByText(/private note saved/i)).toBeInTheDocument();
@@ -178,21 +179,25 @@ test("administrator explicitly approves and creates an invitation", async () => 
   const originalFetch = window.fetch;
   window.fetch = jest.fn()
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "csrf" }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => ({ token: "invitation-token" }) } as Response)
     .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response);
 
   renderApp();
+  fireEvent.click(await screen.findByRole("button", { name: /add client/i }));
+  fireEvent.click(screen.getByRole("button", { name: /enter details/i }));
   fireEvent.change(await screen.findByLabelText(/^first name/i), { target: { value: "Alex" } });
   fireEvent.change(screen.getByLabelText(/^email$/i), { target: { value: "alex@example.com" } });
   fireEvent.click(screen.getByLabelText(/personally approved/i));
   fireEvent.click(screen.getByRole("button", { name: /create invitation/i }));
-  expect((await screen.findByLabelText(/one-time invitation link/i) as HTMLInputElement).value).toContain("/onboarding#invitation-token");
+  expect((await screen.findByLabelText(/development invitation link/i) as HTMLInputElement).value).toContain("/onboarding#invitation-token");
+  expect(await screen.findByText(/invitation email sent/i)).toBeInTheDocument();
   window.fetch = originalFetch;
 });
 
 test.each([
-  ["/about", /progress starts with a conversation/i],
+  ["/about", /simple\. effective\. tried\. tested\./i],
   ["/services", /support that meets you where you are/i],
   ["/blog", /ideas worth taking with you/i],
   ["/shop", /resources for the road ahead/i],
@@ -203,5 +208,5 @@ test.each([
   renderApp();
 
   expect(screen.getByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-  if (path === "/blog") expect(await screen.findByText(/no posts have been published yet/i)).toBeInTheDocument();
+  if (path === "/blog") expect(await screen.findByRole("heading", { name: /blog coming soon/i })).toBeInTheDocument();
 });

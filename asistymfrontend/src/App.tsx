@@ -14,6 +14,8 @@ import Onboarding from "./pages/client/Onboarding";
 import ClientPortal from "./pages/client/ClientPortal";
 import AdminBlog from "./pages/admin/AdminBlog";
 import WeeklyReview from "./pages/client/WeeklyReview";
+import ClientSettings from "./pages/client/ClientSettings";
+import ForgotPassword from "./pages/auth/ForgotPassword";
 import "./App.css";
 import "./styles/admin.css";
 import "./styles/client.css";
@@ -50,7 +52,10 @@ function App() {
           <Route path="/admin/clients" element={<AdminClients />} />
           <Route path="/admin/blog" element={<AdminBlog />} />
           <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/client" element={<ClientPortal />} />
+          <Route path="/client/settings" element={<ClientSettings />} />
+          <Route path="/client/profile" element={<ClientSettings />} />
           <Route path="/client/weekly-review" element={<WeeklyReview />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

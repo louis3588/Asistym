@@ -1,5 +1,20 @@
 .about-section { padding-top: clamp(3rem, 7vw, 6rem); }
 
+.about-page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem 1rem;
+  max-width: 82rem;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem;
+}
+
+.about-page-buttons .button {
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+
 .about-content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -27,13 +42,18 @@
   object-fit: cover;
 }
 
-.about-content { min-width: 0; max-width: 62rem; }
+.about-content { min-width: 0; max-width: 72rem; }
 .about-content h2 { margin: .9rem 0 1.4rem; color: #172519; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.04em; }
 .about-content .prose { max-width: 62rem; }
-.about-content .button { margin-top: 1.4rem; }
+.about-content-actions { margin-top: 2rem; }
+.about-passage-list { display: grid; gap: clamp(.7rem, 1.5vw, 1.1rem); }
+.about-passage { scroll-margin-top: 2rem; padding: clamp(1.35rem, 3vw, 2.4rem); border: 1px solid #d5e3d1; border-radius: 20px; background: #fff; box-shadow: 0 1rem 2.5rem rgba(24, 70, 35, .07); }
+.about-passage .prose { max-width: 64rem; }
 .about-loading { color: #536157; font-size: .95rem; }
 
 @media (max-width: 720px) {
+  .about-page-buttons { justify-content: flex-start; gap: .6rem .75rem; padding-inline: 1rem; overflow-x: auto; flex-wrap: nowrap; }
+  .about-page-buttons .button { flex: 0 0 auto; }
   .about-content-grid-with-image { grid-template-columns: 1fr; }
   .about-portrait-wrap { position: static; max-width: 28rem; }
 }

@@ -51,6 +51,15 @@ public static partial class BlogEndpoints
             await db.SaveChangesAsync(token);
             return Results.Ok(new LabelResponse(label.Id, label.Name, label.Colour));
         });
+        admin.MapDelete("/labels/{id:int}", async (int id, AsistymDbContext db, IAntiforgery csrf, HttpContext context, CancellationToken token) =>
+        {
+            if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
+            var label = await db.BlogLabels.FindAsync([id], token);
+            if (label is null) return Results.NotFound();
+            db.BlogLabels.Remove(label);
+            await db.SaveChangesAsync(token);
+            return Results.NoContent();
+        });
         admin.MapGet("/", async (BlogService service, HttpContext context, CancellationToken token) =>
         {
             context.Response.Headers.CacheControl = "no-store";

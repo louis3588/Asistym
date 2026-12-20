@@ -58,7 +58,7 @@ export default function Onboarding() {
         {complete ? (
           <div role="status">
             <p>Your account is ready.</p>
-            <Link to="/client">Sign in to your client portal</Link>
+            <Link to="/client">Sign in to your portal</Link>
           </div>
         ) : (
           <form className="enquiry-form" onSubmit={submit}>

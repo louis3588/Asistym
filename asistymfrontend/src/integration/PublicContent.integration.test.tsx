@@ -7,7 +7,7 @@ import Blog from "../pages/static/Blog";
 jest.setTimeout(60000);
 
 type BlogPost = { id: number; title: string; content: string; releaseTime: string; labels: unknown[] };
-type AboutRecord = { id: number; title?: string | null; description: string; imageUrl?: string | null; isPinned: boolean };
+type AboutRecord = { id: number; subheader: string; description?: string | null; position: number; isPublic: boolean };
 
 const frontendOrigin = process.env.INTEGRATION_FRONTEND_URL || "http://127.0.0.1:3000";
 function resolveRequest(input: RequestInfo | URL) {
@@ -59,17 +59,16 @@ test("renders a published blog post returned by the Neon test branch", async () 
   expect(await screen.findByRole("heading", { name: posts[0].title })).toBeInTheDocument();
 });
 
-test("renders the pinned About record returned by the Neon test branch", async () => {
+test("renders public About passages returned by the Neon test branch", async () => {
   const response = await request(new URL("/api/about", frontendOrigin));
   expect(response.status).toBe(200);
-  const record = await response.json() as AboutRecord;
-  expect(record.isPinned).toBe(true);
-  expect(record.description.trim()).not.toHaveLength(0);
+  const records = await response.json() as AboutRecord[];
+  expect(records.length).toBeGreaterThan(0);
+  expect(records.every(record => record.isPublic)).toBe(true);
+  expect(records.map(record => record.position)).toEqual([...records].sort((a, b) => a.position - b.position).map(record => record.position));
 
   render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><About /></MemoryRouter>);
 
-  await waitFor(() => expect(screen.getByText(record.description.split(/\r?\n\s*\r?\n/)[0])).toBeInTheDocument());
-  if (record.title?.trim()) {
-    expect(screen.getByRole("heading", { name: record.title.trim() })).toBeInTheDocument();
-  }
+  await waitFor(() => expect(screen.getByRole("heading", { name: records[0].subheader })).toBeInTheDocument());
+  if (records[0].description?.trim()) expect(screen.getByText(records[0].description.split(/\r?\n\s*\r?\n/)[0])).toBeInTheDocument();
 });

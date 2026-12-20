@@ -1,22 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PageIntro from "../../components/PageIntro";
+import WellnessLoading from "../../components/WellnessLoading";
 import "../../styles/about.css";
 
 type AboutRecord = {
   id: number;
-  title?: string | null;
-  description: string;
-  imageUrl?: string | null;
-  isPinned: boolean;
+  subheader: string;
+  description?: string | null;
+  position: number;
   createdAt: string;
+  updatedAt: string;
+  isPublic: boolean;
 };
 
 const fallbackDescription =
   "Asistym is built around a simple idea: meaningful change begins with understanding where you are and deciding where you want to go.";
 
 function About() {
-  const [record, setRecord] = useState<AboutRecord | null>(null);
+  const [records, setRecords] = useState<AboutRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -35,15 +37,14 @@ function About() {
 
     request
       .then(response => {
-        if (response.status === 404) return null;
         if (!response.ok) throw new Error("Unable to load the About page.");
-        return response.json() as Promise<AboutRecord>;
+        return response.json() as Promise<AboutRecord[]>;
       })
       .then(data => {
-        if (!controller.signal.aborted) setRecord(data);
+        if (!controller.signal.aborted) setRecords(data);
       })
       .catch(() => {
-        if (!controller.signal.aborted) setRecord(null);
+        if (!controller.signal.aborted) setRecords([]);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoaded(true);
@@ -52,58 +53,44 @@ function About() {
     return () => controller.abort();
   }, []);
 
-  const description = record?.description?.trim() || fallbackDescription;
-  const hasImage = Boolean(record?.imageUrl?.trim());
-
   return (
     <>
       <PageIntro
-        eyebrow="About Asistym"
-        title="Progress starts with a conversation."
+        eyebrow="Our Approach"
+        title="Simple. Effective. Tried. Tested."
         description="A practical, personal approach to building a life that feels more balanced and intentional."
+        aboutAnchors={records.map(record => ({ id: record.id, label: record.subheader }))}
       />
       <section className="section about-section">
-        <div className={`container about-content-grid${hasImage ? " about-content-grid-with-image" : ""}`}>
-          {hasImage && (
-            <div className="about-portrait-wrap">
-              <img
-                className="about-portrait"
-                src={record?.imageUrl ?? ""}
-                alt={record?.title?.trim() || "Practitioner portrait"}
-                loading="lazy"
-              />
-            </div>
-          )}
-          <div className="about-content">
-            <span className="eyebrow">
-              <span aria-hidden="true" />
-              The approach
-            </span>
-            {record?.title?.trim() && <h2>{record.title.trim()}</h2>}
-            {!loaded && <p className="about-loading" role="status">Loading introduction…</p>}
-            <div className="prose">
-              {record ? (
-                record.description
-                  .split(/\r?\n\s*\r?\n/)
-                  .filter(Boolean)
-                  .map((paragraph, index) => <p key={`${record.id}-${index}`}>{paragraph}</p>)
-              ) : (
-                <>
-                  <p>{description}</p>
-                  <p>
-                    Through conversations, reflection and practical goals, the aim is to help you develop the confidence and habits to move forward independently.
-                  </p>
-                </>
-              )}
-            </div>
-            {!record && (
-              <div className="notice">
-                <strong>Practitioner introduction</strong>
-                <p>An approved introduction will appear here when it is ready.</p>
-              </div>
+        <div className="container about-content">
+          <div className="about-passage-list">
+            {records.length > 0 ? records.map(record => (
+              <article className="about-passage" id={`about-passage-${record.id}`} key={record.id}>
+                <h2>{record.subheader}</h2>
+                {record.description?.trim() && (
+                  <div className="prose">
+                    {record.description.split(/\r?\n\s*\r?\n/).filter(Boolean).map((paragraph, index) => (
+                      <p key={`${record.id}-${index}`}>{paragraph}</p>
+                    ))}
+                  </div>
+                )}
+              </article>
+            )) : (
+              <article className="about-passage">
+                <h2>About Asistym</h2>
+                {!loaded && <WellnessLoading label="About page content" />}
+                <div className="prose">
+                  <p>{fallbackDescription}</p>
+                  <p>Through conversations, reflection and practical goals, the aim is to help you develop the confidence and habits to move forward independently.</p>
+                </div>
+              </article>
             )}
+          </div>
+          <div className="about-content-actions">
             <Link className="button" to="/contact">Get in touch</Link>
           </div>
+          {/* Keep the fallback loading state available without introducing a blank page during the request. */}
+          {!loaded && records.length > 0 && <WellnessLoading label="About page content" />}
         </div>
       </section>
     </>

@@ -1,10 +1,20 @@
 import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";
 import { handleJenkinsWebhook } from "./jenkins-webhook.js";
 import { runScheduledRecovery } from "./recovery.js";
+import { runScheduledMaintenance } from "./maintenance.js";
 import { prepareConverterRequest, routeDocumentConversion } from "./document-conversion.js";
 
 const portNumber = 8080;
 const timeoutMs = 120000;
+
+function normaliseEnvironmentValue(value) {
+  if (typeof value !== "string") return "";
+  const trimmed = value.trim();
+  if (trimmed.length >= 2 && ((trimmed.startsWith("\"") && trimmed.endsWith("\"")) || (trimmed.startsWith("'") && trimmed.endsWith("'")))) {
+    return trimmed.slice(1, -1);
+  }
+  return trimmed;
+}
 
 export class BackendContainer extends DurableObject {
   starting;
@@ -29,21 +39,22 @@ export class BackendContainer extends DurableObject {
         await container.interceptOutboundHttp("doc-preview.invalid", this.ctx.exports.DocumentConversionGateway);
       }
       const names = ["PGHOST", "PGDATABASE", "PGUSER", "PGPASSWORD", "PGSSLMODE", "PGCHANNELBINDING", "DATA_PROTECTION_CERTIFICATE", "DATA_PROTECTION_PASSWORD"];
-      for (const name of names) {
-        if (!this.env[name]) throw new Error(`Missing required configuration: ${name}`);
-      }
+      names.push("MAINTENANCE_SECRET");
+      const values = Object.fromEntries(names.map(name => [name, normaliseEnvironmentValue(this.env[name])]));
+      for (const name of names) if (!values[name]) throw new Error(`Missing required configuration: ${name}`);
       container.start({ image: container.images.base, instance: "lite", enableInternet: true, env: {
-        PGHOST: this.env.PGHOST, PGDATABASE: this.env.PGDATABASE, PGUSER: this.env.PGUSER,
-        PGPASSWORD: this.env.PGPASSWORD, PGSSLMODE: this.env.PGSSLMODE, PGCHANNELBINDING: this.env.PGCHANNELBINDING,
-        DataProtection__UseDatabase: "true", DataProtection__CertificateBase64: this.env.DATA_PROTECTION_CERTIFICATE,
-        DataProtection__CertificatePassword: this.env.DATA_PROTECTION_PASSWORD, CloudflareContainer: "true",
-        R2__Enabled: this.env.R2_ENABLED || "false",
-        R2__RecoveryScheduled: this.env.R2_ENABLED || "false",
-        R2__Endpoint: this.env.R2_ENDPOINT || "",
-        R2__Bucket: this.env.R2_BUCKET || "",
-        R2__AccessKeyId: this.env.R2_ACCESS_KEY_ID || "",
-        R2__SecretAccessKey: this.env.R2_SECRET_ACCESS_KEY || "",
-        R2__RecoverySecret: this.env.R2_RECOVERY_SECRET || ""
+        PGHOST: values.PGHOST, PGDATABASE: values.PGDATABASE, PGUSER: values.PGUSER,
+        PGPASSWORD: values.PGPASSWORD, PGSSLMODE: values.PGSSLMODE, PGCHANNELBINDING: values.PGCHANNELBINDING,
+        DataProtection__UseDatabase: "true", DataProtection__CertificateBase64: values.DATA_PROTECTION_CERTIFICATE,
+        DataProtection__CertificatePassword: values.DATA_PROTECTION_PASSWORD, CloudflareContainer: "true",
+        Maintenance__Secret: values.MAINTENANCE_SECRET,
+        R2__Enabled: normaliseEnvironmentValue(this.env.R2_ENABLED) || "false",
+        R2__RecoveryScheduled: normaliseEnvironmentValue(this.env.R2_ENABLED) || "false",
+        R2__Endpoint: normaliseEnvironmentValue(this.env.R2_ENDPOINT),
+        R2__Bucket: normaliseEnvironmentValue(this.env.R2_BUCKET),
+        R2__AccessKeyId: normaliseEnvironmentValue(this.env.R2_ACCESS_KEY_ID),
+        R2__SecretAccessKey: normaliseEnvironmentValue(this.env.R2_SECRET_ACCESS_KEY),
+        R2__RecoverySecret: normaliseEnvironmentValue(this.env.R2_RECOVERY_SECRET)
       } });
     }
     await container.setInactivityTimeout(timeoutMs);
@@ -131,6 +142,18 @@ export class JenkinsDeliveryGuard extends DurableObject {
       await this.ctx.storage.delete(key);
       return Response.json({ ok: true });
     }
+    if (message.operation === "cleanup") {
+      const cutoff = Date.now() - deliveryRetentionMs;
+      const entries = await this.ctx.storage.list({ prefix: "delivery:" });
+      let deleted = 0;
+      for (const [entryKey, value] of entries) {
+        if (value?.updatedAt < cutoff) {
+          await this.ctx.storage.delete(entryKey);
+          deleted++;
+        }
+      }
+      return Response.json({ ok: true, deleted });
+    }
     return new Response(null, { status: 400 });
   }
 }
@@ -162,6 +185,7 @@ export default {
     return ctx.exports.BackendContainer.getByName("backend").fetch(request);
   },
   async scheduled(controller, env, ctx) {
-    await runScheduledRecovery(env, ctx);
+    await runScheduledMaintenance(env, ctx);
+    if (env.R2_ENABLED === "true") await runScheduledRecovery(env, ctx);
   },
 };

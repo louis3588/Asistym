@@ -2,6 +2,62 @@
   background: radial-gradient(ellipse at 85% 15%, #d9ecd2 0, transparent 48%),
     linear-gradient(135deg, #f8fbf6, #edf5e9);
 }
+.about-page-buttons{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.brand-emphasis {
+  padding-top: 2%;
+  font-family: inherit;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  color: #1a251b;
+}
+
+.brand-emphasis em {
+  color: inherit;
+  font-style: normal;
+}
+
+.button-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.home-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.discovery-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  min-height: 120px;
+}
+
+.discovery-slot > .text-link {
+  min-height: 52px;
+}
+
+.enterprise-button {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  transform: translateX(-50%);
+}
 
 .home-hero .hero-glow {
   right: -8%;
@@ -14,15 +70,15 @@
 .home-hero .hero-grid {
   display: flex;
   min-height: clamp(500px, 65vh, 720px);
-  align-items: center;
-  padding-block: clamp(70px, 10vw, 140px);
+  align-items: flex-start;
+  padding-block: clamp(24px, 4vw, 52px) clamp(64px, 8vw, 110px);
 }
 
 .home-hero .hero-copy { max-width: 920px; }
-.home-hero h1 { font-size: clamp(64px, 9vw, 128px); }
+.home-hero h1 { margin: 18px 0 0; font-size: clamp(64px, 9vw, 128px); }
 .home-hero .hero-wordmark { width: min(100%, 520px); }
 .home-hero .hero-copy > p { max-width: 660px; font-size: clamp(18px, 2vw, 22px); }
-.home-hero .hero-caption { margin-top: clamp(36px, 5vw, 65px); }
+.home-hero .hero-caption { margin-top: clamp(24px, 3vw, 42px); }
 
 .home-pillars .pillar-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -83,16 +139,87 @@
   outline-offset: 4px;
 }
 
+.slogan {
+  color: #287f43;
+  font-weight: bold;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: clamp(1rem, 6.5vw, 6rem);
+  line-height: .95;
+  max-width: none;
+  white-space: nowrap;
+  letter-spacing: -.05em;
+  margin: 18px 0 0;
+}
+
+.home-page .journey-section {
+  background: #fff;
+}
+
+.home-page .journey-section .section-heading em {
+  color: #287f43;
+  font-style: normal;
+}
+
+.home-page .journey-steps .journey-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  min-height: 0;
+  padding: 20px 22px;
+  border-left: 3px solid #a9d4a4;
+  border-top: 0;
+  background: #f4f8f1;
+  border-radius: 0 14px 14px 0;
+}
+
+.home-page .journey-steps .journey-card p {
+  max-width: 38rem;
+  margin: 0;
+  color: #506156;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.45;
+}
+
+.statement-section-wrap {
+  padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 60px);
+  background: #eef4eb;
+}
+
+.statement-section-wrap .statement-section {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
 @media (max-width: 900px) {
   .home-pillars .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
-  .home-hero .hero-grid { min-height: 0; padding-block: 72px 64px; }
+  .home-hero .hero-grid { min-height: 0; padding-block: 24px 64px; }
   .home-hero .hero-wordmark { width: min(100%, 320px); }
+  .button-area {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .home-hero .hero-actions { gap: 12px; }
+  .discovery-slot {
+    padding-top: 20%;
+    position: static;
+    min-height: 0;
+    gap: 12px;
+  }
+  .home-hero .enterprise-button {
+    position: static;
+    width: auto;
+    transform: none;
+  }
   .home-pillars .pillar-grid { grid-template-columns: 1fr; gap: 12px; }
   .home-pillars .pillar-card { min-height: 190px; }
   .home-discover .discover-card { border-radius: 20px; }
+  .statement-section-wrap { padding-inline: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

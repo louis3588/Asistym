@@ -2,9 +2,9 @@
 
 public enum ServiceProduct
 {
-    OneMonthRolling = 0,
-    ThreeMonthRolling = 1,
-    SixMonthCommitment = 2,
+    SingleCall = 0,
+    OneMonthRolling = 1,
+    ThreeMonthCommitment = 2,
     Enterprise = 3,
     Other = 4
 }

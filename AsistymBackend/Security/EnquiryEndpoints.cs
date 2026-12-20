@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 using AsistymBackend.Data;
 using AsistymBackend.Models;
 using Microsoft.AspNetCore.Antiforgery;
@@ -20,11 +21,13 @@ public static partial class EnquiryEndpoints
 
             var name = request.Name?.Trim() ?? "";
             var email = request.Email?.Trim() ?? "";
+            var phoneNumber = request.PhoneNumber?.Trim();
             var service = request.Service;
             var message = request.Message?.Trim() ?? "";
+            var validPhoneNumber = string.IsNullOrWhiteSpace(phoneNumber) || Regex.IsMatch(phoneNumber, @"^[0-9+()\s-]{7,32}$");
 
-            if (name.Length is < 1 or > 120 || email.Length is < 1 or > 254 ||
-                !new EmailAddressAttribute().IsValid(email) || request.ContactPreference != "Email" ||
+            if (!Enum.IsDefined(service) || name.Length is < 1 or > 120 || email.Length is < 1 or > 254 ||
+                !new EmailAddressAttribute().IsValid(email) || !validPhoneNumber || phoneNumber?.Length > 32 ||
                 message.Length is < 1 or > 2000 || !request.Consent ||
                 !string.IsNullOrEmpty(request.Website))
             {
@@ -35,7 +38,7 @@ public static partial class EnquiryEndpoints
             {
                 Name = name,
                 Email = email,
-                ContactPreference = "Email",
+                PhoneNumber = string.IsNullOrWhiteSpace(phoneNumber) ? null : phoneNumber,
                 Service = service,
                 Message = message,
                 CreatedAt = DateTime.UtcNow,
@@ -51,7 +54,7 @@ public static partial class EnquiryEndpoints
         {
             context.Response.Headers.CacheControl = "no-store";
             var items = await db.Enquiries.AsNoTracking().OrderByDescending(e => e.CreatedAt)
-                .Take(100).Select(e => new { e.Id, e.Name, e.Email, e.ContactPreference, e.Service, e.Message, e.Status, e.CreatedAt })
+                .Take(100).Select(e => new { e.Id, e.Name, e.Email, e.PhoneNumber, e.Service, e.Message, e.Status, e.CreatedAt })
                 .ToListAsync(context.RequestAborted);
             return Results.Ok(items);
         });
@@ -65,6 +68,37 @@ public static partial class EnquiryEndpoints
             enquiry.Status = request.Status;
             await db.SaveChangesAsync(context.RequestAborted);
             return Results.NoContent();
+        });
+
+        admin.MapGet("/{id:long}/messages", async (long id, HttpContext context, AsistymDbContext db) =>
+        {
+            context.Response.Headers.CacheControl = "no-store";
+            var enquiry = await db.Enquiries.AsNoTracking()
+                .Where(item => item.Id == id)
+                .Select(item => new { item.Id, item.Name, item.Email, item.Message, item.CreatedAt })
+                .SingleOrDefaultAsync(context.RequestAborted);
+            if (enquiry is null) return Results.NotFound();
+
+            var replies = await db.EnquiryReplies.AsNoTracking()
+                .Where(reply => reply.EnquiryId == id)
+                .OrderBy(reply => reply.CreatedAt)
+                .Select(reply => new { reply.Id, reply.Content, reply.CreatedAt })
+                .ToListAsync(context.RequestAborted);
+            return Results.Ok(new { enquiry, replies });
+        });
+
+        admin.MapPost("/{id:long}/replies", async (long id, Requests.EnquiryEndpoints.EnquiryEndpoints.ReplyRequest request,
+            HttpContext context, IAntiforgery csrf, AsistymDbContext db) =>
+        {
+            if (!await ValidCsrf(context, csrf)) return Results.BadRequest();
+            var content = request.Content?.Trim() ?? string.Empty;
+            if (content.Length is < 1 or > 4000) return Results.BadRequest();
+            if (!await db.Enquiries.AnyAsync(item => item.Id == id, context.RequestAborted)) return Results.NotFound();
+
+            var reply = new EnquiryReply { EnquiryId = id, Content = content, CreatedAt = DateTime.UtcNow };
+            db.EnquiryReplies.Add(reply);
+            await db.SaveChangesAsync(context.RequestAborted);
+            return Results.Created($"/api/admin/enquiries/{id}/messages", new { reply.Id, reply.Content, reply.CreatedAt });
         });
     }
 

@@ -39,15 +39,15 @@ const escapedPasswordHash = passwordHash.replaceAll("'", "''");
 
 const sql = `
 UPDATE "Users"
-SET "FirstName" = 'Integration', "LastName" = 'Client', "PasswordHash" = '${escapedPasswordHash}',
+SET "FirstName" = 'Integration', "LastName" = 'Client', "NormalizedEmail" = UPPER(BTRIM("Email")), "PasswordHash" = '${escapedPasswordHash}',
     "PhoneNumber" = '', "City" = '', "DateOfBirth" = '1990-01-01T00:00:00Z', "ProfileImageUrl" = '',
     "AccountState" = 1, "MustChangePassword" = FALSE, "Role" = 'Client',
-    "SessionVersion" = gen_random_uuid(), "IsEmailVerified" = FALSE, "IsPhoneNumberVerified" = FALSE,
+    "SessionVersion" = gen_random_uuid(), "IsEmailVerified" = TRUE, "IsPhoneNumberVerified" = FALSE,
     "ComfirmationTokenHash" = '', "ConformationTokenExpiry" = NULL, "LastLogin" = NULL
 WHERE "Email" = '${integrationEmail}';
 
-INSERT INTO "Users" ("FirstName", "LastName", "Email", "PasswordHash", "PhoneNumber", "City", "DateOfBirth", "ProfileImageUrl", "AccountState", "MustChangePassword", "Role", "SessionVersion", "IsEmailVerified", "IsPhoneNumberVerified", "ComfirmationTokenHash")
-SELECT 'Integration', 'Client', '${integrationEmail}', '${escapedPasswordHash}', '', '', '1990-01-01T00:00:00Z', '', 1, FALSE, 'Client', gen_random_uuid(), FALSE, FALSE, ''
+INSERT INTO "Users" ("FirstName", "LastName", "Email", "NormalizedEmail", "PasswordHash", "PhoneNumber", "City", "DateOfBirth", "ProfileImageUrl", "AccountState", "MustChangePassword", "Role", "SessionVersion", "IsEmailVerified", "IsPhoneNumberVerified", "ComfirmationTokenHash")
+SELECT 'Integration', 'Client', '${integrationEmail}', UPPER('${integrationEmail}'), '${escapedPasswordHash}', '', '', '1990-01-01T00:00:00Z', '', 1, FALSE, 'Client', gen_random_uuid(), TRUE, FALSE, ''
 WHERE NOT EXISTS (SELECT 1 FROM "Users" WHERE "Email" = '${integrationEmail}');
 
 INSERT INTO "ClientData" ("UserId", "FirstName", "LastName")
@@ -79,10 +79,11 @@ WHERE NOT EXISTS (
   SELECT 1 FROM "BlogPosts" WHERE "IsPublished" AND "ReleaseTime" <= NOW()
 );
 
-INSERT INTO "AboutAdminRecords" ("Title", "Description", "ImageUrl", "Created", "IsPinned")
-SELECT 'Integration test introduction', 'Introduction loaded from the Neon integration branch.', NULL, NOW(), TRUE
+INSERT INTO "AboutAdminRecords" ("Subheader", "Description", "Position", "CreatedAt", "UpdatedAt", "IsPublic")
+SELECT 'Integration test introduction', 'Introduction loaded from the Neon integration branch.',
+       (SELECT COALESCE(MAX("Position"), -1) + 1 FROM "AboutAdminRecords"), NOW(), NOW(), TRUE
 WHERE NOT EXISTS (
-  SELECT 1 FROM "AboutAdminRecords" WHERE "IsPinned"
+  SELECT 1 FROM "AboutAdminRecords" WHERE "Subheader" = 'Integration test introduction'
 );
 `;
 

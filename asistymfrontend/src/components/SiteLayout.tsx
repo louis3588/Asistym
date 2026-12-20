@@ -29,17 +29,20 @@ function Header() {
   useEffect(() => {
     let active = true;
     let latestRequest = 0;
+    let requestController: AbortController | null = null;
     const refresh = () => {
+      requestController?.abort();
+      requestController = new AbortController();
       const request = ++latestRequest;
-      void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+      void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store", signal: requestController.signal })
         .then(response => response.ok ? response.json() : null)
         .then(session => { if (active && request === latestRequest) setSignedIn(session?.authenticated === true); })
-        .catch(() => { if (active && request === latestRequest) setSignedIn(false); });
+        .catch(error => { if (active && request === latestRequest && error?.name !== "AbortError") setSignedIn(false); });
     };
     refresh();
     window.addEventListener("asistym:session-changed", refresh);
     window.addEventListener("focus", refresh);
-    return () => { active = false; window.removeEventListener("asistym:session-changed", refresh); window.removeEventListener("focus", refresh); };
+    return () => { active = false; requestController?.abort(); window.removeEventListener("asistym:session-changed", refresh); window.removeEventListener("focus", refresh); };
   }, []);
 
   async function logout() {
@@ -92,7 +95,7 @@ function Header() {
             to="/shop"
             onClick={() => setMenuOpen(false)}
           >
-            Explore the shop
+            Products
           </Link>
           {signedIn ? <button type="button" className="button button-small nav-logout" disabled={signingOut} onClick={() => void logout()}>
             {signingOut ? "Signing out…" : "Log out"}
@@ -117,8 +120,8 @@ function Footer() {
         <div className="footer-intro">
           <Brand />
           <p>
-            A more intentional approach to men’s wellbeing, built around the
-            life you want to lead.
+            A more intentional approach to wellbeing, built around the life you
+            want to lead.
           </p>
         </div>
         <div className="footer-links">
@@ -136,7 +139,7 @@ function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Asistym.</span>
+        <span>© {new Date().getFullYear()} Asistym LTD.</span>
         <span>Progress, on your terms.</span>
       </div>
     </footer>
