@@ -17,9 +17,8 @@
   <component name="ChangeListManager">
     <list default="true" id="76ddee01-2000-4dbe-be26-86a0da502821" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.AsistymBackend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cloudflare/backend/cloudflare.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../cloudflare/backend/cloudflare.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cloudflare/backend/worker.js" beforeDir="false" afterPath="$PROJECT_DIR$/../cloudflare/backend/worker.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/pages/static/Home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../asistymfrontend/src/styles/home.css" beforeDir="false" afterPath="$PROJECT_DIR$/../asistymfrontend/src/styles/home.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,7 +28,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$/.." value="development" />
+        <entry key="$PROJECT_DIR$/.." value="devops" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -48,6 +47,20 @@
         &quot;number&quot;: 58
       },
       &quot;lastSeen&quot;: 1797801551511
+    },
+    {
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOVy_Mrs8AAAABWEvpMA&quot;,
+        &quot;number&quot;: 47
+      },
+      &quot;lastSeen&quot;: 1797810936514
+    },
+    {
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOVy_Mrs8AAAABYiodzQ&quot;,
+        &quot;number&quot;: 61
+      },
+      &quot;lastSeen&quot;: 1797882331838
     }
   ]
 }</component>
@@ -63,61 +76,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0170983516128027" />
-      <entry key="MS500" value="1.4735670675399675" />
-      <entry key="S2" value="2.8482868578509026" />
-      <entry key="S5" value="5.6084763821621095" />
-      <entry key="S10" value="9.135087706186251" />
-      <entry key="S30" value="15.0084465344919" />
-      <entry key="S60" value="17.588517640012594" />
-      <entry key="M2" value="19.170996185802277" />
-      <entry key="M5" value="20.312107205446313" />
-      <entry key="M10" value="21.163917071182265" />
-      <entry key="M15" value="22.28147166501379" />
-      <entry key="M30" value="27.10434919207777" />
-      <entry key="H1" value="36.57818784606238" />
-      <entry key="H2" value="52.67382055296801" />
-      <entry key="H4" value="84.4607812542333" />
-      <entry key="D1" value="298.77203964276526" />
-      <entry key="W1" value="486.7764531269212" />
+      <entry key="MS100" value="1.000000016308647" />
+      <entry key="MS500" value="1.03254921314933" />
+      <entry key="S2" value="1.9025546036128778" />
+      <entry key="S5" value="3.844300230097419" />
+      <entry key="S10" value="7.070917636075462" />
+      <entry key="S30" value="17.937017779177562" />
+      <entry key="S60" value="25.418804787756343" />
+      <entry key="M2" value="30.869901360237343" />
+      <entry key="M5" value="34.982645382299566" />
+      <entry key="M10" value="36.94340346475098" />
+      <entry key="M15" value="38.43292821640343" />
+      <entry key="M30" value="43.61278496833572" />
+      <entry key="H1" value="53.267952112904155" />
+      <entry key="H2" value="69.46427577633501" />
+      <entry key="H4" value="101.30238224674123" />
+      <entry key="D1" value="315.6854160773062" />
+      <entry key="W1" value="503.7565309005731" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.2965686528055105E-252" />
-      <entry key="S10" value="1.5154433848895556E-126" />
-      <entry key="S30" value="1.1486293398658937E-42" />
-      <entry key="S60" value="1.0717412653555403E-21" />
-      <entry key="M2" value="3.273745966558097E-11" />
-      <entry key="M5" value="6.397613368914063E-5" />
-      <entry key="M10" value="0.007998508216482658" />
-      <entry key="M15" value="0.039995027233719796" />
-      <entry key="M30" value="0.19998756769789428" />
-      <entry key="H1" value="0.4471997002638324" />
-      <entry key="H2" value="0.6692119083568495" />
-      <entry key="H4" value="0.997301206875909" />
-      <entry key="D1" value="27.37451371304927" />
-      <entry key="W1" value="63.37821846992082" />
+      <entry key="S5" value="1.7887305768918975E-254" />
+      <entry key="S10" value="1.3374343261977016E-127" />
+      <entry key="S30" value="5.113961904345614E-43" />
+      <entry key="S60" value="7.151197035703617E-22" />
+      <entry key="M2" value="2.6741722150421843E-11" />
+      <entry key="M5" value="5.900322484756394E-5" />
+      <entry key="M10" value="0.007681355664696423" />
+      <entry key="M15" value="0.038930673429426486" />
+      <entry key="M30" value="0.19730857414067562" />
+      <entry key="H1" value="0.4441943024199399" />
+      <entry key="H2" value="0.6669594039753364" />
+      <entry key="H4" value="0.995621381089597" />
+      <entry key="D1" value="27.36682350541448" />
+      <entry key="W1" value="63.375674652520566" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9362519403815908" />
-      <entry key="MS500" value="1.4509406605040016" />
-      <entry key="S2" value="2.83564200082427" />
-      <entry key="S5" value="5.57169229201428" />
-      <entry key="S10" value="9.062218016632402" />
-      <entry key="S30" value="14.930184022600356" />
-      <entry key="S60" value="17.533849732278675" />
-      <entry key="M2" value="19.13846013861938" />
-      <entry key="M5" value="20.29768618925519" />
-      <entry key="M10" value="21.16431327632827" />
-      <entry key="M15" value="22.316058798184656" />
-      <entry key="M30" value="27.300712824604222" />
-      <entry key="H1" value="37.02264839775717" />
-      <entry key="H2" value="53.34109798324643" />
-      <entry key="H4" value="85.45677331786521" />
-      <entry key="D1" value="326.14481141692943" />
-      <entry key="W1" value="550.1541407718341" />
+      <entry key="MS100" value="0.9460576618370246" />
+      <entry key="MS500" value="1.0210406952214572" />
+      <entry key="S2" value="1.896648286784324" />
+      <entry key="S5" value="3.8380183544424193" />
+      <entry key="S10" value="7.054507636231206" />
+      <entry key="S30" value="17.890101183279103" />
+      <entry key="S60" value="25.373680632320564" />
+      <entry key="M2" value="30.83813110037081" />
+      <entry key="M5" value="34.96702442137252" />
+      <entry key="M10" value="36.94257962126623" />
+      <entry key="M15" value="38.46578200939658" />
+      <entry key="M30" value="43.80610663130039" />
+      <entry key="H1" value="53.709218634340594" />
+      <entry key="H2" value="70.12920337151508" />
+      <entry key="H4" value="102.29664468808461" />
+      <entry key="D1" value="343.0504894550503" />
+      <entry key="W1" value="567.1316735093826" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -129,36 +142,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "development",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "npm.start:all.executor": "Run",
-    "npm.test.executor": "Run",
-    "npm.test:integration.executor": "Run",
-    "npm.test:integration:jest.executor": "Run",
-    "rider.unittesting.toolwindow.stripe.button.shown": "true",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "ts.external.directory.path": "D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;development&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.start:all.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test:integration.executor&quot;: &quot;Run&quot;,
+    &quot;npm.test:integration:jest.executor&quot;: &quot;Run&quot;,
+    &quot;rider.unittesting.toolwindow.stripe.button.shown&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;D:\\Code\\JavaScript\\Asistym\\asistymfrontend\\node_modules\\typescript\\lib&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "postgresql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="npm.start:all">
     <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
       <deployment type="dockerfile">
@@ -429,7 +442,8 @@
     <MESSAGE value="client notifications" />
     <MESSAGE value="client directory table structure" />
     <MESSAGE value="email auth flows" />
-    <option name="LAST_COMMIT_MESSAGE" value="email auth flows" />
+    <MESSAGE value="service update integration test" />
+    <option name="LAST_COMMIT_MESSAGE" value="service update integration test" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -1,6 +1,15 @@
 .home-hero {
-  background: radial-gradient(ellipse at 85% 15%, #d9ecd2 0, transparent 48%),
-    linear-gradient(135deg, #f8fbf6, #edf5e9);
+  isolation: isolate;
+  background: linear-gradient(135deg, #f8fbf6, #edf5e9);
+}
+
+.home-hero-grid-wave {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .about-page-buttons{
   display: flex;
@@ -60,14 +69,12 @@
 }
 
 .home-hero .hero-glow {
-  right: -8%;
-  top: 5%;
-  width: min(65vw, 720px);
-  height: min(65vw, 720px);
-  background: rgba(109, 190, 93, .16);
+  display: none;
 }
 
 .home-hero .hero-grid {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-height: clamp(500px, 65vh, 720px);
   align-items: flex-start;

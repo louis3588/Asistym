@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import SectionHeading from "../../components/SectionHeading";
+import InteractiveGridWave from "../../components/InteractiveGridWave";
 import "../../styles/home.css";
 
 function Home() {
@@ -57,6 +58,7 @@ function Home() {
             </div>
           </div>
         </div>
+        <InteractiveGridWave />
       </section>
 
       <section className="intro-section section">
