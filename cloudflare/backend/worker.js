@@ -179,7 +179,8 @@ function deliveryGuard(ctx) {
 
 export default {
   fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === "/internal/github-jenkins") {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/internal/github-jenkins" || pathname === "/api/internal/github-jenkins") {
       return handleJenkinsWebhook(request, env, { deliveryGuard: deliveryGuard(ctx) });
     }
     return ctx.exports.BackendContainer.getByName("backend").fetch(request);

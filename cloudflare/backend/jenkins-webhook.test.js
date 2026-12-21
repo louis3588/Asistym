@@ -28,6 +28,13 @@ async function signedRequest(payload, headers = {}) {
   });
 }
 
+async function signedRequestAt(path, payload, headers = {}) {
+  const request = await signedRequest(payload, headers);
+  const url = new URL(request.url);
+  url.pathname = path;
+  return new Request(url, request);
+}
+
 function validPayload(overrides = {}) {
   return {
     action: "completed",
@@ -57,6 +64,16 @@ test("queues exactly one successful master workflow and suppresses a duplicate d
   assert.equal((await handleJenkinsWebhook(await signedRequest(validPayload()), environment, { deliveryGuard: guard, fetcher })).status, 202);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].options.headers.authorization, `Basic ${btoa("jenkins-user:jenkins-token")}`);
+});
+
+test("accepts the Pages proxy path used by the public GitHub webhook URL", async () => {
+  const fetcher = async () => new Response(null, { status: 201 });
+  const response = await handleJenkinsWebhook(
+    await signedRequestAt("/api/internal/github-jenkins", validPayload()),
+    environment,
+    { fetcher },
+  );
+  assert.equal(response.status, 202);
 });
 
 test("ignores successful workflow runs outside the exact master push workflow", async () => {

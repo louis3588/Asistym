@@ -61,7 +61,9 @@ function basicAuth(username, token) {
 
 export async function handleJenkinsWebhook(request, env, dependencies = {}) {
   const url = new URL(request.url);
-  if (url.pathname !== "/internal/github-jenkins") return jsonResponse({ error: "Not found" }, 404);
+  if (url.pathname !== "/internal/github-jenkins" && url.pathname !== "/api/internal/github-jenkins") {
+    return jsonResponse({ error: "Not found" }, 404);
+  }
   if (request.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405);
 
   const contentLength = request.headers.get("content-length");
