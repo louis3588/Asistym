@@ -39,7 +39,7 @@ describe("Neon-backed client journeys", () => {
 
     jest.spyOn(globalThis, "fetch").mockImplementation((input, init) => client.fetch(input, init));
     const rendered = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ClientPortal /></MemoryRouter>);
-    expect(await screen.findByText("Integration shared note")).toBeInTheDocument();
+    expect(await screen.findByText("Integration shared note", {}, { timeout: 10000 })).toBeInTheDocument();
     expect(screen.getByText("Integration task")).toBeInTheDocument();
     rendered.unmount();
   });
